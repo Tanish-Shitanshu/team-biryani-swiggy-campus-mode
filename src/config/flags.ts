@@ -19,3 +19,8 @@ export const CLOCK_PRESETS = [
   { id: "leave_now", label: "6:15 PM", sub: "Shuttle Alert", iso: "2026-12-22T18:15:00+05:30" },
   { id: "tomorrow_brinjal", label: "Day+1 9AM", sub: "Brinjal Digest", iso: "2026-12-23T09:00:00+05:30" },
 ] as const;
+
+// Shared demo-admin token guarding destructive endpoints (e.g. POST /api/state/reset).
+// Kept as a plain constant so client and server bundles always agree; the
+// server route additionally honors a CAMPUS_ADMIN_TOKEN env override.
+export const DEMO_ADMIN_TOKEN = "team-biryani-judge-2026";

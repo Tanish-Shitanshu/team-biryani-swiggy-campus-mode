@@ -382,6 +382,8 @@ export default function CommunityPage() {
           studentId={me.id}
           amountInr={reorderPost.reorderMeta.price}
           description={`5★ Reorder: ${reorderPost.reorderMeta.itemName} · ${reorderPost.reorderMeta.restaurantName}`}
+          refType="wall"
+          refId={reorderPost.id}
           onSuccess={() => finalizeReorder(reorderPost)}
         />
       )}

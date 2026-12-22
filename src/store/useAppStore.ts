@@ -428,7 +428,9 @@ export const useAppStore = create<AppState>()(
               set((s) => ({
                 coinTxs: [
                   {
-                    id: uid("ctx"),
+                    // Deterministic id mirrors the server-side pool reward tx
+                    // so hydration can never double-count the same credit.
+                    id: `ctx_pool_${poolId}_${p.studentId}`,
                     studentId: p.studentId,
                     amount: granted,
                     reason: `${p.isAnchor ? "Pool Anchor" : "Pool Joiner"} · ${pool.restaurantName} (N=${n})`,
@@ -667,7 +669,10 @@ export const useAppStore = create<AppState>()(
       },
 
       recordNudgeConversion: (postId, buyerId, coinsAwarded, raterId) => {
-        syncWallInteract(postId, { action: "reorder", buyerId, coinsAwarded, raterId });
+        // The server recomputes the reward (rater, amount, caps, dedupe) from
+        // persisted state; the client only mirrors the conversion + optimistic
+        // coin credit with the SAME deterministic tx id for clean hydration.
+        syncWallInteract(postId, { action: "reorder", buyerId });
         set((s) => ({
           wallPosts: s.wallPosts.map((p) =>
             p.id === postId && p.reorderMeta
@@ -683,13 +688,26 @@ export const useAppStore = create<AppState>()(
           ),
         }));
         if (coinsAwarded > 0) {
-          get().awardCoins({
-            studentId: raterId,
-            amount: coinsAwarded,
-            reason: "5★ Peer Reorder conversion",
-            formula: "5 Coins per verified distinct peer order (cap 20/day)",
-            refType: "nudge_conversion",
-          });
+          const state = get();
+          const datePrefix = formatDateISO(state.clockIso);
+          const already = getDailyEarnedCoins(state.coinTxs, raterId, datePrefix);
+          const granted = computeCappedEarn(coinsAwarded, already);
+          if (granted > 0) {
+            set((s) => ({
+              coinTxs: [
+                {
+                  id: `ctx_nudge_${postId}_${buyerId}`,
+                  studentId: raterId,
+                  amount: granted,
+                  reason: "5★ Peer Reorder conversion",
+                  formula: "5 Coins per verified distinct peer order (cap 20/day)",
+                  refType: "nudge_conversion",
+                  ts: state.clockIso,
+                },
+                ...s.coinTxs,
+              ],
+            }));
+          }
         }
       },
 

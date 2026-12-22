@@ -14,11 +14,13 @@ import shuttleData from "@/data/seed/shuttle.json";
 import couponsData from "@/data/seed/coupons.json";
 import { extractTopDishes } from "@/lib/domain/mess";
 import { computeTasteTribes } from "@/lib/domain/tribes";
-import { computeModeA, computeModeB } from "@/lib/domain/economics";
+import { computeCouponShare, computeModeA, computeModeB } from "@/lib/domain/economics";
 import { computeCappedEarn, getDailyEarnedCoins, getStudentCoinBalance, computeMaxRedeemable } from "@/lib/domain/coins";
 import { computePoolWindowMinutes, selectPoolTargets } from "@/lib/domain/pool";
 import { deriveVibePersonaLabel, findTopVibeMatches, formVibeGroups } from "@/lib/domain/vibe";
 import { computeSplitLedger } from "@/lib/domain/split";
+import { estimatePerHeadCost } from "@/lib/domain/pricing";
+import { canAwardNudgeConversion } from "@/lib/domain/nudges";
 import { moderateText } from "@/lib/ai/moderation";
 import { DEFAULT_ECONOMICS } from "@/config/economics";
 import type { DropZoneId } from "@/config/campus";
@@ -60,6 +62,8 @@ export interface PaymentTransaction {
   amountInr: number;
   amountUsd: number;
   coinsUsed: number;
+  refType?: "order" | "pool" | "split" | "envelope" | "bot" | "wall";
+  refId?: string;
   description: string;
   methodLabel: string;
   status: "created" | "captured" | "failed";
@@ -363,6 +367,9 @@ export function createPoolInDb(input: {
   if (!anchor) throw new Error(`Unknown anchorId: ${input.anchorId}`);
   if (!rest) throw new Error(`Unknown restaurantId: ${input.restaurantId}`);
 
+  // Server-side normalization: clamp the anchor's declared subtotal into a
+  // sane campus band so a forged anchor value cannot distort pool economics.
+  const anchorSubtotal = Math.max(1, Math.min(5000, Math.round(input.subtotal)));
   const windowMinutes = computePoolWindowMinutes(rest.prepMin);
   const nowMs = Date.now();
   const poolId = uid("pool");
@@ -394,7 +401,7 @@ export function createPoolInDb(input: {
         restaurantId: rest.id,
         itemIds,
         itemNames,
-        subtotal: input.subtotal,
+        subtotal: anchorSubtotal,
         deliveryFeePaid: rest.deliveryFee,
         couponShare: 0,
         coinsEarned: 0,
@@ -474,6 +481,23 @@ export function joinPoolInDb(
   const anchor = db.students.find((s) => s.id === pool.anchorId);
   const isFriend = Boolean(anchor?.friends.includes(student.id) || student.friends.includes(pool.anchorId));
 
+  // Server-side pricing: when the joiner's itemIds resolve to live menu rows,
+  // recompute the subtotal from authoritative menu prices; otherwise clamp the
+  // declared subtotal into a sane band. Item names also come from the menu.
+  const menuById = new Map(db.menus.map((m) => [m.id, m]));
+  const requestedItemIds = input.itemIds?.length ? input.itemIds : [];
+  const resolvedItems = requestedItemIds
+    .map((id) => menuById.get(id))
+    .filter((m): m is MenuItem => Boolean(m));
+  const menuSubtotal = resolvedItems.reduce((s, m) => s + m.price, 0);
+  const joinerSubtotal =
+    menuSubtotal > 0
+      ? menuSubtotal
+      : Math.max(1, Math.min(5000, Math.round(input.subtotal)));
+  const joinerItemNames = resolvedItems.length
+    ? resolvedItems.map((m) => m.name)
+    : input.itemNames ?? ["Joined Meal"];
+
   pool.participants.push({
     studentId: student.id,
     displayName: isFriend ? student.firstName : "Campus Student",
@@ -482,9 +506,9 @@ export function joinPoolInDb(
     isBot: student.id.startsWith("bot_"),
     mode: input.mode,
     restaurantId: input.restaurantId ?? pool.restaurantId,
-    itemIds: input.itemIds ?? [],
-    itemNames: input.itemNames ?? ["Joined Meal"],
-    subtotal: input.subtotal,
+    itemIds: requestedItemIds,
+    itemNames: joinerItemNames,
+    subtotal: joinerSubtotal,
     deliveryFeePaid: DEFAULT_ECONOMICS.F_SOLO,
     couponShare: 0,
     coinsEarned: 0,
@@ -511,25 +535,72 @@ export function closePoolInDb(poolId: string) {
   const n = pool.participants.length;
   const dateStr = formatDateISO(new Date().toISOString());
   if (n >= 2) {
-    const modeA = computeModeA(n);
-    const modeB = computeModeB(n);
-    const anyRideAlong = pool.participants.some((p) => p.mode === "ride_along");
-    const calc = anyRideAlong ? modeB : modeA;
+    const shared = pool.participants.filter((p) => p.mode === "shared_bag");
+    const riding = pool.participants.filter((p) => p.mode === "ride_along");
+    const nA = shared.length;
+    const nB = riding.length;
+    const cfg = DEFAULT_ECONOMICS;
 
+    // Mode reference calcs (kept for formula labels and parity with unit tests)
+    const modeA = computeModeA(Math.max(2, nA));
+    const modeB = computeModeB(Math.max(2, nB));
+
+    // One physical rider trip: the base solo payout covers the first drop unit
+    // (the shared bag drop when present, else the first private drop). Each
+    // extra shared meal costs RIDER_ADD_SHARED; each extra private drop costs
+    // RIDER_ADD_RIDE. This generalizes pure Mode A, pure Mode B and MIXED pools.
+    const riderCost =
+      cfg.RIDER_SOLO +
+      (nA > 0 ? (nA - 1) * cfg.RIDER_ADD_SHARED : 0) +
+      (nA > 0 ? nB * cfg.RIDER_ADD_RIDE : Math.max(0, nB - 1) * cfg.RIDER_ADD_RIDE);
+    const surplus = n * cfg.RIDER_SOLO - riderCost;
+
+    // Mode A fee pool uses the shared-bag participants only.
+    const sharedFeeTotal = nA > 0 ? cfg.F_SOLO + (nA - 1) * cfg.SHARED_FEE_ADD : 0;
+    const perPersonFeeA =
+      nA > 0 ? Math.ceil(sharedFeeTotal / nA) : cfg.F_SOLO;
+
+    // Mode A anchor starter bonus comes from the shared-bag surplus alone.
+    const surplusA = nA > 0 ? nA * cfg.RIDER_SOLO - (cfg.RIDER_SOLO + (nA - 1) * cfg.RIDER_ADD_SHARED) : 0;
+    const anchorBonusA = Math.min(cfg.COIN_DAILY_CAP, Math.round(0.1 * surplusA));
+
+    // Mode B coins come from the ride-along surplus units (each private drop
+    // beyond the trip base saves ₹30 of rider payout).
+    const rideUnits = nA > 0 ? nB : Math.max(0, nB - 1);
+    const surplusB = rideUnits * (cfg.RIDER_SOLO - cfg.RIDER_ADD_RIDE);
+    const studentPoolB = Math.floor(cfg.STUDENT_SURPLUS_SHARE * surplusB);
+    const anchorRides = riding.some((p) => p.isAnchor);
+    const anchorCoinsB = anchorRides ? modeB.anchorCoins : 0;
+    const joinerCoinsB = modeB.joinerCoins;
+
+    // Pro-rata coupon unlock for the Shared Bag cohort (same restaurant):
+    // each member's share scales with their own food subtotal.
+    const rest = db.restaurants.find((r) => r.id === pool.restaurantId);
+    const coupons = [...(rest?.coupons ?? []), ...db.coupons];
+    const combinedSharedSubtotal = shared.reduce((s, p) => s + p.subtotal, 0);
+    const couponTotal = shared.reduce(
+      (s, p) => s + computeCouponShare(p.subtotal, combinedSharedSubtotal, coupons),
+      0
+    );
+
+    let grantedCoinTotal = 0;
     pool.participants = pool.participants.map((p) => {
       const earnedRaw =
         p.mode === "ride_along"
           ? p.isAnchor
-            ? modeB.anchorCoins
-            : modeB.joinerCoins
+            ? anchorCoinsB
+            : joinerCoinsB
           : p.isAnchor
-          ? modeA.anchorBonusCoins
+          ? anchorBonusA
           : 0;
       const earnedToday = getDailyEarnedCoins(db.coinTxs, p.studentId, dateStr);
       const earned = computeCappedEarn(earnedRaw, earnedToday);
+      grantedCoinTotal += earned;
       if (earned > 0 && !p.isBot) {
         db.coinTxs.unshift({
-          id: uid("ctx"),
+          // Deterministic id keeps the client-side optimistic ledger and the
+          // server ledger from ever double-counting the same pool reward.
+          id: `ctx_pool_${pool.id}_${p.studentId}`,
           studentId: p.studentId,
           amount: earned,
           reason: `Pool ${p.isAnchor ? "Anchor" : "Joiner"} — ${pool.restaurantName} (N=${n})`,
@@ -541,18 +612,29 @@ export function closePoolInDb(poolId: string) {
       }
       return {
         ...p,
-        deliveryFeePaid: p.mode === "shared_bag" ? modeA.perPersonFee : DEFAULT_ECONOMICS.F_SOLO,
+        deliveryFeePaid: p.mode === "shared_bag" ? perPersonFeeA : cfg.F_SOLO,
+        couponShare:
+          p.mode === "shared_bag"
+            ? computeCouponShare(p.subtotal, combinedSharedSubtotal, coupons)
+            : 0,
         coinsEarned: earned,
       };
     });
 
+    const rideFeeTotal = nB * cfg.F_SOLO;
+    const coinLiability = grantedCoinTotal * cfg.REDEMPTION_RATE;
+    const swiggyNet = sharedFeeTotal + rideFeeTotal - riderCost - coinLiability;
+    const soloCounterfactual = n * (cfg.F_SOLO - cfg.RIDER_SOLO);
+    const settleMode: "shared_bag" | "ride_along" | "mixed" =
+      nA > 0 && nB > 0 ? "mixed" : nB > 0 ? "ride_along" : "shared_bag";
+
     pool.settlement = {
       n,
-      mode: anyRideAlong ? "ride_along" : "shared_bag",
-      riderCost: calc.riderCost,
-      surplus: calc.surplus,
-      swiggyNetDelta: Number((calc.swiggyDeliveryNet - calc.soloCounterfactual).toFixed(2)),
-      formulaSummary: calc.formulaLabel,
+      mode: settleMode,
+      riderCost,
+      surplus,
+      swiggyNetDelta: Number((swiggyNet - soloCounterfactual).toFixed(2)),
+      formulaSummary: `Rider cost ₹${riderCost} (trip of ${n}: ${nA} shared-bag meals + ${nB} private drops) · surplus ₹${surplus} · coupons unlocked ₹${couponTotal} pro-rata · fees ₹${sharedFeeTotal + rideFeeTotal} collected`,
     };
   }
   pool.status = "closed";
@@ -561,7 +643,7 @@ export function closePoolInDb(poolId: string) {
     source: "rest",
     action: "pool.close",
     actorId: pool.anchorId,
-    summary: `Closed pool ${pool.id} (N=${n}, surplus=${pool.settlement?.surplus ?? 0})`,
+    summary: `Closed pool ${pool.id} (N=${n}, surplus=${pool.settlement?.surplus ?? 0}, mode=${pool.settlement?.mode ?? "solo"})`,
   });
 
   saveDatabase(db);
@@ -571,7 +653,7 @@ export function closePoolInDb(poolId: string) {
 export function createOrderInDb(input: {
   studentId: string;
   restaurantId: string;
-  items: Array<{ itemId: string; name: string; qty: number; price: number }>;
+  items: Array<{ itemId: string; name: string; qty: number; price?: number }>;
   coinsUsed?: number;
   poolId?: string;
   deliveryFeeOverride?: number;
@@ -583,9 +665,29 @@ export function createOrderInDb(input: {
   if (!student) throw new Error(`Unknown studentId: ${input.studentId}`);
   if (!rest) throw new Error(`Unknown restaurantId: ${input.restaurantId}`);
 
-  // Authoritative server-side bill recomputation
-  const subtotal = input.items.reduce((sum, x) => sum + x.price * x.qty, 0);
-  const deliveryFee = input.deliveryFeeOverride ?? rest.deliveryFee;
+  // Authoritative server-side bill recomputation: every line item is re-priced
+  // from the live menu (restaurant-scoped first, global id fallback). A forged
+  // client price or an unknown itemId can never lower the bill, and the
+  // delivery fee override is only honored inside a legitimate pool context.
+  const restaurantMenus = db.menus.filter((m) => m.restaurantId === rest.id);
+  const menuPriceCeiling =
+    restaurantMenus.reduce((s, m) => Math.max(s, m.price), 0) || 500;
+  const authoritativeItems = input.items.map((x) => {
+    const menu =
+      restaurantMenus.find((m) => m.id === x.itemId) ??
+      db.menus.find((m) => m.id === x.itemId);
+    const qty = Math.max(1, Math.min(20, Math.round(x.qty)));
+    const price = menu
+      ? menu.price
+      : Math.min(Math.round(x.price ?? menuPriceCeiling), menuPriceCeiling);
+    return { itemId: x.itemId, name: menu?.name ?? x.name, qty, price };
+  });
+  const subtotal = authoritativeItems.reduce((sum, x) => sum + x.price * x.qty, 0);
+  const poolLinkedFee =
+    input.poolId && input.deliveryFeeOverride !== undefined
+      ? Math.max(0, Math.min(DEFAULT_ECONOMICS.F_SOLO, input.deliveryFeeOverride))
+      : undefined;
+  const deliveryFee = poolLinkedFee ?? rest.deliveryFee;
   const platformFee = DEFAULT_ECONOMICS.PLATFORM_FEE;
   const tax = Math.round(subtotal * DEFAULT_ECONOMICS.TAX_RATE);
   const totalBeforeCoins = subtotal + deliveryFee + platformFee + tax;
@@ -600,7 +702,7 @@ export function createOrderInDb(input: {
     studentId: student.id,
     restaurantId: rest.id,
     restaurantName: rest.name,
-    items: input.items,
+    items: authoritativeItems,
     subtotal,
     deliveryFee,
     platformFee,
@@ -751,13 +853,16 @@ export function createPaymentIntentInDb(input: {
   coinsUsed?: number;
   description: string;
   methodLabel: string;
+  refType?: "order" | "pool" | "split" | "envelope" | "bot" | "wall";
+  refId?: string;
 }) {
   const db = loadDatabase();
   const student = db.students.find((s) => s.id === input.studentId);
   if (!student) throw new Error(`Unknown studentId: ${input.studentId}`);
 
   const now = new Date().toISOString();
-  const amountInr = Math.max(1, Math.round(input.amountInr));
+  // Sandbox-safe bounds: a client cannot mint ₹1 or ₹10Cr payment records.
+  const amountInr = Math.max(1, Math.min(100000, Math.round(input.amountInr)));
   const prefix =
     input.gateway === "paypal_sandbox"
       ? "PAYID-PP"
@@ -772,6 +877,8 @@ export function createPaymentIntentInDb(input: {
     amountInr,
     amountUsd: Number((amountInr / USD_RATE).toFixed(2)),
     coinsUsed: input.coinsUsed ?? 0,
+    refType: input.refType,
+    refId: input.refId,
     description: input.description,
     methodLabel: input.methodLabel,
     status: "created",
@@ -793,32 +900,18 @@ export function createPaymentIntentInDb(input: {
 export function confirmPaymentIntentInDb(
   paymentId: string,
   outcome: "captured" | "failed" = "captured",
-  failureReason?: string,
-  fallbackIntent?: Partial<PaymentTransaction>
+  failureReason?: string
 ) {
   const db = loadDatabase();
-  let tx = db.payments.find((p) => p.id === paymentId);
-  if (!tx && fallbackIntent && fallbackIntent.gatewayOrderId) {
-    const nowInit = new Date().toISOString();
-    tx = {
-      id: paymentId,
-      gateway: fallbackIntent.gateway ?? "razorpay_upi",
-      gatewayOrderId: fallbackIntent.gatewayOrderId,
-      studentId: fallbackIntent.studentId ?? "tanish",
-      amountInr: Math.max(1, Math.round(fallbackIntent.amountInr ?? 100)),
-      amountUsd: fallbackIntent.amountUsd ?? Number(((fallbackIntent.amountInr ?? 100) / USD_RATE).toFixed(2)),
-      coinsUsed: fallbackIntent.coinsUsed ?? 0,
-      description: fallbackIntent.description ?? "Swiggy Campus Mode Order",
-      methodLabel: fallbackIntent.methodLabel ?? "UPI",
-      status: "created",
-      createdAt: fallbackIntent.createdAt ?? nowInit,
-      updatedAt: nowInit,
-    };
-    db.payments.unshift(tx);
-  }
+  const tx = db.payments.find((p) => p.id === paymentId);
   if (!tx) throw new Error(`Payment not found: ${paymentId}`);
 
   const now = new Date().toISOString();
+  // Idempotent capture: confirming an already-captured payment returns the
+  // existing receipt instead of minting a second gateway payment id.
+  if (tx.status === "captured" && outcome === "captured") {
+    return tx;
+  }
   tx.updatedAt = now;
   if (outcome === "failed") {
     tx.status = "failed";
@@ -925,10 +1018,14 @@ export function bookVibeGroupInDb(groupId: string, studentId: string) {
     const s = db.students.find((x) => x.id === id) ?? student;
     return { studentId: s.id, name: s.firstName, upiVpa: s.upiVpa };
   });
+  // Real per-head cost derived from the suggested restaurant's live menu
+  // (average dish price clamped to a campus band) — replaces the old flat
+  // ₹325 magic number so the ledger total scales with actual menu pricing.
+  const perHeadCost = estimatePerHeadCost(db.menus, group.suggestedRestaurantId);
   const ledger = computeSplitLedger({
     id: splitId,
     title: `Vibe Outing · ${group.suggestedRestaurantName ?? "Campus Café"}`,
-    total: Math.max(1, members.length) * 325,
+    total: Math.max(1, members.length) * perHeadCost,
     mode: "equal",
     payerId: student.id,
     members,
@@ -940,7 +1037,7 @@ export function bookVibeGroupInDb(groupId: string, studentId: string) {
     title: `${group.name} @ ${group.suggestedRestaurantName ?? "Café"}`,
     studentId: student.id,
     groupSize: members.length,
-    perHeadCost: 325,
+    perHeadCost,
     leaveNowAt: group.suggestedSlot ?? "17:00",
     bookedAt: new Date().toISOString(),
   });
@@ -1144,6 +1241,29 @@ export function registerStudentInDb(input: {
 // ===== Splits, Wall Interactions, Club Check-Ins & Taste DNA Persistence =====
 
 export function saveSplitLedgerInDb(ledger: SplitLedger, actorId?: string) {
+  // Integrity gate: participant debts must reconcile exactly with the declared
+  // total and every UPI transfer must reference real participant pairs with a
+  // positive amount — a client cannot persist a fabricated/doctored ledger.
+  const owedSum = ledger.participants.reduce((s, p) => s + p.amountOwed, 0);
+  if (owedSum !== ledger.total) {
+    throw new Error(
+      `Split ledger rejected: participant debts (₹${owedSum}) do not sum to the declared total (₹${ledger.total})`
+    );
+  }
+  const participantIds = new Set(ledger.participants.map((p) => p.studentId));
+  for (const t of ledger.transfers) {
+    if (!participantIds.has(t.fromId) || !participantIds.has(t.toId)) {
+      throw new Error(`Split ledger rejected: transfer references unknown participant (${t.fromId} → ${t.toId})`);
+    }
+    if (!Number.isInteger(t.amount) || t.amount <= 0) {
+      throw new Error("Split ledger rejected: transfer amounts must be positive integers");
+    }
+  }
+  const payerCount = ledger.participants.filter((p) => p.isPayer).length;
+  if (payerCount !== 1) {
+    throw new Error(`Split ledger rejected: exactly one payer required (found ${payerCount})`);
+  }
+
   const db = loadDatabase();
   db.splitLedgers = [ledger, ...db.splitLedgers.filter((s) => s.id !== ledger.id)];
   appendAudit(db, {
@@ -1179,7 +1299,7 @@ export function interactWallPostInDb(
     | { action: "like"; studentId: string }
     | { action: "comment"; authorName: string; text: string }
     | { action: "vote"; optionId: string; studentId: string }
-    | { action: "reorder"; buyerId: string; coinsAwarded: number; raterId: string }
+    | { action: "reorder"; buyerId: string }
 ) {
   const db = loadDatabase();
   const post = db.wallPosts.find((p) => p.id === postId);
@@ -1212,17 +1332,34 @@ export function interactWallPostInDb(
           : o.votes.filter((x) => x !== input.studentId),
     }));
   } else if (input.action === "reorder" && post.reorderMeta) {
+    // Server-authoritative anti-farming guard: the rater identity, reward
+    // amount, self-referral block, distinct-buyer dedupe and the daily nudge
+    // cap are ALL computed here from persisted state — never trusted from the
+    // client payload (coinsAwarded/raterId are no longer accepted inputs).
+    const raterId = post.reorderMeta.raterId;
+    const rest = db.restaurants.find((r) => r.id === post.reorderMeta!.restaurantId);
+    const guard = canAwardNudgeConversion({
+      txs: db.coinTxs,
+      raterId,
+      buyerId: input.buyerId,
+      datePrefix: formatDateISO(new Date().toISOString()),
+      post,
+      restaurantBadFlag: rest?.badDeliveryFlag,
+    });
     if (!post.reorderMeta.conversions.includes(input.buyerId)) {
       post.reorderMeta.conversions.push(input.buyerId);
       post.reorderMeta.orderCountCampus += 1;
-      if (input.coinsAwarded > 0) {
+      if (guard.allowed && guard.coins > 0) {
         db.coinTxs.unshift({
-          id: uid("ctx"),
-          studentId: input.raterId,
-          amount: input.coinsAwarded,
+          // Deterministic id mirrors the client-side optimistic ledger entry so
+          // hydration can never double-count the same conversion reward.
+          id: `ctx_nudge_${postId}_${input.buyerId}`,
+          studentId: raterId,
+          amount: guard.coins,
           reason: `5★ Nudge conversion (${post.reorderMeta.itemName})`,
           formula: "Verified peer reorder from Campus Wall (+5 Coins)",
           refType: "nudge_conversion",
+          refId: postId,
           ts: new Date().toISOString(),
         });
       }

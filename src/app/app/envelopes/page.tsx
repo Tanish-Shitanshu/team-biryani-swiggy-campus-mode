@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Sparkles, ChevronDown, ChevronUp, Vote, Trophy } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { callMcpTool } from "@/lib/mcp/client";
-import { pickWinningEnvelope } from "@/lib/domain/envelopes";
+import { pickWinningEnvelope, distributeEnvelopeItemsToMembers } from "@/lib/domain/envelopes";
 import { computeSplitLedger } from "@/lib/domain/split";
 import { Button, Card, Chip, WhyChip, VegBadge } from "@/components/ui/primitives";
 import { FoodArtwork, FloatingFoodStickers } from "@/components/ui/FoodArtwork";
@@ -99,19 +99,31 @@ export default function EnvelopesPage() {
       placedAt: clockIso,
     };
     placeOrder(order, 0);
+    // Value-aware Splitwise: members are the payer plus everyone who actually
+    // voted on the winning envelope (never a hardcoded squad), and each
+    // member's itemTotal is derived by distributing the winner's real dish
+    // units round-robin — so the itemized ledger reflects true order values.
     const splitId = uid("split");
-    const squadIds = ["tanish", "mohit", "riya", "sukhraj"];
-    const members = squadIds.map((id) => {
+    const voterIds = Array.from(new Set([me.id, ...winner.votes])).filter(Boolean);
+    const memberIds = voterIds.length >= 2
+      ? voterIds
+      : [me.id, ...(students.find((s) => s.id !== me.id) ? [students.find((s) => s.id !== me.id)!.id] : [])];
+    const distributed = distributeEnvelopeItemsToMembers(winner.items, memberIds);
+    const members = memberIds.map((id) => {
       const st = students.find((x) => x.id === id) ?? me;
-      return { studentId: st.id, name: st.firstName, upiVpa: st.upiVpa, itemTotal: Math.round(winner.total / 4) };
+      return {
+        studentId: st.id,
+        name: st.firstName,
+        upiVpa: st.upiVpa,
+        itemTotal: distributed.find((d) => d.studentId === id)?.itemTotal ?? 0,
+      };
     });
     const ledger = computeSplitLedger({
       id: splitId,
       title: `${winner.theme} Party (${winner.restaurantName})`,
       total: winner.total,
-      mode: "equal",
+      mode: "itemized",
       payerId: me.id,
-      budgetCap: 2500,
       members,
     });
     addSplitLedger(ledger);
@@ -287,6 +299,8 @@ export default function EnvelopesPage() {
           studentId={me.id}
           amountInr={winner.total}
           description={`${winner.theme} · ${winner.restaurantName}`}
+          refType="envelope"
+          refId={winner.id}
           onSuccess={() => finalizeWinnerOrderAndSplit()}
         />
       )}

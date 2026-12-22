@@ -164,7 +164,7 @@ export interface DeliveryPool {
   tribeName?: string;
   settlement?: {
     n: number;
-    mode: PoolMode;
+    mode: PoolMode | "mixed";
     riderCost: number;
     surplus: number;
     swiggyNetDelta: number;

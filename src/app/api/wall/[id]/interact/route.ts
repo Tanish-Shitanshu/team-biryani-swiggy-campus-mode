@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { interactWallPostInDb } from "@/lib/db/repository";
+import { WallInteractInputSchema } from "@/lib/db/schema";
 
 export const runtime = "nodejs";
 
@@ -9,8 +10,15 @@ export async function POST(
 ) {
   try {
     const { id } = await context.params;
-    const body = await req.json();
-    const post = interactWallPostInDb(id, body);
+    const body = await req.json().catch(() => ({}));
+    const parsed = WallInteractInputSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid wall interaction payload", details: parsed.error.flatten() },
+        { status: 400 }
+      );
+    }
+    const post = interactWallPostInDb(id, parsed.data);
     return NextResponse.json({ post });
   } catch (err) {
     return NextResponse.json(

@@ -248,6 +248,8 @@ export function SwiggyBotDrawer() {
           studentId={me.id}
           amountInr={checkoutItem.price ?? 138}
           description={`${checkoutItem.title} · ${checkoutItem.restaurantName ?? "Swiggy"}`}
+          refType="bot"
+          refId={checkoutItem.itemId ?? checkoutItem.restaurantId ?? "bot-chat"}
           onSuccess={(payment) => {
             const ord: ActiveOrder = {
               id: uid("ord"),

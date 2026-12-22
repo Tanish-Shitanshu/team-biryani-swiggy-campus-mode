@@ -1,5 +1,6 @@
 "use client";
 
+import { DEMO_ADMIN_TOKEN } from "@/config/flags";
 import type { ActiveOrder, DeliveryPool, MessRating, OutingPlan, WallPost } from "@/lib/domain/types";
 
 function safeFetch(url: string, init: RequestInit): void {
@@ -97,7 +98,10 @@ export function syncOutingBooking(plan: OutingPlan, studentId: string, groupSize
 }
 
 export function syncResetBackend(): void {
-  safeFetch("/api/state/reset", { method: "POST" });
+  safeFetch("/api/state/reset", {
+    method: "POST",
+    headers: { "x-campus-admin": DEMO_ADMIN_TOKEN },
+  });
 }
 
 export function syncClubCheckIn(clubId: string, studentId: string): void {
@@ -127,7 +131,7 @@ export function syncWallInteract(
     | { action: "like"; studentId: string }
     | { action: "comment"; authorName: string; text: string }
     | { action: "vote"; optionId: string; studentId: string }
-    | { action: "reorder"; buyerId: string; coinsAwarded: number; raterId: string }
+    | { action: "reorder"; buyerId: string }
 ): void {
   safeFetch(`/api/wall/${encodeURIComponent(postId)}/interact`, {
     method: "POST",

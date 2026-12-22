@@ -672,6 +672,8 @@ export default function PoolPage() {
           (selectedMode === "shared_bag" ? computeModeA(nPreview).perPersonFee : selectedRest.deliveryFee)
         }
         description={`Join ${existingPool.restaurantName} (${selectedMode === "shared_bag" ? "Shared Bag" : "Ride Along"})`}
+        refType="pool"
+        refId={existingPool.id}
         onSuccess={() => finalizeJoin(selectedMode)}
       />
     </div>
