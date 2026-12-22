@@ -163,7 +163,7 @@ function JudgeConsoleInner() {
       </header>
 
       {/* Main Split View */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[430px_1fr] gap-5 p-5 max-w-[1440px] w-full mx-auto">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[430px_1fr] gap-5 p-3 sm:p-5 max-w-[1440px] w-full mx-auto">
         {/* Left Column: Live Phone Preview */}
         <div className="flex flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-1.5 w-full">
@@ -182,7 +182,7 @@ function JudgeConsoleInner() {
               </button>
             ))}
           </div>
-          <div className="w-[392px] h-[740px] rounded-[36px] border-[8px] border-[#334155] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.55)] overflow-hidden">
+          <div className="w-full max-w-[392px] h-[660px] sm:h-[740px] rounded-[36px] border-[8px] border-[#334155] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.55)] overflow-hidden">
             <iframe
               key={`${iframeRoute}_${personaId}`}
               src={iframeRoute}

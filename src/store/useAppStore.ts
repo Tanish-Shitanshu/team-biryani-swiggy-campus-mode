@@ -13,8 +13,11 @@ import { computeTasteTribes } from "@/lib/domain/tribes";
 import { computeCappedEarn, getDailyEarnedCoins } from "@/lib/domain/coins";
 import { broadcastSync } from "@/lib/sim/broadcast";
 import {
+  syncCityRunCommit,
+  syncClosePool,
   syncCreatePool,
   syncMessRating,
+  syncOutingBooking,
   syncPlaceOrder,
   syncResetBackend,
   syncWallPost,
@@ -212,6 +215,14 @@ interface AppState {
 
   addTrace: (ev: TraceEvent) => void;
   clearTrace: () => void;
+  hydrateFromBackend: (snapshot: {
+    pools?: DeliveryPool[];
+    orders?: ActiveOrder[];
+    coinTxs?: CoinTx[];
+    wallPosts?: WallPost[];
+    cityRuns?: CityRun[];
+    tribes?: TasteTribe[];
+  }) => void;
   showToast: (toast: Omit<ToastItem, "id">) => void;
   dismissToast: (id: string) => void;
   resetDemoState: () => void;
@@ -393,6 +404,7 @@ export const useAppStore = create<AppState>()(
         const n = pool.participants.length;
         const closedPool: DeliveryPool = { ...pool, status: "closed" };
         get().updatePool(closedPool, true);
+        syncClosePool(poolId);
 
         if (n < 2) return;
         const datePrefix = formatDateISO(state.clockIso);
@@ -563,7 +575,11 @@ export const useAppStore = create<AppState>()(
         }));
       },
 
-      bookOutingPlan: (planId) => set({ bookedOutingId: planId }),
+      bookOutingPlan: (planId) => {
+        const plan = get().outingPlans.find((p) => p.id === planId);
+        set({ bookedOutingId: planId });
+        if (plan) syncOutingBooking(plan, get().currentPersonaId);
+      },
 
       addSplitLedger: (ledger) => {
         set((s) => ({ splits: [ledger, ...s.splits.filter((x) => x.id !== ledger.id)] }));
@@ -677,6 +693,7 @@ export const useAppStore = create<AppState>()(
       },
 
       toggleCityRunCommit: (runId, studentId) => {
+        syncCityRunCommit(runId, studentId);
         set((s) => ({
           cityRuns: s.cityRuns.map((r) => {
             if (r.id !== runId) return r;
@@ -712,6 +729,17 @@ export const useAppStore = create<AppState>()(
       },
 
       clearTrace: () => set({ traceEvents: [] }),
+
+      hydrateFromBackend: (snapshot) => {
+        set((s) => ({
+          pools: snapshot.pools && snapshot.pools.length > 0 ? snapshot.pools : s.pools,
+          orders: snapshot.orders && snapshot.orders.length > 0 ? snapshot.orders : s.orders,
+          coinTxs: snapshot.coinTxs && snapshot.coinTxs.length > 0 ? snapshot.coinTxs : s.coinTxs,
+          wallPosts: snapshot.wallPosts && snapshot.wallPosts.length > 0 ? snapshot.wallPosts : s.wallPosts,
+          cityRuns: snapshot.cityRuns && snapshot.cityRuns.length > 0 ? snapshot.cityRuns : s.cityRuns,
+          tribes: snapshot.tribes && snapshot.tribes.length > 0 ? snapshot.tribes : s.tribes,
+        }));
+      },
 
       showToast: (toast) => {
         const id = uid("toast");

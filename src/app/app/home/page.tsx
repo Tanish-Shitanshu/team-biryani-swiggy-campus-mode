@@ -300,8 +300,8 @@ export default function HomePage() {
         )}
       </Card>
 
-      {/* 4 Vibrant Gen Z Tinted Campus Feature Tiles */}
-      <div className="grid grid-cols-2 gap-2.5">
+      {/* 4 Vibrant Gen Z Tinted Campus Feature Tiles (2-col mobile, 4-col laptop!) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-3.5">
         <Link href="/app/envelopes" className="block group">
           <div className="relative overflow-hidden p-3 h-full rounded-2xl bg-gradient-to-br from-[#EEF0FF] via-[#E0E4FF] to-[#F3E8FF] border border-[#C7CBFF] shadow-xs group-hover:-translate-y-0.5 transition">
             <span className="absolute -right-1 -bottom-1 text-3xl opacity-25 select-none animate-float-slow">🍕</span>
@@ -354,7 +354,7 @@ export default function HomePage() {
             See All <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3">
           {campusSpots.map((r, i) => (
             <Link key={r.id} href={`/app/pool/new?restaurant=${r.id}`} className="block group">
               <Card className="p-2.5 flex items-center gap-3 hover:border-[#FC8019] hover:-translate-y-0.5 transition-all bg-gradient-to-r from-white to-[#FFF9F2]">

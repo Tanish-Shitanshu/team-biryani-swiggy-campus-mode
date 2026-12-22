@@ -1,6 +1,6 @@
 "use client";
 
-import type { ActiveOrder, DeliveryPool, MessRating, WallPost } from "@/lib/domain/types";
+import type { ActiveOrder, DeliveryPool, MessRating, OutingPlan, WallPost } from "@/lib/domain/types";
 
 function safeFetch(url: string, init: RequestInit): void {
   if (typeof window === "undefined") return;
@@ -26,6 +26,10 @@ export function syncCreatePool(pool: DeliveryPool): void {
       tribeName: pool.tribeName,
     }),
   });
+}
+
+export function syncClosePool(poolId: string): void {
+  safeFetch(`/api/pools/${encodeURIComponent(poolId)}/close`, { method: "POST" });
 }
 
 export function syncPlaceOrder(order: ActiveOrder, coinsUsed: number): void {
@@ -68,6 +72,27 @@ export function syncMessRating(studentId: string, dish: string, rating: MessRati
   safeFetch("/api/mess/rate", {
     method: "POST",
     body: JSON.stringify({ studentId, dish, rating }),
+  });
+}
+
+export function syncCityRunCommit(runId: string, studentId: string): void {
+  safeFetch(`/api/city-runs/${encodeURIComponent(runId)}/commit`, {
+    method: "POST",
+    body: JSON.stringify({ studentId }),
+  });
+}
+
+export function syncOutingBooking(plan: OutingPlan, studentId: string, groupSize = 5): void {
+  safeFetch("/api/outings", {
+    method: "POST",
+    body: JSON.stringify({
+      planId: plan.id,
+      title: plan.title,
+      studentId,
+      groupSize,
+      perHeadCost: plan.perHeadCost,
+      leaveNowAt: plan.leaveNowAt,
+    }),
   });
 }
 
