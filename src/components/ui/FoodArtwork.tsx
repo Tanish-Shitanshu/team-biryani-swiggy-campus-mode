@@ -1,27 +1,24 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const ART_STYLES: Record<
-  string,
-  { bg: string; accent: string; ring: string; emoji: string; garnish: string; label: string }
-> = {
-  biryani: { bg: "from-[#FFE8D2] via-[#FFD1A8] to-[#FFB37A]", accent: "#E46F0E", ring: "rgba(252,128,25,0.28)", emoji: "🍛", garnish: "🌶️", label: "Biryani" },
-  egg: { bg: "from-[#FFF4CC] via-[#FFE082] to-[#FFC947]", accent: "#D97706", ring: "rgba(217,119,6,0.25)", emoji: "🍳", garnish: "🍞", label: "Breakfast" },
-  chai: { bg: "from-[#FFE6DF] via-[#FFC6B3] to-[#FFA68A]", accent: "#C2410C", ring: "rgba(194,65,12,0.24)", emoji: "☕", garnish: "🍪", label: "Chai" },
-  healthy: { bg: "from-[#DCFCE7] via-[#A7F3D0] to-[#6EE7B7]", accent: "#059669", ring: "rgba(5,150,105,0.25)", emoji: "🥗", garnish: "💪", label: "Protein" },
-  pizza: { bg: "from-[#FFE1E5] via-[#FFB8C2] to-[#FF94A4]", accent: "#E11D48", ring: "rgba(225,29,72,0.26)", emoji: "🍕", garnish: "🧀", label: "Italian" },
-  pasta: { bg: "from-[#FFEED6] via-[#FFD399] to-[#FFB76B]", accent: "#EA580C", ring: "rgba(234,88,12,0.25)", emoji: "🍝", garnish: "🌿", label: "Pasta" },
-  noodles: { bg: "from-[#F3E5FF] via-[#DFBFFF] to-[#C99BFF]", accent: "#7C3AED", ring: "rgba(124,58,237,0.24)", emoji: "🍜", garnish: "🥢", label: "Noodles" },
-  north_indian: { bg: "from-[#FFE6D6] via-[#FFC3A1] to-[#FFA372]", accent: "#C2410C", ring: "rgba(194,65,12,0.25)", emoji: "🥘", garnish: "🫓", label: "North Indian" },
-  momos: { bg: "from-[#DCF4FF] via-[#B3E5FC] to-[#81D4FA]", accent: "#0284C7", ring: "rgba(2,132,199,0.24)", emoji: "🥟", garnish: "🔥", label: "Momos" },
-  roll: { bg: "from-[#FEF0C2] via-[#FCD974] to-[#F5C042]", accent: "#B45309", ring: "rgba(180,83,9,0.25)", emoji: "🌯", garnish: "🌶️", label: "Rolls" },
-  burger: { bg: "from-[#FFE0E6] via-[#FFB8C6] to-[#FF8EA8]", accent: "#E11D48", ring: "rgba(225,29,72,0.25)", emoji: "🍔", garnish: "🍟", label: "Burgers" },
-  dessert: { bg: "from-[#FCE1F3] via-[#F9B8E2] to-[#F48FD0]", accent: "#DB2777", ring: "rgba(219,39,119,0.24)", emoji: "🧇", garnish: "🍓", label: "Waffles" },
-  dosa: { bg: "from-[#DCFCE7] via-[#9AEBC2] to-[#65DCAB]", accent: "#047857", ring: "rgba(4,120,87,0.24)", emoji: "🥞", garnish: "🥥", label: "South Indian" },
-  paratha: { bg: "from-[#FEF5C4] via-[#FDE68A] to-[#F8CE4E]", accent: "#B45309", ring: "rgba(180,83,9,0.24)", emoji: "🫓", garnish: "🧈", label: "Paratha" },
-  taco: { bg: "from-[#E4E7FF] via-[#C1C8FF] to-[#9EA8FF]", accent: "#4338CA", ring: "rgba(67,56,202,0.24)", emoji: "🌮", garnish: "🥑", label: "Mexican" },
-  chaat: { bg: "from-[#FFECD1] via-[#FFD091] to-[#FFB35C]", accent: "#EA580C", ring: "rgba(234,88,12,0.25)", emoji: "🥙", garnish: "🍋", label: "Chaat" },
-  cafe: { bg: "from-[#EEE9FF] via-[#D4C8FF] to-[#B7A4FF]", accent: "#6D28D9", ring: "rgba(109,40,217,0.24)", emoji: "🧋", garnish: "✨", label: "Café" },
+const PHOTO_MAP: Record<string, { src: string; alt: string; accent: string }> = {
+  biryani: { src: "/images/food/biryani.jpg", alt: "Hyderabadi Chicken Dum Biryani", accent: "#FC8019" },
+  egg: { src: "/images/food/omelette.jpg", alt: "Golden Masala Bread Omelette", accent: "#D97706" },
+  chai: { src: "/images/food/chai.jpg", alt: "Masala Chai & Bun Maska", accent: "#C2410C" },
+  healthy: { src: "/images/food/healthy.jpg", alt: "High-Protein Quinoa Chicken Bowl", accent: "#059669" },
+  pizza: { src: "/images/food/pizza.jpg", alt: "Wood-Fired Artisan Pizza Slice", accent: "#E11D48" },
+  pasta: { src: "/images/food/pizza.jpg", alt: "Artisan Italian Kitchen", accent: "#EA580C" },
+  noodles: { src: "/images/food/momos.jpg", alt: "Spicy Himalayan Bowls & Dumplings", accent: "#7C3AED" },
+  north_indian: { src: "/images/food/biryani.jpg", alt: "Rich North Indian Feast", accent: "#C2410C" },
+  momos: { src: "/images/food/momos.jpg", alt: "Steaming Chili-Oil Momos", accent: "#0284C7" },
+  roll: { src: "/images/food/roll.jpg", alt: "Crispy Kolkata Kathi Roll", accent: "#B45309" },
+  burger: { src: "/images/food/omelette.jpg", alt: "Gourmet Toasted Bites", accent: "#E11D48" },
+  dessert: { src: "/images/food/waffles.jpg", alt: "Belgian Chocolate Waffles", accent: "#DB2777" },
+  dosa: { src: "/images/food/omelette.jpg", alt: "Crispy Morning Breakfast", accent: "#047857" },
+  paratha: { src: "/images/food/paratha.jpg", alt: "Flaky Buttered Paratha", accent: "#B45309" },
+  taco: { src: "/images/food/momos.jpg", alt: "Spicy Street Bites", accent: "#4338CA" },
+  chaat: { src: "/images/food/momos.jpg", alt: "Spicy Campus Street Bites", accent: "#EA580C" },
+  cafe: { src: "/images/food/cafe.jpg", alt: "Iced Latte Cold Coffee", accent: "#6D28D9" },
 };
 
 export function FoodArtwork({
@@ -35,49 +32,31 @@ export function FoodArtwork({
   animated?: boolean;
   className?: string;
 }) {
-  const style = ART_STYLES[artworkKey] ?? ART_STYLES.biryani;
+  const photo = PHOTO_MAP[artworkKey] ?? PHOTO_MAP.biryani;
   const dims = {
-    sm: "w-12 h-12 rounded-2xl text-2xl",
-    md: "w-16 h-16 rounded-2xl text-[30px]",
-    lg: "w-full h-28 rounded-2xl text-5xl",
+    sm: "w-12 h-12 rounded-xl",
+    md: "w-16 h-16 rounded-2xl",
+    lg: "w-full h-28 rounded-2xl",
   };
   return (
     <div
       className={cn(
-        "relative bg-gradient-to-br flex items-center justify-center overflow-hidden shrink-0 border border-white/70",
-        style.bg,
+        "relative overflow-hidden shrink-0 border border-black/10 bg-[#14151B] group",
         dims[size],
         className
       )}
-      style={{ boxShadow: `0 6px 16px -4px ${style.ring}, inset 0 1px 0 rgba(255,255,255,0.85)` }}
+      style={{ boxShadow: `0 10px 24px -10px ${photo.accent}66` }}
     >
-      {/* Glossy diagonal sheen */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/25 to-white/40 pointer-events-none" />
-      <div
-        className="absolute -bottom-3 -right-3 w-12 h-12 rounded-full opacity-25"
-        style={{ backgroundColor: style.accent }}
-      />
-      <div
-        className="absolute -top-2 -left-2 w-8 h-8 rounded-full opacity-20"
-        style={{ backgroundColor: "#FFFFFF" }}
-      />
-      <span
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
         className={cn(
-          "relative z-10 select-none sticker-shadow",
-          animated && "animate-float-bob"
+          "w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110",
+          animated && "scale-[1.05]"
         )}
-        aria-hidden="true"
-      >
-        {style.emoji}
-      </span>
-      {size !== "sm" && (
-        <span
-          className="absolute top-1 right-1 text-[10px] leading-none opacity-85 select-none"
-          aria-hidden="true"
-        >
-          {style.garnish}
-        </span>
-      )}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5 pointer-events-none" />
     </div>
   );
 }
@@ -85,11 +64,11 @@ export function FoodArtwork({
 export function CampusTicker({ items }: { items: string[] }) {
   const doubled = [...items, ...items];
   return (
-    <div className="relative overflow-hidden rounded-full bg-[#17181E] text-white py-1.5 border border-[#2C2F3E] shadow-xs">
+    <div className="relative overflow-hidden rounded-full v-ticker py-1.5 border border-[var(--v-line)] shadow-xs">
       <div className="flex whitespace-nowrap animate-marquee gap-6 w-max px-3">
         {doubled.map((item, idx) => (
-          <span key={idx} className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-tight text-white/95">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FC8019] shrink-0" />
+          <span key={idx} className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-tight">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--v-accent)] shrink-0" />
             {item}
           </span>
         ))}
@@ -139,7 +118,6 @@ export function RadarBeacon({
 }
 
 export function FloatingFoodStickers({
-  emojis = ["🍕", "🍛", "🧋"],
   className,
 }: {
   emojis?: string[];
@@ -147,21 +125,16 @@ export function FloatingFoodStickers({
 }) {
   return (
     <div className={cn("pointer-events-none select-none overflow-hidden absolute inset-0", className)} aria-hidden="true">
-      {emojis[0] && (
-        <span className="absolute right-3 top-2 text-2xl opacity-30 animate-float-slow sticker-shadow">
-          {emojis[0]}
-        </span>
-      )}
-      {emojis[1] && (
-        <span className="absolute right-12 bottom-1.5 text-xl opacity-25 animate-float-delayed sticker-shadow">
-          {emojis[1]}
-        </span>
-      )}
-      {emojis[2] && (
-        <span className="absolute left-[46%] -top-1 text-lg opacity-20 animate-float-bob">
-          {emojis[2]}
-        </span>
-      )}
+      <img
+        src="/images/food/pizza.jpg"
+        alt=""
+        className="w-24 h-24 rounded-full object-cover absolute -right-4 -bottom-6 opacity-35 border-2 border-white/25 shadow-xl animate-float-slow"
+      />
+      <img
+        src="/images/food/biryani.jpg"
+        alt=""
+        className="w-16 h-16 rounded-full object-cover absolute right-14 -top-5 opacity-30 border border-white/20 shadow-lg animate-float-delayed"
+      />
     </div>
   );
 }
