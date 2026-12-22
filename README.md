@@ -1,7 +1,8 @@
 # TEAM BIRYANI — Swiggy Campus Mode
 
-> **Swiggy Food for Thought Challenge 2.0** · Target: **Rank 1**
-> *"What should Swiggy build next for India's college students?"*
+> **Swiggy Food for Thought Challenge 2.0** · Target: **Rank 1**  
+> *"What should Swiggy build next for India's college students?"*  
+> **Live App & Judge Cockpit:** https://team-biryani-swiggy-campus-mode.vercel.app
 
 **Swiggy Campus Mode** is the missing 4-year college counterpart to Swiggy **DeskEats** — built natively on **Swiggy MCP** with **zero hardware CapEx** and **zero fleet overhaul**. It transforms Swiggy from a transactional coupon app into India's daily campus food companion across **Food Delivery, Dineout, and Scenes**.
 
@@ -33,7 +34,7 @@ Open:
 - **Judge & Executive Console (recommended):** http://localhost:3000/judge
 - **Standalone Mobile App:** http://localhost:3000/app/home
 
-Verify TypeScript, 47 unit tests, and production build:
+Verify TypeScript, 67 unit & backend tests, and production build:
 ```bash
 npm run verify
 ```
@@ -73,9 +74,8 @@ Copy `.env.example` → `.env.local` only if you want optional live upgrades:
 ---
 
 ## Repository & Submission Assets
-- `PLAN.md` — Master execution & handoff specification
-- `PROGRESS.md` & `NEXT_STEPS.md` — Checkpoint & handoff tracker
-- `docs/deck/TEAM_BIRYANI_YourCollege.pdf` — Strict 5-slide submission deck (regenerated via `npm run deck`)
+- `docs/deck/TEAM_BIRYANI_YourCollege.pdf` & `.pptx` — Strict 5-slide submission deck (regenerated via `npm run deck`)
+- `docs/architecture/ARCHITECTURE.md` & `schema.sql` — Full-stack architecture diagram & PostgreSQL DDL
 - `docs/video/SCRIPT.md` — 90–120s demo video narration & shot list
 - `docs/research/` — 10-question primary survey, 1-hour gate audit & interview guides
 
