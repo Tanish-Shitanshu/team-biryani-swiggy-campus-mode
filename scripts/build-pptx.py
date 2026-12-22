@@ -280,8 +280,8 @@ for i, (v, l) in enumerate([("[[FILL]]", "Solo bikes / hr"), ("[[FILL]] m", "Avg
     add_textbox(s1, bx, 5.50, 1.66, 0.22, l, size=7.4, color=MUTED, align=PP_ALIGN.CENTER)
 
 add_rect(s1, 7.36, 6.02, 5.52, 0.94, GREEN_SOFT, GREEN_BORDER)
-add_textbox(s1, 7.52, 6.08, 5.20, 0.20, "STRATEGIC TAKEAWAY (LESSON FROM SWIGGY SNACC)", size=7.8, bold=True, color=GREEN_DARK)
-add_textbox(s1, 7.52, 6.29, 5.20, 0.60, "Zero Hardware CapEx Wins: Snacc's shutdown proved dark-kitchens & hardware bleed cash. Swiggy Campus Mode is 100% software on Swiggy's existing fleet, Student Rewards & MCP.", size=8.5, color=INK)
+add_textbox(s1, 7.52, 6.08, 5.20, 0.20, "THE EXACT SWIGGY LOOPHOLE WE TARGET", size=7.8, bold=True, color=GREEN_DARK)
+add_textbox(s1, 7.52, 6.29, 5.20, 0.60, "Swiggy owns offices (7,000+ DeskEats) & burns coupons on 3,500+ campuses, yet leaves solo hostel orders losing -₹2/order with zero pooling or social layer — while Snacc proved hardware CapEx fails.", size=8.4, color=INK)
 
 
 # =============================================================================
@@ -299,17 +299,17 @@ add_chrome(
 )
 
 loops = [
-    ("LOOP 1 • DAILY HABIT & MARGIN", "SpeakPay, Pools & Mess Radar", ORANGE_SOFT, ORANGE_BORDER, ORANGE_DARK, [
+    ("LOOP 1 • FIRST-IN-INDIA NOVELTY", "SpeakPay, Pools & Mess Radar", ORANGE_SOFT, ORANGE_BORDER, ORANGE_DARK, [
         "SpeakPay (4s Voice→Pay): Hinglish voice/text → Best 2 kitchens → UPI Pay. Works with 0 Coins & 0 history.",
         "5-Min Live Pool: Runs during prep (0 delay); 5-factor targeted pings; auto-picks Shared Bag vs Ride Along.",
         "Mess Radar & Tribes: Photo OCR / CSV upload → Top-15 quiz → k-means Tribes (Lauki vs Brinjal alerts).",
     ]),
-    ("LOOP 2 • GROUP OCCASIONS", "Envelopes, Outings & Split", VIOLET_SOFT, VIOLET_BORDER, VIOLET, [
+    ("LOOP 2 • AI GROUP NOVELTY", "Envelopes, Outings & Split", VIOLET_SOFT, VIOLET_BORDER, VIOLET, [
         "Prompt-to-Envelopes: 1 Hinglish prompt → 4 budget-capped meal packs → 20s group vote → winning cart.",
         "Shuttle Outing AI: Hidden private budgets → 3 Dineout + Scenes/Cinema timelines + Leave Now alert.",
         "Fixed-Budget Splitwise: Min-transfer settlement via UPI deep links & QR codes (zero RBI escrow).",
     ]),
-    ("LOOP 3 • CAMPUS SOCIAL MOAT", "Wall, Vibe Squads & ClubSync", GREEN_SOFT, GREEN_BORDER, GREEN_DARK, [
+    ("LOOP 3 • ZERO-CAC SOCIAL NOVELTY", "Wall, Vibe Squads & ClubSync", GREEN_SOFT, GREEN_BORDER, GREEN_DARK, [
         "Campus Wall + 5★ Nudges: Verified college feed; +5 Coins strictly on real distinct peer reorder conversions.",
         "Vibe Squads: Vibe DNA quiz → Persona → 4–6 peer Dineout groups (women-only safety toggle).",
         "ClubSync Sponsors: Auto-matches clubs & local kitchens for QR check-ins & printable GST invoices.",
@@ -485,17 +485,18 @@ style_table(
     highlight_row=3,
 )
 
-# 3 Bottom KPI Tiles
+# 3-Way Impact KPI Tiles
 kpis = [
-    ("₹5", "CAC / 5★ Nudge order\n(vs ₹250+ paid ads)", GREEN_SOFT, GREEN_BORDER, GREEN_DARK),
-    ("35%", "Real rider surplus\nretained by Swiggy", ORANGE_SOFT, ORANGE_BORDER, ORANGE_DARK),
-    ("₹0", "Hardware CapEx\n100% software on MCP", VIOLET_SOFT, VIOLET_BORDER, VIOLET),
+    ("STUDENT & CAC IMPACT", "-55% Fee", "₹40 → ₹18 or 19 Coins\n₹5 CAC / 5★ Nudge order", GREEN_SOFT, GREEN_BORDER, GREEN_DARK),
+    ("RIDER & MARGIN IMPACT", "-64% Cost", "₹42 → ₹15 rider cost/order\n35% surplus kept by Swiggy", ORANGE_SOFT, ORANGE_BORDER, ORANGE_DARK),
+    ("SWIGGY SCALE IMPACT", "₹0 CapEx", "100% software on MCP\n+35–50% order frequency", VIOLET_SOFT, VIOLET_BORDER, VIOLET),
 ]
-for i, (kv, ks, kbg, kbdr, kcol) in enumerate(kpis):
+for i, (ktag, kv, ks, kbg, kbdr, kcol) in enumerate(kpis):
     kx = 0.48 + i * 2.44
     add_rect(s4, kx, 5.88, 2.30, 1.08, kbg, kbdr)
-    add_textbox(s4, kx, 5.98, 2.30, 0.40, kv, size=22, bold=True, color=kcol, align=PP_ALIGN.CENTER)
-    add_textbox(s4, kx + 0.08, 6.42, 2.14, 0.46, ks, size=8, bold=True, color=INK_2, align=PP_ALIGN.CENTER)
+    add_textbox(s4, kx, 5.93, 2.30, 0.16, ktag, size=6.6, bold=True, color=kcol, align=PP_ALIGN.CENTER)
+    add_textbox(s4, kx, 6.08, 2.30, 0.36, kv, size=19, bold=True, color=kcol, align=PP_ALIGN.CENTER)
+    add_textbox(s4, kx + 0.08, 6.46, 2.14, 0.44, ks, size=7.6, bold=True, color=INK_2, align=PP_ALIGN.CENTER)
 
 # Right Column: 500-Campus Scale Hero + 5 Revenue Levers
 add_rect(s4, 7.82, 1.50, 5.06, 2.38, DARK_BG)
