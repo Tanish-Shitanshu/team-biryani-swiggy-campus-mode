@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-swiggy: #FC8019;
-  --color-swiggy-dark: #E46F0E;
-  --color-swiggy-hot: #FF5E1A;
-  --color-swiggy-soft: #FFF4E8;
-  --color-swiggy-border: #FFD3AA;
-  --color-ink: #17181E;
-  --color-ink-mid: #3A3D4D;
-  --color-muted: #686B78;
-  --color-line: #EFE1D3;
-  --color-canvas: #FFF7F0;
-  --color-surface: #FFFFFF;
+  --color-swiggy: var(--v-accent);
+  --color-swiggy-dark: var(--v-accent-dark);
+  --color-swiggy-hot: var(--v-accent-2);
+  --color-swiggy-soft: var(--v-accent-soft);
+  --color-swiggy-border: var(--v-accent-border);
+  --color-ink: var(--v-ink);
+  --color-ink-mid: var(--v-ink-mid);
+  --color-muted: var(--v-muted);
+  --color-line: var(--v-line);
+  --color-canvas: var(--v-bg);
+  --color-surface: var(--v-surface);
   --color-success: #1BA672;
   --color-success-soft: #E6FAF1;
   --color-indigo: #5046E5;
@@ -26,6 +26,104 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* ===== 4 Full-App Gen Z Vibe Themes (Switched Live!) ===== */
+:root,
+[data-vibe-theme="swiggy"] {
+  --v-bg: #F6F4F0;
+  --v-bg-glow-1: rgba(252, 128, 25, 0.09);
+  --v-bg-glow-2: rgba(23, 24, 30, 0.04);
+  --v-surface: #FFFFFF;
+  --v-surface-2: #FAF8F5;
+  --v-header: rgba(255, 255, 255, 0.88);
+  --v-ink: #111216;
+  --v-ink-mid: #3A3D45;
+  --v-muted: #6E717A;
+  --v-line: rgba(17, 18, 22, 0.09);
+  --v-accent: #FC8019;
+  --v-accent-2: #FF4D1A;
+  --v-accent-dark: #D96404;
+  --v-accent-soft: #FFF2E6;
+  --v-accent-border: #FFD1A8;
+  --v-accent-ink: #FFFFFF;
+  --v-hero-a: #14151B;
+  --v-hero-b: #241913;
+  --v-hero-c: #FC8019;
+  --v-ticker-bg: #111216;
+  --v-ticker-ink: #F9FAFB;
+}
+
+[data-vibe-theme="midnight"] {
+  --v-bg: #0A0B0F;
+  --v-bg-glow-1: rgba(255, 107, 44, 0.16);
+  --v-bg-glow-2: rgba(99, 102, 241, 0.12);
+  --v-surface: #14161E;
+  --v-surface-2: #1B1E29;
+  --v-header: rgba(14, 16, 22, 0.88);
+  --v-ink: #F5F6FA;
+  --v-ink-mid: #C4C8D4;
+  --v-muted: #878DA0;
+  --v-line: rgba(255, 255, 255, 0.10);
+  --v-accent: #FF6B2C;
+  --v-accent-2: #FF9E44;
+  --v-accent-dark: #E85518;
+  --v-accent-soft: rgba(255, 107, 44, 0.15);
+  --v-accent-border: rgba(255, 107, 44, 0.35);
+  --v-accent-ink: #FFFFFF;
+  --v-hero-a: #1A1215;
+  --v-hero-b: #1E1B2E;
+  --v-hero-c: #FF6B2C;
+  --v-ticker-bg: #FF6B2C;
+  --v-ticker-ink: #0A0B0F;
+}
+
+[data-vibe-theme="matcha"] {
+  --v-bg: #F3F5EE;
+  --v-bg-glow-1: rgba(47, 133, 90, 0.11);
+  --v-bg-glow-2: rgba(217, 119, 6, 0.06);
+  --v-surface: #FDFDFB;
+  --v-surface-2: #EBEEE4;
+  --v-header: rgba(253, 253, 251, 0.88);
+  --v-ink: #162018;
+  --v-ink-mid: #314235;
+  --v-muted: #5F7062;
+  --v-line: rgba(22, 32, 24, 0.10);
+  --v-accent: #2F855A;
+  --v-accent-2: #68A357;
+  --v-accent-dark: #226644;
+  --v-accent-soft: #E3EFE6;
+  --v-accent-border: #B3D4BD;
+  --v-accent-ink: #FFFFFF;
+  --v-hero-a: #132219;
+  --v-hero-b: #1F3526;
+  --v-hero-c: #3A9969;
+  --v-ticker-bg: #162018;
+  --v-ticker-ink: #DCE9DF;
+}
+
+[data-vibe-theme="acid"] {
+  --v-bg: #08080D;
+  --v-bg-glow-1: rgba(180, 255, 57, 0.13);
+  --v-bg-glow-2: rgba(139, 92, 246, 0.16);
+  --v-surface: #12121B;
+  --v-surface-2: #1A1A28;
+  --v-header: rgba(10, 10, 16, 0.88);
+  --v-ink: #F8FAFC;
+  --v-ink-mid: #CBD5E1;
+  --v-muted: #8E95AC;
+  --v-line: rgba(180, 255, 57, 0.16);
+  --v-accent: #B4FF39;
+  --v-accent-2: #8B5CF6;
+  --v-accent-dark: #93E01B;
+  --v-accent-soft: rgba(180, 255, 57, 0.12);
+  --v-accent-border: rgba(180, 255, 57, 0.36);
+  --v-accent-ink: #08080D;
+  --v-hero-a: #0E0B1D;
+  --v-hero-b: #1D123B;
+  --v-hero-c: #7C3AED;
+  --v-ticker-bg: #B4FF39;
+  --v-ticker-ink: #08080D;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -34,9 +132,49 @@
 html,
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-canvas);
-  color: var(--color-ink);
+  background-color: var(--v-bg);
+  color: var(--v-ink);
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Smooth theme adaptation for surfaces across dark Vibe themes */
+[data-vibe-theme="midnight"] .v-surface,
+[data-vibe-theme="acid"] .v-surface {
+  background-color: var(--v-surface) !important;
+  border-color: var(--v-line) !important;
+  color: var(--v-ink) !important;
+}
+[data-vibe-theme="midnight"] .bg-white,
+[data-vibe-theme="acid"] .bg-white,
+[data-vibe-theme="midnight"] .bg-white\/95,
+[data-vibe-theme="acid"] .bg-white\/95,
+[data-vibe-theme="midnight"] .bg-white\/92,
+[data-vibe-theme="acid"] .bg-white\/92,
+[data-vibe-theme="midnight"] .bg-white\/88,
+[data-vibe-theme="acid"] .bg-white\/88,
+[data-vibe-theme="midnight"] .bg-white\/85,
+[data-vibe-theme="acid"] .bg-white\/85 {
+  background-color: var(--v-surface) !important;
+  color: var(--v-ink);
+}
+[data-vibe-theme="midnight"] .text-\[\#17181E\],
+[data-vibe-theme="acid"] .text-\[\#17181E\],
+[data-vibe-theme="midnight"] .text-\[\#1B1E24\],
+[data-vibe-theme="acid"] .text-\[\#1B1E24\],
+[data-vibe-theme="midnight"] .text-\[\#3A3D4D\],
+[data-vibe-theme="acid"] .text-\[\#3A3D4D\],
+[data-vibe-theme="midnight"] .text-\[\#3D4152\],
+[data-vibe-theme="acid"] .text-\[\#3D4152\] {
+  color: var(--v-ink) !important;
+}
+[data-vibe-theme="midnight"] .border-\[\#EFE1D3\],
+[data-vibe-theme="acid"] .border-\[\#EFE1D3\],
+[data-vibe-theme="midnight"] .border-\[\#FFDAB8\],
+[data-vibe-theme="acid"] .border-\[\#FFDAB8\],
+[data-vibe-theme="midnight"] .border-\[\#E9E9EB\],
+[data-vibe-theme="acid"] .border-\[\#E9E9EB\] {
+  border-color: var(--v-line) !important;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -47,40 +185,47 @@ body {
   scrollbar-width: none;
 }
 
-/* ===== Warm Swiggy x Gen Z Surfaces ===== */
+/* ===== Theme-Reactive Surfaces ===== */
 .bg-campus-canvas {
-  background-color: #FFF7F0;
+  background-color: var(--v-bg);
   background-image:
-    radial-gradient(at 8% 4%, rgba(252, 128, 25, 0.14) 0px, transparent 42%),
-    radial-gradient(at 94% 16%, rgba(80, 70, 229, 0.08) 0px, transparent 36%),
-    radial-gradient(at 82% 84%, rgba(27, 166, 114, 0.08) 0px, transparent 38%),
-    radial-gradient(at 14% 88%, rgba(255, 94, 26, 0.10) 0px, transparent 42%),
-    radial-gradient(rgba(252, 128, 25, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+    radial-gradient(at 10% 0%, var(--v-bg-glow-1) 0px, transparent 48%),
+    radial-gradient(at 92% 18%, var(--v-bg-glow-2) 0px, transparent 42%);
+  transition: background-color 0.35s ease;
 }
 
 .bg-hero-swiggy {
-  background: linear-gradient(120deg, #FC8019 0%, #FF5E1A 45%, #FF8E2B 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 7s ease infinite;
+  background: linear-gradient(125deg, var(--v-hero-a) 0%, var(--v-hero-b) 48%, var(--v-hero-c) 128%);
+  background-size: 180% 180%;
+  animation: gradient-shift 9s ease infinite;
 }
 
 .bg-hero-midnight {
-  background: linear-gradient(135deg, #12131A 0%, #1F2233 52%, #2B1F2E 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 10s ease infinite;
+  background: linear-gradient(135deg, var(--v-hero-a) 0%, #171923 55%, var(--v-hero-b) 100%);
+  background-size: 180% 180%;
+  animation: gradient-shift 11s ease infinite;
 }
 
 .bg-hero-indigo {
-  background: linear-gradient(125deg, #4338CA 0%, #6D28D9 52%, #EC4899 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 9s ease infinite;
+  background: linear-gradient(125deg, #16142A 0%, #2D225A 52%, var(--v-accent) 138%);
+  background-size: 180% 180%;
+  animation: gradient-shift 10s ease infinite;
 }
 
 .bg-hero-mint {
-  background: linear-gradient(125deg, #0E8F60 0%, #1BA672 52%, #0EA5E9 100%);
-  background-size: 200% 200%;
-  animation: gradient-shift 9s ease infinite;
+  background: linear-gradient(125deg, #0D201A 0%, #114335 55%, #1BA672 128%);
+  background-size: 180% 180%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+.v-btn-accent {
+  background: linear-gradient(115deg, var(--v-accent) 0%, var(--v-accent-2) 100%);
+  color: var(--v-accent-ink);
+}
+
+.v-ticker {
+  background-color: var(--v-ticker-bg);
+  color: var(--v-ticker-ink);
 }
 
 .shimmer-card {
@@ -94,19 +239,15 @@ body {
   transform: translateX(-120%);
   background: linear-gradient(
     105deg,
-    transparent 32%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 68%
+    transparent 36%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 64%
   );
-  animation: shimmer-sweep 4.6s ease-in-out infinite;
+  animation: shimmer-sweep 5.8s ease-in-out infinite;
   pointer-events: none;
 }
 
-.sticker-shadow {
-  filter: drop-shadow(0 6px 10px rgba(23, 24, 30, 0.18));
-}
-
-/* ===== Dynamic Motion Keyframes ===== */
+/* ===== Dynamic Kinetic Motion Keyframes ===== */
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -114,23 +255,35 @@ body {
 }
 
 @keyframes shimmer-sweep {
-  0%, 55% { transform: translateX(-120%); }
+  0%, 60% { transform: translateX(-120%); }
   100% { transform: translateX(130%); }
+}
+
+@keyframes pizza-glide {
+  0% { transform: translate(28px, -18px) rotate(24deg) scale(0.92); opacity: 0.25; }
+  50% { transform: translate(-10px, 6px) rotate(-6deg) scale(1.03); opacity: 0.92; }
+  100% { transform: translate(28px, -18px) rotate(24deg) scale(0.92); opacity: 0.25; }
+}
+
+@keyframes slice-drift-x {
+  0% { transform: translateX(-30%) rotate(-12deg); opacity: 0; }
+  15%, 82% { opacity: 0.9; }
+  100% { transform: translateX(125%) rotate(14deg); opacity: 0; }
 }
 
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(-4deg); }
-  50% { transform: translateY(-7px) rotate(5deg); }
+  50% { transform: translateY(-7px) rotate(4deg); }
 }
 
 @keyframes float-delayed {
-  0%, 100% { transform: translateY(0px) rotate(6deg); }
-  50% { transform: translateY(-6px) rotate(-5deg); }
+  0%, 100% { transform: translateY(0px) rotate(5deg); }
+  50% { transform: translateY(-6px) rotate(-4deg); }
 }
 
 @keyframes float-bob {
   0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-4px) scale(1.06); }
+  50% { transform: translateY(-4px) scale(1.04); }
 }
 
 @keyframes marquee-scroll {
@@ -149,8 +302,8 @@ body {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 6px 18px rgba(252, 128, 25, 0.45), 0 0 0 0 rgba(252, 128, 25, 0.45); }
-  50% { box-shadow: 0 8px 24px rgba(252, 128, 25, 0.6), 0 0 0 8px rgba(252, 128, 25, 0); }
+  0%, 100% { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), 0 0 0 0 var(--v-accent-border); }
+  50% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30), 0 0 0 8px transparent; }
 }
 
 @keyframes pop-in {
@@ -158,10 +311,12 @@ body {
   100% { opacity: 1; transform: translateY(0px) scale(1); }
 }
 
-.animate-float-slow { animation: float-slow 3.6s ease-in-out infinite; }
-.animate-float-delayed { animation: float-delayed 4.2s ease-in-out infinite 0.7s; }
-.animate-float-bob { animation: float-bob 2.9s ease-in-out infinite; }
-.animate-marquee { animation: marquee-scroll 20s linear infinite; }
+.animate-pizza-glide { animation: pizza-glide 7s ease-in-out infinite; }
+.animate-slice-drift { animation: slice-drift-x 11s linear infinite; }
+.animate-float-slow { animation: float-slow 3.8s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 4.4s ease-in-out infinite 0.7s; }
+.animate-float-bob { animation: float-bob 3s ease-in-out infinite; }
+.animate-marquee { animation: marquee-scroll 22s linear infinite; }
 .animate-marquee:hover { animation-play-state: paused; }
 .animate-radar { animation: radar-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite; }
 .animate-glow-pulse { animation: glow-pulse 2.4s ease-in-out infinite; }
@@ -178,6 +333,8 @@ body {
   .bg-hero-indigo,
   .bg-hero-mint,
   .shimmer-card::after,
+  .animate-pizza-glide,
+  .animate-slice-drift,
   .animate-float-slow,
   .animate-float-delayed,
   .animate-float-bob,

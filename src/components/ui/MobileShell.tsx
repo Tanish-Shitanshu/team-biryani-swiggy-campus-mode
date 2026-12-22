@@ -26,6 +26,8 @@ import { subscribeMcpTrace } from "@/lib/mcp/client";
 import { subscribeSync } from "@/lib/sim/broadcast";
 import { formatTimeHHMM } from "@/lib/sim/clock";
 import { Avatar, SwiggyWordmark } from "@/components/ui/primitives";
+import { VibeThemeButton } from "@/components/ui/VibeThemeButton";
+import { SwiggyBotDrawer } from "@/components/ui/SwiggyBotDrawer";
 import { cn } from "@/lib/utils";
 import type { AppNotification, DeliveryPool, WallPost } from "@/lib/domain/types";
 
@@ -163,9 +165,7 @@ export function MobileShell({
         <SwiggyWordmark compact />
       </Link>
       <div className="flex items-center gap-1.5 shrink-0">
-        <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFF1E3] text-[10px] font-extrabold text-[#D95F00] border border-[#FFD1A6]">
-          {formatTimeHHMM(clockIso)}
-        </span>
+        <VibeThemeButton compact />
         <select
           aria-label="Switch demo persona"
           value={me.id}
@@ -206,13 +206,7 @@ export function MobileShell({
           <main className="flex-1 overflow-y-auto no-scrollbar pb-24">
             {children}
           </main>
-          <Link
-            href="/app/speakpay"
-            aria-label="Open SpeakPay Voice Checkout"
-            className="absolute bottom-[78px] right-4 z-40 w-13 h-13 rounded-full bg-gradient-to-br from-[#FC8019] to-[#FF5E1A] text-white animate-glow-pulse flex items-center justify-center transition-transform active:scale-95 border-2 border-white/80"
-          >
-            <Mic className="w-6 h-6" />
-          </Link>
+          <SwiggyBotDrawer />
           <nav className="sticky bottom-0 z-30 bg-white/92 backdrop-blur-xl border-t border-[#FFDAB8] px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(252,128,25,0.06)]">
             {MOBILE_NAV.map((item) => {
               const Icon = item.icon;
@@ -334,10 +328,10 @@ export function MobileShell({
             </nav>
           </div>
 
-          <div className="space-y-2 pt-3 border-t border-[#FFDAB8]">
-            <div className="px-3 py-2 rounded-xl bg-[#E6FAF1] border border-[#9FE3C4] flex items-center gap-2 text-[10.5px] font-extrabold text-[#0E8F60]">
+          <div className="space-y-2 pt-3 border-t border-[var(--v-line)]">
+            <div className="px-3 py-2 rounded-xl bg-[#1BA672]/10 border border-[#1BA672]/25 flex items-center gap-2 text-[10.5px] font-extrabold text-[#1BA672]">
               <Database className="w-3.5 h-3.5 shrink-0" />
-              <span>Live DB · 19 APIs Ready</span>
+              <span>Live DB · 27 APIs Ready</span>
             </div>
             <Link
               href="/judge"
@@ -367,6 +361,7 @@ export function MobileShell({
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
+              <VibeThemeButton />
               <button
                 onClick={() => setPhonePreview(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF1E3] hover:bg-[#FFE3C7] text-[#D95F00] border border-[#FFD1A6] text-xs font-extrabold transition cursor-pointer"
@@ -408,14 +403,8 @@ export function MobileShell({
             {children}
           </main>
 
-          {/* Floating SpeakPay Mic FAB (mobile + desktop corner) */}
-          <Link
-            href="/app/speakpay"
-            aria-label="Open SpeakPay Voice Checkout"
-            className="fixed bottom-[78px] lg:bottom-6 right-4 lg:right-6 z-40 w-13 h-13 lg:w-14 lg:h-14 rounded-full bg-gradient-to-br from-[#FC8019] to-[#FF5E1A] text-white animate-glow-pulse flex items-center justify-center transition-transform active:scale-95 border-2 border-white/80"
-          >
-            <Mic className="w-6 h-6" />
-          </Link>
+          {/* Global Live Swiggy Genie Bot (replaces static mic FAB) */}
+          <SwiggyBotDrawer />
 
           {/* Mobile Bottom Tab Dock (<1024px) */}
           <nav className="lg:hidden sticky bottom-0 z-30 bg-white/92 backdrop-blur-xl border-t border-[#FFDAB8] px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(252,128,25,0.06)]">

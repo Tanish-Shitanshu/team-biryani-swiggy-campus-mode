@@ -8,6 +8,8 @@ import { callMcpTool } from "@/lib/mcp/client";
 import { getStudentCoinBalance, computeMaxRedeemable } from "@/lib/domain/coins";
 import { Button, Card, Chip, WhyChip, VegBadge } from "@/components/ui/primitives";
 import { FoodArtwork, VoiceWaveBars, FloatingFoodStickers } from "@/components/ui/FoodArtwork";
+import { PaymentCheckoutModal } from "@/components/ui/PaymentCheckoutModal";
+import type { PaymentGateway } from "@/lib/db/repository";
 import { cn, formatINR, uid } from "@/lib/utils";
 import type { SpeakPayOption } from "@/lib/domain/speakpay";
 import type { ActiveOrder } from "@/lib/domain/types";
@@ -62,6 +64,8 @@ export default function SpeakPayPage() {
   const [useCoins, setUseCoins] = useState(false);
   const [paidOrder, setPaidOrder] = useState<ActiveOrder | null>(null);
   const [ratedValue, setRatedValue] = useState(0);
+  const [payOpen, setPayOpen] = useState(false);
+  const [payGateway, setPayGateway] = useState<PaymentGateway>("razorpay_upi");
 
   useEffect(() => {
     const win = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
@@ -413,17 +417,46 @@ export default function SpeakPayPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="primary" size="lg" onClick={() => handlePay("Google Pay UPI")}>
-                  GPay · {formatINR(finalPay)}
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={() => {
+                    setPayGateway("razorpay_upi");
+                    setPayOpen(true);
+                  }}
+                >
+                  Razorpay UPI · {formatINR(finalPay)}
                 </Button>
-                <Button variant="dark" size="lg" onClick={() => handlePay("PhonePe UPI")}>
-                  PhonePe UPI
+                <Button
+                  variant="dark"
+                  size="lg"
+                  onClick={() => {
+                    setPayGateway("paypal_sandbox");
+                    setPayOpen(true);
+                  }}
+                >
+                  PayPal Sandbox
                 </Button>
               </div>
               <div className="text-[10px] text-center text-[#686B78]">
-                Sandbox checkout · Zero real money moved · LIVE_ORDERING=false
+                Real server-backed Payment Intent + SHA-256 Sandbox Receipt (Test Fail supported!)
               </div>
             </Card>
+          )}
+
+          {selected && (
+            <PaymentCheckoutModal
+              open={payOpen}
+              onClose={() => setPayOpen(false)}
+              studentId={me.id}
+              amountInr={finalPay}
+              coinsUsed={coinsApplied}
+              initialGateway={payGateway}
+              description={`${selected.qty}× ${selected.item.name} · ${selected.restaurant.name}`}
+              onSuccess={(payment) => {
+                handlePay(payment.methodLabel);
+              }}
+            />
           )}
         </div>
       )}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { VibeThemeInitializer } from "@/components/ui/VibeThemeButton";
 
 export const metadata: Metadata = {
   title: "swiggy · Campus Mode | TEAM BIRYANI",
@@ -13,8 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased bg-[#F5F6F8] text-[#1B1E24] selection:bg-[#FC8019]/20 selection:text-[#1B1E24]">
+    <html lang="en" data-vibe-theme="swiggy">
+      <body className="antialiased bg-[var(--v-bg)] text-[var(--v-ink)] selection:bg-[var(--v-accent)]/20 selection:text-[var(--v-ink)]">
+        <VibeThemeInitializer />
         {children}
       </body>
     </html>

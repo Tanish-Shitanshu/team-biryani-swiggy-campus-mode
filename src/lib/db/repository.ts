@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import crypto from "node:crypto";
 import studentsData from "@/data/seed/students.json";
 import restaurantsData from "@/data/seed/restaurants.json";
 import menusData from "@/data/seed/menus.json";
@@ -16,6 +17,8 @@ import { computeTasteTribes } from "@/lib/domain/tribes";
 import { computeModeA, computeModeB } from "@/lib/domain/economics";
 import { computeCappedEarn, getDailyEarnedCoins, getStudentCoinBalance, computeMaxRedeemable } from "@/lib/domain/coins";
 import { computePoolWindowMinutes, selectPoolTargets } from "@/lib/domain/pool";
+import { deriveVibePersonaLabel, findTopVibeMatches, formVibeGroups } from "@/lib/domain/vibe";
+import { computeSplitLedger } from "@/lib/domain/split";
 import { moderateText } from "@/lib/ai/moderation";
 import { DEFAULT_ECONOMICS } from "@/config/economics";
 import type { DropZoneId } from "@/config/campus";
@@ -40,9 +43,31 @@ import type {
   SplitLedger,
   Student,
   TasteTribe,
+  VibeDNA,
+  VibeGroup,
   WallPost,
 } from "@/lib/domain/types";
 import type { AuditEntry, DatabaseMeta, OutingBooking } from "./schema";
+
+export type PaymentGateway = "razorpay_upi" | "paypal_sandbox" | "test_card";
+
+export interface PaymentTransaction {
+  id: string;
+  gateway: PaymentGateway;
+  gatewayOrderId: string;
+  gatewayPaymentId?: string;
+  studentId: string;
+  amountInr: number;
+  amountUsd: number;
+  coinsUsed: number;
+  description: string;
+  methodLabel: string;
+  status: "created" | "captured" | "failed";
+  receiptSignature?: string;
+  failureReason?: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface CampusDatabase {
   meta: DatabaseMeta;
@@ -59,8 +84,10 @@ export interface CampusDatabase {
   cityRuns: CityRun[];
   pools: DeliveryPool[];
   orders: ActiveOrder[];
+  payments: PaymentTransaction[];
   coinTxs: CoinTx[];
   wallPosts: WallPost[];
+  vibeGroups: VibeGroup[];
   splitLedgers: SplitLedger[];
   outingBookings: OutingBooking[];
   notifications: AppNotification[];
@@ -161,10 +188,12 @@ export function buildSeedDatabase(): CampusDatabase {
   const messMenu = structuredClone(messMenuData as MessMenu);
   const topDishes = extractTopDishes(messMenu, 15).map((d) => d.dish);
   const tribes = computeTasteTribes(students, topDishes, 42);
+  const anchorStudent = students.find((s) => s.id === "tanish") ?? students[0];
+  const vibeGroups = formVibeGroups(students, restaurants, anchorStudent);
 
   return {
     meta: {
-      schemaVersion: "1.0.0",
+      schemaVersion: "1.1.0",
       engine: "atomic-json-file-db",
       seededAt: now,
       updatedAt: now,
@@ -183,8 +212,10 @@ export function buildSeedDatabase(): CampusDatabase {
     cityRuns: structuredClone(cityRunsData as CityRun[]),
     pools: [],
     orders: [],
+    payments: [],
     coinTxs: structuredClone(INITIAL_COIN_TXS),
     wallPosts: structuredClone(INITIAL_WALL_POSTS),
+    vibeGroups,
     splitLedgers: [],
     outingBookings: [],
     notifications: [],
@@ -225,6 +256,12 @@ export function loadDatabase(forceDisk = false): CampusDatabase {
       const raw = fs.readFileSync(dbPath, "utf8");
       const parsed = JSON.parse(raw) as CampusDatabase;
       if (parsed?.meta?.schemaVersion && Array.isArray(parsed.students)) {
+        // Seamless forward-migration for older local runtime files
+        if (!Array.isArray(parsed.payments)) parsed.payments = [];
+        if (!Array.isArray(parsed.vibeGroups) || parsed.vibeGroups.length === 0) {
+          const anchor = parsed.students.find((s) => s.id === "tanish") ?? parsed.students[0];
+          parsed.vibeGroups = formVibeGroups(parsed.students, parsed.restaurants, anchor);
+        }
         memoryCache = parsed;
         cachedPath = dbPath;
         return parsed;
@@ -296,8 +333,10 @@ export function getDbStats() {
       pools: db.pools.length,
       openPools: db.pools.filter((p) => p.status === "open").length,
       orders: db.orders.length,
+      payments: db.payments.length,
       coinTxs: db.coinTxs.length,
       wallPosts: db.wallPosts.length,
+      vibeGroups: db.vibeGroups.length,
       splitLedgers: db.splitLedgers.length,
       outingBookings: db.outingBookings.length,
       notifications: db.notifications.length,
@@ -699,4 +738,200 @@ export function recordOutingBookingInDb(booking: Omit<OutingBooking, "id" | "boo
   });
   saveDatabase(db);
   return created;
+}
+
+// ===== Simulated Payment Gateway (Razorpay UPI / PayPal Sandbox / Card) =====
+
+const USD_RATE = 84.0;
+
+export function createPaymentIntentInDb(input: {
+  studentId: string;
+  gateway: PaymentGateway;
+  amountInr: number;
+  coinsUsed?: number;
+  description: string;
+  methodLabel: string;
+}) {
+  const db = loadDatabase();
+  const student = db.students.find((s) => s.id === input.studentId);
+  if (!student) throw new Error(`Unknown studentId: ${input.studentId}`);
+
+  const now = new Date().toISOString();
+  const amountInr = Math.max(1, Math.round(input.amountInr));
+  const prefix =
+    input.gateway === "paypal_sandbox"
+      ? "PAYID-PP"
+      : input.gateway === "test_card"
+      ? "pi_card"
+      : "order_rzp";
+  const tx: PaymentTransaction = {
+    id: uid("pay"),
+    gateway: input.gateway,
+    gatewayOrderId: `${prefix}_${crypto.randomBytes(5).toString("hex").toUpperCase()}`,
+    studentId: student.id,
+    amountInr,
+    amountUsd: Number((amountInr / USD_RATE).toFixed(2)),
+    coinsUsed: input.coinsUsed ?? 0,
+    description: input.description,
+    methodLabel: input.methodLabel,
+    status: "created",
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  db.payments.unshift(tx);
+  appendAudit(db, {
+    source: "rest",
+    action: "payment.intent",
+    actorId: student.id,
+    summary: `Created ${input.gateway} intent ${tx.gatewayOrderId} for ₹${tx.amountInr} ($${tx.amountUsd})`,
+  });
+  saveDatabase(db);
+  return tx;
+}
+
+export function confirmPaymentIntentInDb(
+  paymentId: string,
+  outcome: "captured" | "failed" = "captured",
+  failureReason?: string
+) {
+  const db = loadDatabase();
+  const tx = db.payments.find((p) => p.id === paymentId);
+  if (!tx) throw new Error(`Payment not found: ${paymentId}`);
+
+  const now = new Date().toISOString();
+  tx.updatedAt = now;
+  if (outcome === "failed") {
+    tx.status = "failed";
+    tx.failureReason = failureReason ?? "Simulated bank decline (test failure)";
+  } else {
+    tx.status = "captured";
+    tx.gatewayPaymentId =
+      tx.gateway === "paypal_sandbox"
+        ? `CAP-PP-${crypto.randomBytes(4).toString("hex").toUpperCase()}`
+        : `pay_${crypto.randomBytes(6).toString("hex")}`;
+    tx.receiptSignature = crypto
+      .createHash("sha256")
+      .update(`${tx.id}|${tx.gatewayOrderId}|${tx.gatewayPaymentId}|${tx.amountInr}|${now}`)
+      .digest("hex")
+      .slice(0, 24);
+    tx.failureReason = undefined;
+  }
+
+  appendAudit(db, {
+    source: "rest",
+    action: outcome === "captured" ? "payment.captured" : "payment.failed",
+    actorId: tx.studentId,
+    summary: `${tx.gatewayOrderId} → ${tx.status} (₹${tx.amountInr})`,
+  });
+  saveDatabase(db);
+  return tx;
+}
+
+// ===== Live Backend Vibe Matching =====
+
+export function getVibeOverviewFromDb(studentId: string) {
+  const db = loadDatabase();
+  const student = db.students.find((s) => s.id === studentId) ?? db.students[0];
+  const personaLabel = deriveVibePersonaLabel(student.vibeDNA);
+  const matches = findTopVibeMatches(student, db.students, 8);
+  return {
+    studentId: student.id,
+    vibeDNA: student.vibeDNA,
+    personaLabel,
+    matches: matches.map((m) => ({
+      studentId: m.student.id,
+      name: m.student.name,
+      firstName: m.student.firstName,
+      initials: m.student.initials,
+      avatarColor: m.student.avatarColor,
+      dept: m.student.dept,
+      score: m.score,
+      why: m.why,
+    })),
+    groups: db.vibeGroups,
+  };
+}
+
+export function updateVibeProfileInDb(studentId: string, dna: VibeDNA) {
+  const db = loadDatabase();
+  const student = db.students.find((s) => s.id === studentId);
+  if (!student) throw new Error(`Unknown studentId: ${studentId}`);
+
+  const personaLabel = deriveVibePersonaLabel(dna);
+  student.vibeDNA = { ...dna, personaLabel };
+  db.vibeGroups = formVibeGroups(db.students, db.restaurants, student);
+
+  appendAudit(db, {
+    source: "rest",
+    action: "vibe.profile_update",
+    actorId: student.id,
+    summary: `${student.firstName} updated Vibe DNA → "${personaLabel}" (${db.vibeGroups.length} live groups)`,
+  });
+  saveDatabase(db);
+  return getVibeOverviewFromDb(student.id);
+}
+
+export function toggleJoinVibeGroupInDb(groupId: string, studentId: string) {
+  const db = loadDatabase();
+  const group = db.vibeGroups.find((g) => g.id === groupId);
+  if (!group) throw new Error(`Vibe group not found: ${groupId}`);
+  const student = db.students.find((s) => s.id === studentId);
+  if (!student) throw new Error(`Unknown studentId: ${studentId}`);
+
+  const has = group.memberIds.includes(studentId);
+  group.memberIds = has
+    ? group.memberIds.filter((id) => id !== studentId)
+    : [...group.memberIds, studentId];
+
+  appendAudit(db, {
+    source: "rest",
+    action: "vibe.group_toggle",
+    actorId: studentId,
+    summary: `${student.firstName} ${has ? "left" : "joined"} Vibe group "${group.name}" (${group.memberIds.length} members)`,
+  });
+  saveDatabase(db);
+  return { group, joined: !has };
+}
+
+export function bookVibeGroupInDb(groupId: string, studentId: string) {
+  const db = loadDatabase();
+  const group = db.vibeGroups.find((g) => g.id === groupId);
+  if (!group) throw new Error(`Vibe group not found: ${groupId}`);
+  const student = db.students.find((s) => s.id === studentId) ?? db.students[0];
+
+  group.booked = true;
+  const splitId = uid("split_vibe");
+  const members = group.memberIds.map((id) => {
+    const s = db.students.find((x) => x.id === id) ?? student;
+    return { studentId: s.id, name: s.firstName, upiVpa: s.upiVpa };
+  });
+  const ledger = computeSplitLedger({
+    id: splitId,
+    title: `Vibe Outing · ${group.suggestedRestaurantName ?? "Campus Café"}`,
+    total: Math.max(1, members.length) * 325,
+    mode: "equal",
+    payerId: student.id,
+    members,
+  });
+  db.splitLedgers.unshift(ledger);
+  db.outingBookings.unshift({
+    id: uid("obk"),
+    planId: group.id,
+    title: `${group.name} @ ${group.suggestedRestaurantName ?? "Café"}`,
+    studentId: student.id,
+    groupSize: members.length,
+    perHeadCost: 325,
+    leaveNowAt: group.suggestedSlot ?? "17:00",
+    bookedAt: new Date().toISOString(),
+  });
+
+  appendAudit(db, {
+    source: "rest",
+    action: "vibe.group_book",
+    actorId: student.id,
+    summary: `Booked Dineout Vibe Outing "${group.name}" (${members.length} guests, split ${splitId})`,
+  });
+  saveDatabase(db);
+  return { group, splitLedger: ledger };
 }

@@ -44,6 +44,20 @@ export default function VibePage() {
 
   const me = students.find((s) => s.id === personaId) ?? students[0];
   const [subTab, setSubTab] = useState<"matches" | "quiz">("matches");
+  const [liveSynced, setLiveSynced] = useState(false);
+
+  // Hydrate live Vibe Groups & persona from persistent backend DB
+  React.useEffect(() => {
+    fetch(`/api/vibe?studentId=${encodeURIComponent(me.id)}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.groups && Array.isArray(data.groups)) {
+          setVibeGroups(data.groups);
+          setLiveSynced(true);
+        }
+      })
+      .catch(() => {});
+  }, [me.id, setVibeGroups]);
 
   const personaLabel = deriveVibePersonaLabel(me.vibeDNA);
   const topMatches = useMemo(() => findTopVibeMatches(me, students, 6), [me, students]);
@@ -70,7 +84,29 @@ export default function VibePage() {
 
   const handleComputeMatches = async () => {
     const label = deriveVibePersonaLabel(me.vibeDNA);
-    updateVibeDNA(me.id, { ...me.vibeDNA, personaLabel: label });
+    const updatedDna = { ...me.vibeDNA, personaLabel: label };
+    updateVibeDNA(me.id, updatedDna);
+    try {
+      const r = await fetch("/api/vibe/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: me.id, vibeDNA: updatedDna }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        setVibeGroups(data.groups ?? []);
+        setLiveSynced(true);
+        showToast({
+          title: `Persona saved: ${data.personaLabel}`,
+          subtitle: `Synced ${data.groups?.length ?? 0} live squads to DB!`,
+          tone: "indigo",
+        });
+        setSubTab("matches");
+        return;
+      }
+    } catch {
+      // Fallback to local MCP compute if offline
+    }
     await callMcpTool({
       server: "campus-mcp",
       tool: "match_vibe_groups",
@@ -83,9 +119,48 @@ export default function VibePage() {
     setSubTab("matches");
   };
 
+  const handleToggleJoinGroup = async (groupId: string) => {
+    try {
+      const r = await fetch(`/api/vibe/groups/${encodeURIComponent(groupId)}/join`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: me.id }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const nextGroups = computedGroups.map((g) => (g.id === groupId ? data.group : g));
+        setVibeGroups(nextGroups);
+        showToast({
+          title: data.joined ? `Joined ${data.group.name}!` : `Left ${data.group.name}`,
+          subtitle: "Saved live to backend DB",
+          tone: data.joined ? "green" : "dark",
+        });
+      }
+    } catch {
+      showToast({ title: "Could not sync join", tone: "dark" });
+    }
+  };
+
   const handleBookGroupOuting = async (groupId: string) => {
     const group = computedGroups.find((g) => g.id === groupId);
     if (!group) return;
+    try {
+      const r = await fetch(`/api/vibe/groups/${encodeURIComponent(groupId)}/book`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: me.id }),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        bookVibeGroupOuting(groupId);
+        addSplitLedger(data.splitLedger);
+        showToast({ title: `Booked ${group.name} live!`, subtitle: "Persisted to Outings & Split Ledger", tone: "green" });
+        router.push(`/app/split/${data.splitLedger.id}`);
+        return;
+      }
+    } catch {
+      // fallback below
+    }
     await callMcpTool({
       server: "swiggy-sim",
       tool: "book_table",
@@ -121,7 +196,7 @@ export default function VibePage() {
       <div>
         <h1 className="text-lg font-black text-[#1B1E24]">Vibe Squads (Improved VibeTable)</h1>
         <div className="text-[10.5px] text-[#158A5E] font-bold flex items-center gap-1">
-          <ShieldCheck className="w-3 h-3" /> Verified college IDs · Public venues only
+          <ShieldCheck className="w-3 h-3" /> Verified college IDs · Public venues only {liveSynced ? "· LIVE DB SYNCED" : ""}
         </div>
       </div>
 
@@ -305,9 +380,18 @@ export default function VibePage() {
                     <CheckCircle2 className="w-4 h-4" /> Dineout Table Booked &amp; Split Created!
                   </div>
                 ) : (
-                  <Button variant="primary" size="sm" className="w-full" onClick={() => handleBookGroupOuting(g.id)}>
-                    Book Dineout Vibe Outing &amp; Split
-                  </Button>
+                  <div className="grid grid-cols-[auto_1fr] gap-2">
+                    <Button
+                      variant={g.memberIds.includes(me.id) ? "outline" : "secondary"}
+                      size="sm"
+                      onClick={() => handleToggleJoinGroup(g.id)}
+                    >
+                      {g.memberIds.includes(me.id) ? "Leave" : "Join"}
+                    </Button>
+                    <Button variant="primary" size="sm" className="w-full" onClick={() => handleBookGroupOuting(g.id)}>
+                      Book Dineout &amp; Split
+                    </Button>
+                  </div>
                 )}
               </Card>
             ))}

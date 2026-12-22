@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -17,6 +17,8 @@ import {
   Coins,
   ShieldCheck,
   Zap,
+  Palette,
+  ArrowUpRight,
 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { CAMPUS_CONFIG, getHostelById, getDropZoneById } from "@/config/campus";
@@ -24,28 +26,25 @@ import { extractTopDishes, buildMessAlertsForDate } from "@/lib/domain/mess";
 import { getStudentCoinBalance } from "@/lib/domain/coins";
 import { formatDateISO, formatTimeHHMM } from "@/lib/sim/clock";
 import { Card, Chip, WhyChip } from "@/components/ui/primitives";
-import {
-  FoodArtwork,
-  CampusTicker,
-  VoiceWaveBars,
-  RadarBeacon,
-  FloatingFoodStickers,
-} from "@/components/ui/FoodArtwork";
+import { FoodArtwork, CampusTicker, VoiceWaveBars, RadarBeacon } from "@/components/ui/FoodArtwork";
+import { KineticHeroFoodOverlay, KineticFoodConveyor } from "@/components/ui/FoodMotionLayer";
+import { VIBE_THEMES, applyVibeTheme, type VibeThemeId } from "@/components/ui/VibeThemeButton";
 import { Countdown } from "@/components/ui/Countdown";
 import restaurantsData from "@/data/seed/restaurants.json";
 import type { Restaurant } from "@/lib/domain/types";
+import { cn } from "@/lib/utils";
 
 const restaurants = restaurantsData as Restaurant[];
 
 const CRAVING_STORIES = [
-  { key: "biryani", label: "Biryani", href: "/app/pool/new?restaurant=melrose_biryani", ring: "from-[#FC8019] to-[#FF3D68]" },
-  { key: "egg", label: "Omelette", href: "/app/speakpay", ring: "from-[#F59E0B] to-[#FC8019]" },
-  { key: "chai", label: "Chai", href: "/app/speakpay", ring: "from-[#EA580C] to-[#F59E0B]" },
-  { key: "pizza", label: "Pizza", href: "/app/envelopes", ring: "from-[#E11D48] to-[#FC8019]" },
-  { key: "momos", label: "Momos", href: "/app/pool/new", ring: "from-[#0284C7] to-[#6366F1]" },
-  { key: "dessert", label: "Waffles", href: "/app/vibe", ring: "from-[#DB2777] to-[#8B5CF6]" },
-  { key: "healthy", label: "Protein", href: "/app/speakpay", ring: "from-[#10B981] to-[#0EA5E9]" },
-  { key: "roll", label: "Rolls", href: "/app/speakpay", ring: "from-[#D97706] to-[#E11D48]" },
+  { key: "biryani", label: "Biryani", href: "/app/pool/new?restaurant=melrose_biryani" },
+  { key: "egg", label: "Omelette", href: "/app/speakpay" },
+  { key: "chai", label: "Chai", href: "/app/speakpay" },
+  { key: "pizza", label: "Pizza", href: "/app/envelopes" },
+  { key: "momos", label: "Momos", href: "/app/pool/new" },
+  { key: "dessert", label: "Waffles", href: "/app/vibe" },
+  { key: "healthy", label: "Protein", href: "/app/speakpay" },
+  { key: "roll", label: "Rolls", href: "/app/speakpay" },
 ];
 
 export default function HomePage() {
@@ -60,6 +59,8 @@ export default function HomePage() {
   const pools = useAppStore((s) => s.pools);
   const coinTxs = useAppStore((s) => s.coinTxs);
   const orders = useAppStore((s) => s.orders);
+
+  const [activeTheme, setActiveTheme] = useState<VibeThemeId>("swiggy");
 
   const me = students.find((s) => s.id === personaId) ?? students[0];
   const hostel = getHostelById(me.hostelId);
@@ -89,96 +90,153 @@ export default function HomePage() {
   const tickerItems = [
     `${messDigest.totalPredictedSkips} skipping mess tonight`,
     "5-min Pool saves ₹15–₹25/student",
-    "SpeakPay: Bread omelette in 4s",
-    "City Run: 16/20 at Roma Trattoria",
-    "ClubSync: Free hackathon meal boxes",
-    "0 Coins needed on first SpeakPay order",
+    "SpeakPay: Razorpay UPI + PayPal Sandbox",
+    "Live Vibe Matching synced to backend DB",
+    "Swiggy Genie Bot online 24×7",
+    "0 Coins needed on first order",
   ];
 
+  const handleThemePick = (id: VibeThemeId) => {
+    setActiveTheme(id);
+    applyVibeTheme(id);
+  };
+
   return (
-    <div className="px-3.5 py-3 space-y-3.5">
-      {/* Verified Campus Location & Coins Header */}
+    <div className="px-3.5 py-3 space-y-4">
+      {/* Location & Coins Studio Row */}
       <div className="flex items-start justify-between gap-2 animate-pop-in">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-[13px] font-black text-[#17181E]">
-            <MapPin className="w-4 h-4 text-[#FC8019] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[13px] font-black text-[var(--v-ink)]">
+            <MapPin className="w-4 h-4 text-[var(--v-accent)] shrink-0" />
             <span className="truncate">{dropZone.name}</span>
           </div>
           <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
-            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0E8F60] bg-[#E6FAF1] border border-[#B7EBCE] px-1.5 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#1BA672]">
               <ShieldCheck className="w-3 h-3" />
               {CAMPUS_CONFIG.name} · {hostel.shortName}
             </span>
-            {hostel.curfewHour && (
-              <Chip tone="danger">Curfew {hostel.curfewHour}</Chip>
-            )}
+            {hostel.curfewHour && <Chip tone="danger">Curfew {hostel.curfewHour}</Chip>}
           </div>
         </div>
         <Link
           href="/app/wallet"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-[#17181E] to-[#2C2F40] text-white shadow-sm shrink-0 hover:scale-[1.03] transition"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--v-surface)] border border-[var(--v-line)] text-[var(--v-ink)] shadow-xs shrink-0 hover:border-[var(--v-accent)] transition"
         >
-          <Coins className="w-3.5 h-3.5 text-[#FDBA74]" />
+          <Coins className="w-3.5 h-3.5 text-[var(--v-accent)]" />
           <span className="text-xs font-black">{coinBalance}</span>
         </Link>
       </div>
 
-      {/* Live Infinite Campus Ticker Tape */}
+      {/* Sharp Editorial Ticker */}
       <CampusTicker items={tickerItems} />
 
-      {/* Animated SpeakPay Hero Card with Floating Food Stickers */}
+      {/* Flagship Editorial Hero w/ Gliding Vector Pizza Slice + Ramen + Coffee */}
       <Link
         href="/app/speakpay"
-        className="block relative rounded-3xl bg-hero-swiggy shimmer-card p-4 text-white shadow-[0_12px_28px_rgba(252,128,25,0.34)] active:scale-[0.99] transition animate-pop-in"
+        className="block relative rounded-3xl bg-hero-swiggy shimmer-card p-5 lg:p-6 text-white shadow-[0_18px_40px_rgba(0,0,0,0.22)] border border-white/10 active:scale-[0.99] transition animate-pop-in"
       >
-        <FloatingFoodStickers emojis={["🍳", "🍛", "🧋"]} />
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/20 backdrop-blur text-[9.5px] font-black uppercase tracking-wider">
-                <Sparkles className="w-3 h-3" /> SpeakPay · 4-Sec Checkout
+        <KineticHeroFoodOverlay />
+        <div className="relative z-10 flex items-center justify-between gap-4">
+          <div className="min-w-0 max-w-[540px]">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/12 backdrop-blur border border-white/15 text-[9.5px] font-black uppercase tracking-[0.14em]">
+                <Sparkles className="w-3 h-3 text-[var(--v-accent)]" /> SpeakPay · Voice to Sandbox Pay
               </span>
-              <VoiceWaveBars colorClass="bg-white/90" className="h-3" />
+              <VoiceWaveBars colorClass="bg-[var(--v-accent)]" className="h-3" />
             </div>
-            <div className="text-[16px] font-black mt-1.5 leading-snug tracking-tight">
-              &ldquo;Bread omelette&rdquo; or &ldquo;My usual roll&rdquo;
-            </div>
-            <div className="text-[10.5px] font-semibold text-white/90 mt-0.5">
-              Best 2 picks → straight to UPI · Works with 0 Coins
+            <h1 className="text-xl lg:text-2xl font-black mt-2 leading-[1.15] tracking-tight">
+              Crave it. Say it. Pay in 4 seconds.
+            </h1>
+            <p className="text-[11.5px] text-white/75 mt-1 font-medium">
+              Best 2 campus picks → Razorpay UPI / PayPal Sandbox Checkout. Works even with 0 Coins.
+            </p>
+            <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full v-btn-accent text-[11px] font-black shadow-md">
+              <Mic className="w-3.5 h-3.5" /> Try &ldquo;Bread omelette&rdquo; <ArrowUpRight className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-white text-[#FC8019] shadow-lg flex items-center justify-center shrink-0">
-            <Mic className="w-6 h-6" />
+          <div className="hidden sm:flex w-16 h-16 rounded-2xl bg-white/10 backdrop-blur border border-white/15 items-center justify-center shrink-0">
+            <Mic className="w-7 h-7 text-[var(--v-accent)]" />
           </div>
         </div>
       </Link>
 
-      {/* Scrollable Gen Z Craving Stories Strip */}
-      <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
-        {CRAVING_STORIES.map((story) => (
-          <Link key={story.key} href={story.href} className="flex flex-col items-center gap-1 shrink-0 group">
-            <div className={`p-[2.5px] rounded-[20px] bg-gradient-to-tr ${story.ring} group-hover:scale-105 transition`}>
-              <div className="p-[2px] bg-white rounded-[17px]">
-                <FoodArtwork artworkKey={story.key} size="sm" className="w-11 h-11 rounded-[14px] text-xl border-0" />
+      {/* Moving Vector Food Conveyor Ribbon */}
+      <KineticFoodConveyor />
+
+      {/* Gen Z Vibe Studio — Live Full-App Theme Switcher Section */}
+      <div className="rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] p-3.5 space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-[var(--v-accent-soft)] border border-[var(--v-accent-border)] flex items-center justify-center">
+              <Palette className="w-3.5 h-3.5 text-[var(--v-accent)]" />
+            </span>
+            <div>
+              <div className="text-xs font-black tracking-tight text-[var(--v-ink)]">
+                Gen Z Vibe Switch — Change the Entire App Palette
+              </div>
+              <div className="text-[10px] text-[var(--v-muted)]">
+                Tap a drop mood to re-skin every screen instantaneously
               </div>
             </div>
-            <span className="text-[10px] font-extrabold text-[#3A3D4D]">{story.label}</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          {VIBE_THEMES.map((t) => {
+            const isActive = activeTheme === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => handleThemePick(t.id)}
+                className={cn(
+                  "flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition cursor-pointer",
+                  isActive
+                    ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)]"
+                    : "border-[var(--v-line)] bg-[var(--v-surface-2)] hover:border-[var(--v-accent-border)]"
+                )}
+              >
+                <div className="min-w-0">
+                  <div className="text-[11px] font-black text-[var(--v-ink)] truncate">{t.name}</div>
+                  <div className="text-[9.5px] text-[var(--v-muted)] truncate">{t.vibe}</div>
+                </div>
+                <div className="flex -space-x-1 shrink-0">
+                  {t.swatches.map((hex, i) => (
+                    <span
+                      key={i}
+                      className="w-3.5 h-3.5 rounded-full border border-white/80"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Craving Strip */}
+      <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
+        {CRAVING_STORIES.map((story) => (
+          <Link key={story.key} href={story.href} className="flex flex-col items-center gap-1 shrink-0 group">
+            <div className="p-[2px] rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] group-hover:border-[var(--v-accent)] transition">
+              <FoodArtwork artworkKey={story.key} size="sm" className="w-12 h-12 rounded-[14px] text-xl border-0" />
+            </div>
+            <span className="text-[10px] font-extrabold text-[var(--v-ink-mid)]">{story.label}</span>
           </Link>
         ))}
       </div>
 
-      {/* Active Order Tracking Strip */}
+      {/* Active Order Strip */}
       {myActiveOrder && (
         <Link href="/app/speakpay" className="block">
-          <Card className="p-3 bg-gradient-to-r from-[#E6FAF1] to-[#DCFCE7] border-[#86EFAC]">
+          <Card className="p-3 border-[#1BA672]/40 bg-[#1BA672]/10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <RadarBeacon color="#1BA672" />
                 <div>
-                  <div className="text-[10px] font-black text-[#0E8F60] uppercase tracking-wider">
+                  <div className="text-[10px] font-black text-[#1BA672] uppercase tracking-wider">
                     Live Order · {myActiveOrder.status.replace("_", " ")}
                   </div>
-                  <div className="text-xs font-extrabold text-[#17181E]">
+                  <div className="text-xs font-extrabold text-[var(--v-ink)]">
                     {myActiveOrder.restaurantName} · ₹{myActiveOrder.total}
                   </div>
                 </div>
@@ -189,202 +247,175 @@ export default function HomePage() {
         </Link>
       )}
 
-      {/* Live Campus Delivery Pool Banner (Real-Time!) */}
+      {/* Open Delivery Pools */}
       {openPools.length > 0 && (
         <div className="space-y-2">
           {openPools.slice(0, 2).map((pool) => {
             const isMember = pool.participants.some((p) => p.studentId === me.id);
             const anchor = students.find((s) => s.id === pool.anchorId);
             const isFriend = anchor?.friends.includes(me.id) || me.friends.includes(pool.anchorId);
-            const displayWho = isFriend && anchor ? `${anchor.firstName}` : "A student nearby";
+            const displayWho = isFriend && anchor ? anchor.firstName : "A student nearby";
             return (
               <Link key={pool.id} href={`/app/pool/${pool.id}`} className="block">
-                <Card className="relative p-3.5 bg-hero-midnight shimmer-card text-white border-[#2E3245]">
-                  <FloatingFoodStickers emojis={["🍛", "⚡"]} />
-                  <div className="relative z-10 flex items-start justify-between gap-2">
+                <div className="relative p-3.5 rounded-2xl bg-hero-midnight shimmer-card text-white border border-white/10">
+                  <div className="relative z-10 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <RadarBeacon color="#1BA672" />
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
-                          {isMember ? "Your Active Delivery Pool" : "Live Campus Pool Open!"}
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[var(--v-accent)]">
+                          {isMember ? "Your Active Delivery Pool" : "Live Campus Pool Open"}
                         </span>
                       </div>
-                      <div className="text-xs font-black mt-1 truncate">
+                      <div className="text-xs font-black mt-0.5 truncate">
                         {isMember ? pool.restaurantName : `${displayWho} ordered from ${pool.restaurantName}`}
                       </div>
-                      <div className="text-[10.5px] text-white/80 mt-0.5">
+                      <div className="text-[10.5px] text-white/75">
                         {pool.participants.length}/6 joined · Save ₹22–₹24/student
                       </div>
                     </div>
-                    <div className="text-right shrink-0 bg-white/10 backdrop-blur px-2.5 py-1 rounded-xl border border-white/15">
-                      <Countdown closesAt={pool.closesAt} className="text-sm font-black text-[#FDBA74]" />
-                      <div className="text-[8.5px] text-white/70 uppercase font-bold">Left</div>
+                    <div className="text-right shrink-0 bg-white/10 px-2.5 py-1 rounded-xl border border-white/15">
+                      <Countdown closesAt={pool.closesAt} className="text-sm font-black text-white" />
+                      <div className="text-[8px] text-white/70 uppercase font-bold">Left</div>
                     </div>
                   </div>
-                </Card>
+                </div>
               </Link>
             );
           })}
         </div>
       )}
 
-      {/* Weather + Personalized Mess Radar Card */}
-      <Card className="p-3 bg-gradient-to-br from-white to-[#FFF4E8] border-[#FFDAB8]">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-1.5">
-            <span className="w-6 h-6 rounded-lg bg-[#EEF0FF] flex items-center justify-center">
-              <CloudRain className="w-3.5 h-3.5 text-[#5046E5]" />
-            </span>
-            <span className="text-[11px] font-extrabold text-[#17181E]">
-              {weatherInfo.tempC}°C · {isBadWeather ? "Rainy/Chilly" : weatherInfo.condition}
-            </span>
+      {/* Mess Radar Status */}
+      <div className="rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] p-3.5 space-y-2.5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-[11px] font-extrabold text-[var(--v-ink)]">
+            <CloudRain className="w-3.5 h-3.5 text-[var(--v-accent)]" />
+            {weatherInfo.tempC}°C · {isBadWeather ? "Rainy/Chilly" : weatherInfo.condition}
           </div>
-          <span className="text-[10px] font-extrabold text-[#D95F00] bg-[#FFF1E3] px-2 py-0.5 rounded-full flex items-center gap-1 border border-[#FFD1A6]">
+          <span className="text-[10px] font-mono font-bold text-[var(--v-muted)] flex items-center gap-1">
             <Clock className="w-3 h-3" /> {formatTimeHHMM(clockIso)}
           </span>
         </div>
 
         {messDigest.myAlert ? (
-          <div className="rounded-2xl bg-gradient-to-r from-[#FFF0E0] to-[#FFE2C6] border border-[#FFBE85] p-3 relative overflow-hidden">
-            <div className="flex items-start justify-between gap-2 relative z-10">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <Chip tone="orange">
-                    <Flame className="w-2.5 h-2.5" /> Skip Alert
-                  </Chip>
-                  <WhyChip
-                    title="Why am I seeing this Mess alert?"
-                    reasons={[
-                      messDigest.myAlert.reason,
-                      `${messDigest.myAlert.tribeSkippingCount} members of ${messDigest.myAlert.tribeName} predicted skipping`,
-                      `Alert fires only when pSkip ≥ 0.60 (${messDigest.myAlert.probability})`,
-                    ]}
-                    formula="pSkip = 0.15 + 0.55×maxDislike + 0.10×weather + 0.10×exam + 0.10×(hist−0.5)"
-                  />
-                </div>
-                <div className="text-xs font-black text-[#17181E] mt-1">
-                  Dinner: {messDigest.myAlert.dish}
-                </div>
-                <div className="text-[10.5px] text-[#5C3A1E] font-semibold mt-0.5">
-                  {messDigest.myAlert.tribeSkippingCount} {messDigest.myAlert.tribeName} skipping too.
-                </div>
+          <div className="rounded-xl bg-[var(--v-accent-soft)] border border-[var(--v-accent-border)] p-3 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <Chip tone="orange"><Flame className="w-2.5 h-2.5" /> Skip Alert</Chip>
+                <WhyChip
+                  title="Why am I seeing this Mess alert?"
+                  reasons={[
+                    messDigest.myAlert.reason,
+                    `${messDigest.myAlert.tribeSkippingCount} members of ${messDigest.myAlert.tribeName} predicted skipping`,
+                  ]}
+                  formula="pSkip = 0.15 + 0.55×maxDislike + 0.10×weather + 0.10×exam + 0.10×(hist−0.5)"
+                />
               </div>
-              <Link
-                href="/app/mess"
-                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FC8019] to-[#FF5E1A] text-white text-[10.5px] font-black shadow-sm shrink-0"
-              >
-                Escape
-              </Link>
+              <div className="text-xs font-black text-[var(--v-ink)] mt-1">
+                Dinner: {messDigest.myAlert.dish}
+              </div>
+              <div className="text-[10.5px] text-[var(--v-muted)]">
+                {messDigest.myAlert.tribeSkippingCount} {messDigest.myAlert.tribeName} skipping too.
+              </div>
             </div>
+            <Link href="/app/mess" className="v-btn-accent px-3 py-1.5 rounded-xl text-[10.5px] font-black shrink-0">
+              Escape
+            </Link>
           </div>
         ) : (
-          <div className="rounded-2xl bg-gradient-to-r from-[#E6FAF1] to-[#D1FAE5] border border-[#86EFAC] p-3 flex items-center justify-between gap-2">
+          <div className="rounded-xl bg-[var(--v-surface-2)] border border-[var(--v-line)] p-3 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <RadarBeacon color="#1BA672" size="sm" />
-                <span className="text-[10px] font-black text-[#0E8F60] uppercase tracking-wider">
+                <span className="text-[10px] font-black text-[#1BA672] uppercase tracking-wider">
                   No Skip Alert for {me.firstName}
                 </span>
               </div>
-              <div className="text-xs font-black text-[#17181E] mt-0.5 truncate">
-                Dinner: {messDigest.day?.meals.dinner[0]} (you like it!)
+              <div className="text-xs font-black text-[var(--v-ink)] mt-0.5 truncate">
+                Dinner: {messDigest.day?.meals.dinner[0]} (matched to your quiz)
               </div>
-              <div className="text-[10px] font-semibold text-[#166534]">
+              <div className="text-[10px] text-[var(--v-muted)]">
                 {messDigest.totalPredictedSkips} peers skipping · {topDishesCount} dishes mapped
               </div>
             </div>
-            <Link href="/app/mess" className="text-[10.5px] font-black text-[#0E8F60] bg-white px-2.5 py-1.5 rounded-xl border border-[#86EFAC] shrink-0">
+            <Link href="/app/mess" className="text-[10.5px] font-black text-[var(--v-accent)] shrink-0">
               Radar →
             </Link>
           </div>
         )}
-      </Card>
-
-      {/* 4 Vibrant Gen Z Tinted Campus Feature Tiles (2-col mobile, 4-col laptop!) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-3.5">
-        <Link href="/app/envelopes" className="block group">
-          <div className="relative overflow-hidden p-3 h-full rounded-2xl bg-gradient-to-br from-[#EEF0FF] via-[#E0E4FF] to-[#F3E8FF] border border-[#C7CBFF] shadow-xs group-hover:-translate-y-0.5 transition">
-            <span className="absolute -right-1 -bottom-1 text-3xl opacity-25 select-none animate-float-slow">🍕</span>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#5046E5] to-[#7C3AED] text-white flex items-center justify-center mb-2 shadow-sm">
-              <PartyPopper className="w-4 h-4" />
-            </div>
-            <div className="text-xs font-black text-[#1E1B4B]">Party Envelopes</div>
-            <div className="text-[10px] font-semibold text-[#4338CA] mt-0.5">Prompt → 4 packs → Split</div>
-          </div>
-        </Link>
-        <Link href="/app/outing" className="block group">
-          <div className="relative overflow-hidden p-3 h-full rounded-2xl bg-gradient-to-br from-[#E6FAF1] via-[#D1FAE5] to-[#E0F2FE] border border-[#9FE3C4] shadow-xs group-hover:-translate-y-0.5 transition">
-            <span className="absolute -right-1 -bottom-1 text-3xl opacity-25 select-none animate-float-delayed">🎬</span>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0E8F60] to-[#0EA5E9] text-white flex items-center justify-center mb-2 shadow-sm">
-              <Bus className="w-4 h-4" />
-            </div>
-            <div className="text-xs font-black text-[#064E3B]">Shuttle Outing</div>
-            <div className="text-[10px] font-semibold text-[#047857] mt-0.5">Food + Movie + Alert</div>
-          </div>
-        </Link>
-        <Link href="/app/mess" className="block group">
-          <div className="relative overflow-hidden p-3 h-full rounded-2xl bg-gradient-to-br from-[#FFF4E5] via-[#FFE5C9] to-[#FEF3C7] border border-[#FFCE99] shadow-xs group-hover:-translate-y-0.5 transition">
-            <span className="absolute -right-1 -bottom-1 text-3xl opacity-25 select-none animate-float-bob">🥘</span>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FC8019] to-[#F59E0B] text-white flex items-center justify-center mb-2 shadow-sm">
-              <UtensilsCrossed className="w-4 h-4" />
-            </div>
-            <div className="text-xs font-black text-[#7C2D12]">Mess &amp; Tribes</div>
-            <div className="text-[10px] font-semibold text-[#C2410C] mt-0.5">Upload → Swipe → Alerts</div>
-          </div>
-        </Link>
-        <Link href="/app/vibe" className="block group">
-          <div className="relative overflow-hidden p-3 h-full rounded-2xl bg-gradient-to-br from-[#FFF0F3] via-[#FFE0E8] to-[#F5E8FF] border border-[#FBCFE8] shadow-xs group-hover:-translate-y-0.5 transition">
-            <span className="absolute -right-1 -bottom-1 text-3xl opacity-25 select-none animate-float-slow">🧇</span>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#9333EA] text-white flex items-center justify-center mb-2 shadow-sm">
-              <Users className="w-4 h-4" />
-            </div>
-            <div className="text-xs font-black text-[#881337]">Vibe Squads</div>
-            <div className="text-[10px] font-semibold text-[#BE123C] mt-0.5">Match vibe → Dineout</div>
-          </div>
-        </Link>
       </div>
 
-      {/* Campus Favourite Kitchens (Start a Pool!) */}
+      {/* 4 Architectural Campus Action Tiles (Zero Childish Pastels!) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        {[
+          { href: "/app/envelopes", icon: PartyPopper, title: "Party Envelopes", sub: "Prompt → 4 packs → Split", meta: "01" },
+          { href: "/app/outing", icon: Bus, title: "Shuttle Outing", sub: "Food + Movie + Leave Alert", meta: "02" },
+          { href: "/app/mess", icon: UtensilsCrossed, title: "Mess & Tribes", sub: "Upload → Swipe → Alerts", meta: "03" },
+          { href: "/app/vibe", icon: Users, title: "Vibe Squads", sub: "Live backend match → Outing", meta: "04" },
+        ].map((tile) => {
+          const Icon = tile.icon;
+          return (
+            <Link key={tile.href} href={tile.href} className="block group">
+              <div className="p-3.5 h-full rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] hover:border-[var(--v-accent)] transition flex flex-col justify-between gap-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--v-accent-soft)] border border-[var(--v-accent-border)] text-[var(--v-accent)] flex items-center justify-center">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="font-mono text-[10px] font-bold text-[var(--v-muted)]">{tile.meta}</span>
+                </div>
+                <div>
+                  <div className="text-xs font-black text-[var(--v-ink)] group-hover:text-[var(--v-accent)] transition">
+                    {tile.title}
+                  </div>
+                  <div className="text-[10px] text-[var(--v-muted)] mt-0.5">{tile.sub}</div>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Campus Favourite Kitchens */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-black text-[#17181E] flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-[#FC8019]" /> Start a Delivery Pool Nearby
+          <h2 className="text-sm font-black text-[var(--v-ink)] flex items-center gap-1.5 tracking-tight">
+            <Zap className="w-4 h-4 text-[var(--v-accent)]" /> Start a Delivery Pool Nearby
           </h2>
-          <Link href="/app/pool/new" className="text-[11px] font-black text-[#D95F00] flex items-center bg-[#FFF1E3] px-2 py-0.5 rounded-full border border-[#FFD1A6]">
+          <Link
+            href="/app/pool/new"
+            className="text-[10.5px] font-black text-[var(--v-accent)] flex items-center"
+          >
             See All <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3">
-          {campusSpots.map((r, i) => (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+          {campusSpots.map((r) => (
             <Link key={r.id} href={`/app/pool/new?restaurant=${r.id}`} className="block group">
-              <Card className="p-2.5 flex items-center gap-3 hover:border-[#FC8019] hover:-translate-y-0.5 transition-all bg-gradient-to-r from-white to-[#FFF9F2]">
-                <FoodArtwork artworkKey={r.artworkKey} size="md" animated={i === 0} />
+              <div className="p-2.5 rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] hover:border-[var(--v-accent)] flex items-center gap-3 transition">
+                <FoodArtwork artworkKey={r.artworkKey} size="md" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-[13px] font-black text-[#17181E] truncate">{r.name}</div>
-                    <span className="px-1.5 py-0.5 rounded-lg bg-[#1BA672] text-white text-[10px] font-black shrink-0 shadow-xs">
+                    <div className="text-[13px] font-black text-[var(--v-ink)] truncate">{r.name}</div>
+                    <span className="px-1.5 py-0.5 rounded-lg bg-[#1BA672] text-white text-[10px] font-black shrink-0">
                       {r.rating}★
                     </span>
                   </div>
-                  <div className="text-[10.5px] text-[#686B78] font-medium truncate">
-                    {r.cuisines.join(" · ")}
-                  </div>
+                  <div className="text-[10.5px] text-[var(--v-muted)] truncate">{r.cuisines.join(" · ")}</div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[10px] font-extrabold text-[#3A3D4D]">
+                    <span className="text-[10px] font-extrabold text-[var(--v-ink-mid)]">
                       {r.prepMin + Math.round(r.distanceKm * 4)} mins
                     </span>
                     <Chip tone="orange">Pool → ₹16–₹25 fee</Chip>
                   </div>
                 </div>
-              </Card>
+              </div>
             </Link>
           ))}
         </div>
       </div>
 
-      {/* Honesty Footer */}
-      <div className="text-center text-[9.5px] font-bold text-[#9A7B62] pt-1 pb-1">
-        TEAM BIRYANI Prototype · Sandbox data via Simulated Swiggy MCP
+      <div className="text-center text-[9.5px] font-mono text-[var(--v-muted)] pt-1 pb-2">
+        TEAM BIRYANI · Swiggy Campus Mode · Live DB + Razorpay/PayPal Sandbox + Genie Bot
       </div>
     </div>
   );

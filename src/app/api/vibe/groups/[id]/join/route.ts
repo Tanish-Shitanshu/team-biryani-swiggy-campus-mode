@@ -1,0 +1,28 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { toggleJoinVibeGroupInDb } from "@/lib/db/repository";
+
+export const runtime = "nodejs";
+
+const JoinSchema = z.object({ studentId: z.string().min(1) });
+
+export async function POST(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await context.params;
+    const body = await req.json();
+    const parsed = JoinSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Invalid studentId" }, { status: 400 });
+    }
+    const result = toggleJoinVibeGroupInDb(id, parsed.data.studentId);
+    return NextResponse.json(result);
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Failed to update group" },
+      { status: 400 }
+    );
+  }
+}
