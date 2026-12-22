@@ -6,20 +6,7 @@ export const runtime = "nodejs";
 
 const ConfirmSchema = z.object({
   outcome: z.enum(["captured", "failed"]).default("captured"),
-  failureReason: z.string().optional(),
-  fallbackIntent: z
-    .object({
-      gateway: z.enum(["razorpay_upi", "paypal_sandbox", "test_card"]).optional(),
-      gatewayOrderId: z.string().optional(),
-      studentId: z.string().optional(),
-      amountInr: z.number().optional(),
-      amountUsd: z.number().optional(),
-      coinsUsed: z.number().optional(),
-      description: z.string().optional(),
-      methodLabel: z.string().optional(),
-      createdAt: z.string().optional(),
-    })
-    .optional(),
+  failureReason: z.string().max(160).optional(),
 });
 
 export async function POST(
@@ -33,12 +20,9 @@ export async function POST(
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid confirmation payload" }, { status: 400 });
     }
-    const payment = confirmPaymentIntentInDb(
-      id,
-      parsed.data.outcome,
-      parsed.data.failureReason,
-      parsed.data.fallbackIntent
-    );
+    // Payments must already exist on the server (created via create-intent);
+    // unknown ids are rejected instead of being fabricated from client data.
+    const payment = confirmPaymentIntentInDb(id, parsed.data.outcome, parsed.data.failureReason);
     return NextResponse.json({ payment });
   } catch (err) {
     return NextResponse.json(

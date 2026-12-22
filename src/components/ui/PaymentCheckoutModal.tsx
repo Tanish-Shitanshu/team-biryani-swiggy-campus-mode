@@ -25,6 +25,8 @@ export interface PaymentCheckoutProps {
   coinsUsed?: number;
   description: string;
   initialGateway?: PaymentGateway;
+  refType?: "order" | "pool" | "split" | "envelope" | "bot" | "wall";
+  refId?: string;
   onSuccess: (payment: PaymentTransaction) => void;
 }
 
@@ -66,6 +68,8 @@ export function PaymentCheckoutModal({
   coinsUsed = 0,
   description,
   initialGateway = "razorpay_upi",
+  refType,
+  refId,
   onSuccess,
 }: PaymentCheckoutProps) {
   const [gateway, setGateway] = useState<PaymentGateway>(initialGateway);
@@ -101,6 +105,8 @@ export function PaymentCheckoutModal({
           coinsUsed,
           description,
           methodLabel,
+          refType,
+          refId,
         }),
       });
       if (!intentRes.ok) throw new Error("Could not create payment intent");
@@ -116,7 +122,6 @@ export function PaymentCheckoutModal({
         body: JSON.stringify({
           outcome: simulateFail ? "failed" : "captured",
           failureReason: simulateFail ? "Bank declined (simulated failure)" : undefined,
-          fallbackIntent: intent,
         }),
       });
       if (!confRes.ok) throw new Error("Payment verification failed");

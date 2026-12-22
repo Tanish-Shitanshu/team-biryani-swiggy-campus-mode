@@ -6,12 +6,14 @@ import { Sparkles, Users, ShieldCheck, Calendar, CheckCircle2 } from "lucide-rea
 import { useAppStore } from "@/store/useAppStore";
 import { deriveVibePersonaLabel, findTopVibeMatches, formVibeGroups } from "@/lib/domain/vibe";
 import { computeSplitLedger } from "@/lib/domain/split";
+import { estimatePerHeadCost } from "@/lib/domain/pricing";
 import { callMcpTool } from "@/lib/mcp/client";
 import { Button, Card, Chip, WhyChip, Avatar, Tabs } from "@/components/ui/primitives";
 import { FloatingFoodStickers } from "@/components/ui/FoodArtwork";
 import { cn, uid } from "@/lib/utils";
 import restaurantsData from "@/data/seed/restaurants.json";
-import type { Restaurant, Student } from "@/lib/domain/types";
+import menusData from "@/data/seed/menus.json";
+import type { MenuItem, Restaurant, Student } from "@/lib/domain/types";
 
 const restaurants = restaurantsData as Restaurant[];
 const ALL_INTERESTS = ["F1", "cricket", "anime", "gaming", "coding", "music", "gym", "startups", "books", "cinema"];
@@ -177,11 +179,14 @@ export default function VibePage() {
       const s = students.find((x) => x.id === id) ?? me;
       return { studentId: s.id, name: s.firstName, upiVpa: s.upiVpa };
     });
+    // Offline fallback mirrors the server: per-head cost derived from the
+    // suggested restaurant's real menu prices (no flat ₹325 magic number).
+    const perHeadCost = estimatePerHeadCost(menusData as MenuItem[], group.suggestedRestaurantId);
     addSplitLedger(
       computeSplitLedger({
         id: splitId,
         title: `Vibe Outing · ${group.suggestedRestaurantName ?? "Café"}`,
-        total: group.memberIds.length * 325,
+        total: group.memberIds.length * perHeadCost,
         mode: "equal",
         payerId: me.id,
         members,

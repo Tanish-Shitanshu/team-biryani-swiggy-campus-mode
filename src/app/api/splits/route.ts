@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadDatabase, saveSplitLedgerInDb } from "@/lib/db/repository";
-import type { SplitLedger } from "@/lib/domain/types";
+import { SplitLedgerSchema } from "@/lib/db/schema";
 
 export const runtime = "nodejs";
 
@@ -14,11 +14,15 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json()) as { ledger?: SplitLedger; actorId?: string };
-    if (!body?.ledger?.id || !Array.isArray(body.ledger.transfers)) {
-      return NextResponse.json({ error: "Invalid split ledger payload" }, { status: 400 });
+    const body = (await req.json().catch(() => ({}))) as { ledger?: unknown; actorId?: string };
+    const parsed = SplitLedgerSchema.safeParse(body?.ledger);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid split ledger payload", details: parsed.error.flatten() },
+        { status: 400 }
+      );
     }
-    const saved = saveSplitLedgerInDb(body.ledger, body.actorId);
+    const saved = saveSplitLedgerInDb(parsed.data, body.actorId);
     return NextResponse.json({ ledger: saved }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

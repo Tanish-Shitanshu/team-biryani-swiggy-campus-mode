@@ -46,6 +46,12 @@ export default function SplitLedgerPage() {
   }
 
   const handleModeChange = (mode: string) => {
+    // Honest redistribution: reuse each participant's persisted itemTotal when
+    // present (real per-person dish values from the pool/envelope flow) and an
+    // equal share otherwise — never synthetic 1.2×/0.93× multipliers. Custom %
+    // likewise falls back to an equal percentage split, not invented weights.
+    const equalShare = Math.round(ledger.total / Math.max(1, ledger.participants.length));
+    const equalPct = Math.round(100 / Math.max(1, ledger.participants.length));
     const updated = computeSplitLedger({
       id: ledger.id,
       title: ledger.title,
@@ -53,12 +59,12 @@ export default function SplitLedgerPage() {
       mode: mode as SplitMode,
       payerId: ledger.payerId,
       budgetCap: ledger.budgetCap,
-      members: ledger.participants.map((p, idx) => ({
+      members: ledger.participants.map((p) => ({
         studentId: p.studentId,
         name: p.name,
         upiVpa: p.upiVpa,
-        itemTotal: p.itemTotal || Math.round((ledger.total / ledger.participants.length) * (idx === 0 ? 1.2 : 0.93)),
-        customSharePct: idx === 0 ? 40 : Math.round(60 / Math.max(1, ledger.participants.length - 1)),
+        itemTotal: p.itemTotal > 0 ? p.itemTotal : equalShare,
+        customSharePct: p.customSharePct && p.customSharePct > 0 ? p.customSharePct : equalPct,
       })),
     });
     addSplitLedger(updated);
@@ -163,6 +169,8 @@ export default function SplitLedgerPage() {
           studentId={payTransfer.fromId}
           amountInr={payTransfer.amount}
           description={`Split Settlement: ${payTransfer.fromName} → ${payTransfer.toName}`}
+          refType="split"
+          refId={ledger.id}
           onSuccess={() => {
             if (!payTransfer.settled) {
               toggleTransferSettled(ledger.id, payTransfer.fromId, payTransfer.toId);

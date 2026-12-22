@@ -224,3 +224,25 @@ export function pickWinningEnvelope(envelopes: Envelope[]): Envelope | null {
     return a.total - b.total;
   })[0];
 }
+
+/**
+ * Distributes the winning envelope's item units across split members
+ * round-robin (payer first) so each member's `itemTotal` reflects the real
+ * dishes they are settling for — enabling a genuinely itemized Splitwise ledger
+ * instead of an arbitrary equal quarter of the bill.
+ */
+export function distributeEnvelopeItemsToMembers(
+  items: EnvelopeItem[],
+  memberIds: string[]
+): Array<{ studentId: string; itemTotal: number }> {
+  const totals = memberIds.map((studentId) => ({ studentId, itemTotal: 0 }));
+  if (memberIds.length === 0) return totals;
+  let cursor = 0;
+  for (const envelopeItem of items) {
+    for (let unit = 0; unit < envelopeItem.qty; unit++) {
+      totals[cursor % memberIds.length].itemTotal += envelopeItem.item.price;
+      cursor++;
+    }
+  }
+  return totals;
+}

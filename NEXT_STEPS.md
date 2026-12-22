@@ -24,3 +24,7 @@ Only Tanish's optional real-world personalization and submission steps remain:
    - Open `/judge` → **Guided Demo** and record following `docs/video/SCRIPT.md` second-by-second.
 7. **Re-verify Before Submitting:**
    - Run `npm run doctor` and `npm run verify` if you edit any config/source file after personalization.
+8. **Raise the Money-Flow Fixes PR (current session's work):**
+   - Run `npm run verify` locally (typecheck + expanded tests + build) and attach the output to the PR.
+   - Branch: `fix/value-aware-money-flows`; stage `src/ tests/ PROGRESS.md NEXT_STEPS.md`; commit via `bash scripts/checkpoint.sh "fix(money): value-aware splits, pool settlement, server-priced orders, coin & payment guards"`.
+   - PR base `main`; merge only with a green `npm run verify` run pasted into the PR body.

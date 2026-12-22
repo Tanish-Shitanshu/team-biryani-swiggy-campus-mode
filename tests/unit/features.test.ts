@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildEnvelopes, pickWinningEnvelope } from "@/lib/domain/envelopes";
+import { buildEnvelopes, pickWinningEnvelope, distributeEnvelopeItemsToMembers } from "@/lib/domain/envelopes";
 import { computeSplitLedger } from "@/lib/domain/split";
 import { computeVibeSimilarity, deriveVibePersonaLabel, formVibeGroups } from "@/lib/domain/vibe";
 import { planShuttleOutings } from "@/lib/domain/outing";
@@ -76,6 +76,25 @@ describe("Split Ledger", () => {
     });
     expect(itemized.participants.reduce((s, p) => s + p.amountOwed, 0)).toBe(1000);
     expect(itemized.participants[1].amountOwed).toBe(600);
+  });
+
+  it("distributes winning envelope dish units across members so itemTotals reflect real order values", () => {
+    const melroseItems = menus.filter((m) => m.restaurantId === "melrose_biryani").slice(0, 2);
+    expect(melroseItems.length).toBe(2);
+    const envelopeItems = [
+      { item: melroseItems[0], restaurantName: "Melrose Biryani House", qty: 2 },
+      { item: melroseItems[1], restaurantName: "Melrose Biryani House", qty: 1 },
+    ];
+    const memberIds = ["tanish", "mohit", "riya"];
+    const distributed = distributeEnvelopeItemsToMembers(envelopeItems, memberIds);
+    const expectedTotal = melroseItems[0].price * 2 + melroseItems[1].price;
+    expect(distributed.reduce((s, d) => s + d.itemTotal, 0)).toBe(expectedTotal);
+    expect(distributed.map((d) => d.studentId)).toEqual(memberIds);
+    // Round-robin unit assignment: payer and first member each receive one unit
+    // of the qty-2 dish, the third member receives the single-unit dish.
+    expect(distributed[0].itemTotal).toBe(melroseItems[0].price);
+    expect(distributed[1].itemTotal).toBe(melroseItems[0].price);
+    expect(distributed[2].itemTotal).toBe(melroseItems[1].price);
   });
 });
 
