@@ -26,8 +26,12 @@ import { extractTopDishes, buildMessAlertsForDate } from "@/lib/domain/mess";
 import { getStudentCoinBalance } from "@/lib/domain/coins";
 import { formatDateISO, formatTimeHHMM } from "@/lib/sim/clock";
 import { Card, Chip, WhyChip } from "@/components/ui/primitives";
-import { FoodArtwork, CampusTicker, VoiceWaveBars, RadarBeacon } from "@/components/ui/FoodArtwork";
-import { KineticHeroFoodOverlay, KineticFoodConveyor } from "@/components/ui/FoodMotionLayer";
+import { FoodArtwork, CampusTicker, RadarBeacon } from "@/components/ui/FoodArtwork";
+import {
+  DynamicHeroCarousel,
+  LiveCampusPulseBar,
+  LivePhotoConveyor,
+} from "@/components/ui/DynamicCampusStage";
 import { VIBE_THEMES, applyVibeTheme, type VibeThemeId } from "@/components/ui/VibeThemeButton";
 import { Countdown } from "@/components/ui/Countdown";
 import restaurantsData from "@/data/seed/restaurants.json";
@@ -130,40 +134,14 @@ export default function HomePage() {
       {/* Sharp Editorial Ticker */}
       <CampusTicker items={tickerItems} />
 
-      {/* Flagship Photographic Hero w/ Nano Banana Dark Obsidian Flat-Lay */}
-      <Link
-        href="/app/speakpay"
-        className="block relative rounded-3xl overflow-hidden bg-[#121318] p-5 lg:p-7 text-white shadow-[0_22px_48px_rgba(0,0,0,0.28)] border border-white/10 active:scale-[0.99] transition animate-pop-in group"
-      >
-        <img
-          src="/images/food/hero-feast.jpg"
-          alt="Steaming biryani, wood-fired pizza slice, and iced coffee"
-          className="absolute inset-0 w-full h-full object-cover object-right opacity-90 transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0E0F14]/95 via-[#0E0F14]/78 to-[#0E0F14]/15 pointer-events-none" />
-        <div className="relative z-10 flex items-center justify-between gap-4">
-          <div className="min-w-0 max-w-[490px]">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[9.5px] font-black uppercase tracking-[0.14em]">
-                <Sparkles className="w-3 h-3 text-[var(--v-accent)]" /> SpeakPay · Voice to Sandbox Pay
-              </span>
-              <VoiceWaveBars colorClass="bg-[var(--v-accent)]" className="h-3" />
-            </div>
-            <h1 className="text-xl lg:text-[26px] font-black mt-2.5 leading-[1.12] tracking-tight drop-shadow-sm">
-              Crave it. Say it. Pay in 4 seconds.
-            </h1>
-            <p className="text-[11.5px] text-white/85 mt-1.5 font-medium max-w-[400px]">
-              Best 2 campus picks → Razorpay UPI / PayPal Sandbox Checkout. Works even with 0 Coins.
-            </p>
-            <div className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full v-btn-accent text-[11px] font-black shadow-lg">
-              <Mic className="w-3.5 h-3.5" /> Try &ldquo;Bread omelette&rdquo; <ArrowUpRight className="w-3.5 h-3.5" />
-            </div>
-          </div>
-        </div>
-      </Link>
+      {/* Auto-Advancing Kinetic Hero Carousel w/ Orbiting Real Food Photo Discs */}
+      <DynamicHeroCarousel />
 
-      {/* Moving Vector Food Conveyor Ribbon */}
-      <KineticFoodConveyor />
+      {/* Cycling Live Campus Activity Feed */}
+      <LiveCampusPulseBar />
+
+      {/* Reverse-Scrolling Real Photo Dish Conveyor */}
+      <LivePhotoConveyor />
 
       {/* Gen Z Vibe Studio — Live Full-App Theme Switcher Section */}
       <div className="rounded-2xl border border-[var(--v-line)] bg-[var(--v-surface)] p-3.5 space-y-2.5">

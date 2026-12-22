@@ -291,6 +291,45 @@ body {
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes orbit-a {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(-14px, 12px) rotate(6deg); }
+}
+
+@keyframes orbit-b {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  50% { transform: translate(12px, -14px) rotate(5deg); }
+}
+
+@keyframes orbit-c {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-10px, -10px) scale(1.08); }
+}
+
+@keyframes hero-kenburns {
+  0% { transform: scale(1.02) translate(0%, 0%); }
+  50% { transform: scale(1.10) translate(-1.5%, -1%); }
+  100% { transform: scale(1.02) translate(0%, 0%); }
+}
+
+@keyframes slide-up-fade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+.animate-marquee-reverse { animation: marquee-reverse 26s linear infinite; }
+.animate-marquee-reverse:hover { animation-play-state: paused; }
+.animate-orbit-a { animation: orbit-a 4.8s ease-in-out infinite; }
+.animate-orbit-b { animation: orbit-b 4.2s ease-in-out infinite; }
+.animate-orbit-c { animation: orbit-c 3.6s ease-in-out infinite; }
+.animate-hero-kenburns { animation: hero-kenburns 12s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 @keyframes radar-ping {
   0% { transform: scale(0.8); opacity: 0.75; }
   80%, 100% { transform: scale(2.15); opacity: 0; }
