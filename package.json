@@ -11,7 +11,6 @@
     "test:watch": "vitest",
     "verify": "tsc --noEmit && vitest run && next build",
     "seed": "tsx scripts/gen-seed.ts",
-    "deck": "bash scripts/build-deck.sh",
     "doctor": "tsx scripts/doctor.ts"
   },
   "dependencies": {
