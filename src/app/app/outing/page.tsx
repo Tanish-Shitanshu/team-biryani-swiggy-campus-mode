@@ -155,31 +155,6 @@ export default function OutingPlannerPage() {
           </label>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between gap-2 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5">
-          <span className="text-[10.5px] font-bold text-white/90 truncate">
-            Voice-fill: &ldquo;5 friends budget 750 return 7 PM&rdquo;
-          </span>
-          <VoiceInputButton
-            size="sm"
-            label="Speak"
-            className="bg-white/20 text-white border-white/30"
-            sampleFallback="5 friends budget 750 return 19:00"
-            onTranscript={(t) => {
-              const gMatch = t.match(/(\d+)\s*(?:friends|people|ppl)/i);
-              const bMatch = t.match(/budget\s*(\d{3,4})/i);
-              const rMatch = t.match(/return\s*(\d{1,2})(?::(\d{2}))?\s*(pm|am)?/i);
-              if (gMatch) setGroupSize(Math.min(10, Math.max(2, Number(gMatch[1]))));
-              if (bMatch) setMyBudget(Number(bMatch[1]));
-              if (rMatch) {
-                let h = Number(rMatch[1]);
-                if (rMatch[3]?.toLowerCase() === "pm" && h < 12) h += 12;
-                const formatted = `${String(h).padStart(2, "0")}:${rMatch[2] ?? "00"}`;
-                if (shuttle.return.includes(formatted)) setRetTime(formatted);
-              }
-              showToast({ title: "Parsed outing from voice!", subtitle: t, tone: "indigo" });
-            }}
-          />
-        </div>
         <div className="relative z-10 grid grid-cols-2 gap-2">
           <label className="text-[10.5px] font-bold text-white/90">
             Outbound Shuttle
