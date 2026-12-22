@@ -1,0 +1,876 @@
+[
+  {
+    "id": "melrose_biryani",
+    "name": "Melrose Biryani House",
+    "cuisines": [
+      "Biryani",
+      "Mughlai",
+      "North Indian"
+    ],
+    "rating": 4.6,
+    "ratingCount": 2840,
+    "distanceKm": 1.9,
+    "prepMin": 13,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 11,
+    "closeHour": 26,
+    "lat": 28.532,
+    "lng": 77.571,
+    "cluster": "melrose_hub",
+    "reliability": 0.96,
+    "area": "campus",
+    "artworkKey": "biryani",
+    "coupons": [
+      {
+        "id": "c_mel_75",
+        "code": "MELROSE75",
+        "minOrder": 499,
+        "discount": 75,
+        "description": "₹75 off on orders above ₹499"
+      },
+      {
+        "id": "c_mel_40",
+        "code": "CAMPUS40",
+        "minOrder": 299,
+        "discount": 40,
+        "description": "₹40 off above ₹299"
+      }
+    ]
+  },
+  {
+    "id": "omelette_express",
+    "name": "Omelette Express",
+    "cuisines": [
+      "Breakfast",
+      "Rolls",
+      "Fast Food"
+    ],
+    "rating": 4.5,
+    "ratingCount": 1120,
+    "distanceKm": 1.1,
+    "prepMin": 10,
+    "deliveryFee": 35,
+    "minOrder": 99,
+    "openHour": 7,
+    "closeHour": 25,
+    "lat": 28.529,
+    "lng": 77.574,
+    "cluster": "gate_food_street",
+    "reliability": 0.95,
+    "area": "campus",
+    "artworkKey": "egg",
+    "coupons": [
+      {
+        "id": "c_oe_25",
+        "code": "MORNING25",
+        "minOrder": 199,
+        "discount": 25,
+        "description": "₹25 off breakfast"
+      }
+    ]
+  },
+  {
+    "id": "campus_chai_toast",
+    "name": "Campus Chai & Toast",
+    "cuisines": [
+      "Breakfast",
+      "Beverages",
+      "Snacks"
+    ],
+    "rating": 4.3,
+    "ratingCount": 980,
+    "distanceKm": 0.8,
+    "prepMin": 8,
+    "deliveryFee": 30,
+    "minOrder": 79,
+    "openHour": 6.5,
+    "closeHour": 24,
+    "lat": 28.528,
+    "lng": 77.575,
+    "cluster": "gate_food_street",
+    "reliability": 0.92,
+    "area": "campus",
+    "artworkKey": "chai",
+    "coupons": [
+      {
+        "id": "c_cct_20",
+        "code": "CHAI20",
+        "minOrder": 149,
+        "discount": 20,
+        "description": "₹20 off above ₹149"
+      }
+    ]
+  },
+  {
+    "id": "protein_bowl",
+    "name": "The Protein Bowl",
+    "cuisines": [
+      "Healthy",
+      "Breakfast",
+      "Continental"
+    ],
+    "rating": 4.7,
+    "ratingCount": 740,
+    "distanceKm": 1.4,
+    "prepMin": 12,
+    "deliveryFee": 38,
+    "minOrder": 149,
+    "openHour": 7,
+    "closeHour": 23.5,
+    "lat": 28.53,
+    "lng": 77.576,
+    "cluster": "gate_food_street",
+    "reliability": 0.97,
+    "area": "campus",
+    "artworkKey": "healthy",
+    "coupons": [
+      {
+        "id": "c_pb_50",
+        "code": "FIT50",
+        "minOrder": 399,
+        "discount": 50,
+        "description": "₹50 off protein packs"
+      }
+    ]
+  },
+  {
+    "id": "pizza_pronto",
+    "name": "Pizza Pronto",
+    "cuisines": [
+      "Italian",
+      "Pizza",
+      "Fast Food"
+    ],
+    "rating": 4.5,
+    "ratingCount": 1930,
+    "distanceKm": 2.1,
+    "prepMin": 16,
+    "deliveryFee": 40,
+    "minOrder": 249,
+    "openHour": 11,
+    "closeHour": 26,
+    "lat": 28.531,
+    "lng": 77.569,
+    "cluster": "melrose_hub",
+    "reliability": 0.93,
+    "area": "campus",
+    "artworkKey": "pizza",
+    "coupons": [
+      {
+        "id": "c_pp_150",
+        "code": "PARTY150",
+        "minOrder": 1200,
+        "discount": 150,
+        "description": "₹150 off party orders above ₹1200"
+      }
+    ]
+  },
+  {
+    "id": "pasta_la_vista",
+    "name": "Pasta La Vista",
+    "cuisines": [
+      "Italian",
+      "Continental",
+      "Cafe"
+    ],
+    "rating": 4.6,
+    "ratingCount": 890,
+    "distanceKm": 2.3,
+    "prepMin": 15,
+    "deliveryFee": 40,
+    "minOrder": 249,
+    "openHour": 11.5,
+    "closeHour": 25,
+    "lat": 28.533,
+    "lng": 77.568,
+    "cluster": "melrose_hub",
+    "reliability": 0.94,
+    "area": "campus",
+    "artworkKey": "pasta",
+    "coupons": [
+      {
+        "id": "c_plv_120",
+        "code": "ITALIA120",
+        "minOrder": 999,
+        "discount": 120,
+        "description": "₹120 off Italian feast"
+      }
+    ]
+  },
+  {
+    "id": "tuscany_slice",
+    "name": "Tuscany Woodfire Kitchen",
+    "cuisines": [
+      "Italian",
+      "Pizza",
+      "Desserts"
+    ],
+    "rating": 4.7,
+    "ratingCount": 620,
+    "distanceKm": 2.5,
+    "prepMin": 18,
+    "deliveryFee": 40,
+    "minOrder": 299,
+    "openHour": 12,
+    "closeHour": 24,
+    "lat": 28.534,
+    "lng": 77.567,
+    "cluster": "melrose_hub",
+    "reliability": 0.95,
+    "area": "campus",
+    "artworkKey": "pizza",
+    "coupons": [
+      {
+        "id": "c_tw_200",
+        "code": "WOOD200",
+        "minOrder": 1500,
+        "discount": 200,
+        "description": "₹200 off above ₹1500"
+      }
+    ]
+  },
+  {
+    "id": "maggi_junction",
+    "name": "Maggi Junction",
+    "cuisines": [
+      "Snacks",
+      "Fast Food",
+      "Beverages"
+    ],
+    "rating": 4.2,
+    "ratingCount": 2210,
+    "distanceKm": 0.7,
+    "prepMin": 9,
+    "deliveryFee": 28,
+    "minOrder": 69,
+    "openHour": 8,
+    "closeHour": 27,
+    "lat": 28.527,
+    "lng": 77.575,
+    "cluster": "gate_food_street",
+    "reliability": 0.91,
+    "area": "campus",
+    "artworkKey": "noodles",
+    "coupons": []
+  },
+  {
+    "id": "tandoori_tales",
+    "name": "Tandoori Tales",
+    "cuisines": [
+      "North Indian",
+      "Mughlai",
+      "Rolls"
+    ],
+    "rating": 4.4,
+    "ratingCount": 1580,
+    "distanceKm": 1.8,
+    "prepMin": 14,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 12,
+    "closeHour": 25.5,
+    "lat": 28.532,
+    "lng": 77.572,
+    "cluster": "melrose_hub",
+    "reliability": 0.92,
+    "area": "campus",
+    "artworkKey": "north_indian",
+    "coupons": [
+      {
+        "id": "c_tt_60",
+        "code": "TANDOOR60",
+        "minOrder": 449,
+        "discount": 60,
+        "description": "₹60 off above ₹449"
+      }
+    ]
+  },
+  {
+    "id": "momo_mantra",
+    "name": "Momo Mantra",
+    "cuisines": [
+      "Chinese",
+      "Momos",
+      "Snacks"
+    ],
+    "rating": 4.4,
+    "ratingCount": 1420,
+    "distanceKm": 1,
+    "prepMin": 11,
+    "deliveryFee": 32,
+    "minOrder": 99,
+    "openHour": 12,
+    "closeHour": 25,
+    "lat": 28.529,
+    "lng": 77.573,
+    "cluster": "gate_food_street",
+    "reliability": 0.93,
+    "area": "campus",
+    "artworkKey": "momos",
+    "coupons": []
+  },
+  {
+    "id": "waffle_wala",
+    "name": "Waffle Wala",
+    "cuisines": [
+      "Desserts",
+      "Beverages",
+      "Cafe"
+    ],
+    "rating": 4.6,
+    "ratingCount": 860,
+    "distanceKm": 1.5,
+    "prepMin": 10,
+    "deliveryFee": 35,
+    "minOrder": 129,
+    "openHour": 12,
+    "closeHour": 26,
+    "lat": 28.53,
+    "lng": 77.571,
+    "cluster": "gate_food_street",
+    "reliability": 0.95,
+    "area": "campus",
+    "artworkKey": "dessert",
+    "coupons": []
+  },
+  {
+    "id": "south_spice",
+    "name": "South Spice Express",
+    "cuisines": [
+      "South Indian",
+      "Breakfast",
+      "Healthy"
+    ],
+    "rating": 4.5,
+    "ratingCount": 1040,
+    "distanceKm": 1.7,
+    "prepMin": 12,
+    "deliveryFee": 35,
+    "minOrder": 129,
+    "openHour": 7,
+    "closeHour": 23,
+    "lat": 28.531,
+    "lng": 77.574,
+    "cluster": "gate_food_street",
+    "reliability": 0.94,
+    "area": "campus",
+    "artworkKey": "dosa",
+    "coupons": []
+  },
+  {
+    "id": "roll_kingdom",
+    "name": "Roll Kingdom",
+    "cuisines": [
+      "Rolls",
+      "Fast Food",
+      "North Indian"
+    ],
+    "rating": 4.3,
+    "ratingCount": 1750,
+    "distanceKm": 1.3,
+    "prepMin": 11,
+    "deliveryFee": 35,
+    "minOrder": 119,
+    "openHour": 11,
+    "closeHour": 26,
+    "lat": 28.529,
+    "lng": 77.572,
+    "cluster": "gate_food_street",
+    "reliability": 0.91,
+    "area": "campus",
+    "artworkKey": "roll",
+    "coupons": [
+      {
+        "id": "c_rk_45",
+        "code": "ROLL45",
+        "minOrder": 349,
+        "discount": 45,
+        "description": "₹45 off roll combos"
+      }
+    ]
+  },
+  {
+    "id": "wok_express",
+    "name": "Wok & Flame",
+    "cuisines": [
+      "Chinese",
+      "Noodles",
+      "Momos"
+    ],
+    "rating": 4.3,
+    "ratingCount": 910,
+    "distanceKm": 2,
+    "prepMin": 14,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 12,
+    "closeHour": 25,
+    "lat": 28.532,
+    "lng": 77.57,
+    "cluster": "melrose_hub",
+    "reliability": 0.9,
+    "area": "campus",
+    "artworkKey": "noodles",
+    "coupons": []
+  },
+  {
+    "id": "burger_barn",
+    "name": "Burger Barn",
+    "cuisines": [
+      "Burgers",
+      "Fast Food",
+      "Beverages"
+    ],
+    "rating": 4.4,
+    "ratingCount": 1320,
+    "distanceKm": 1.6,
+    "prepMin": 12,
+    "deliveryFee": 38,
+    "minOrder": 149,
+    "openHour": 11,
+    "closeHour": 26,
+    "lat": 28.531,
+    "lng": 77.572,
+    "cluster": "melrose_hub",
+    "reliability": 0.93,
+    "area": "campus",
+    "artworkKey": "burger",
+    "coupons": []
+  },
+  {
+    "id": "punjabi_dhaba",
+    "name": "Sardar Ji's Dhaba",
+    "cuisines": [
+      "North Indian",
+      "Thali",
+      "Punjabi"
+    ],
+    "rating": 4.4,
+    "ratingCount": 1640,
+    "distanceKm": 1.8,
+    "prepMin": 15,
+    "deliveryFee": 40,
+    "minOrder": 179,
+    "openHour": 11,
+    "closeHour": 24,
+    "lat": 28.531,
+    "lng": 77.575,
+    "cluster": "gate_food_street",
+    "reliability": 0.92,
+    "area": "campus",
+    "artworkKey": "north_indian",
+    "coupons": []
+  },
+  {
+    "id": "bowl_story",
+    "name": "The Bowl Story",
+    "cuisines": [
+      "North Indian",
+      "Healthy",
+      "Biryani"
+    ],
+    "rating": 4.5,
+    "ratingCount": 680,
+    "distanceKm": 1.9,
+    "prepMin": 13,
+    "deliveryFee": 38,
+    "minOrder": 179,
+    "openHour": 11,
+    "closeHour": 24.5,
+    "lat": 28.532,
+    "lng": 77.573,
+    "cluster": "melrose_hub",
+    "reliability": 0.94,
+    "area": "campus",
+    "artworkKey": "biryani",
+    "coupons": []
+  },
+  {
+    "id": "paratha_palace",
+    "name": "Paratha Palace",
+    "cuisines": [
+      "Breakfast",
+      "North Indian",
+      "Punjabi"
+    ],
+    "rating": 4.3,
+    "ratingCount": 1190,
+    "distanceKm": 1.2,
+    "prepMin": 12,
+    "deliveryFee": 32,
+    "minOrder": 119,
+    "openHour": 7,
+    "closeHour": 25,
+    "lat": 28.528,
+    "lng": 77.576,
+    "cluster": "gate_food_street",
+    "reliability": 0.92,
+    "area": "campus",
+    "artworkKey": "paratha",
+    "coupons": []
+  },
+  {
+    "id": "nizam_shawarma",
+    "name": "Nizam Shawarma Co.",
+    "cuisines": [
+      "Rolls",
+      "Mughlai",
+      "Fast Food"
+    ],
+    "rating": 4.5,
+    "ratingCount": 950,
+    "distanceKm": 1.7,
+    "prepMin": 11,
+    "deliveryFee": 36,
+    "minOrder": 149,
+    "openHour": 13,
+    "closeHour": 26,
+    "lat": 28.53,
+    "lng": 77.572,
+    "cluster": "melrose_hub",
+    "reliability": 0.93,
+    "area": "campus",
+    "artworkKey": "roll",
+    "coupons": []
+  },
+  {
+    "id": "gelato_club",
+    "name": "Scoop & Gelato Club",
+    "cuisines": [
+      "Desserts",
+      "Beverages"
+    ],
+    "rating": 4.6,
+    "ratingCount": 510,
+    "distanceKm": 2,
+    "prepMin": 8,
+    "deliveryFee": 35,
+    "minOrder": 149,
+    "openHour": 12,
+    "closeHour": 25,
+    "lat": 28.532,
+    "lng": 77.571,
+    "cluster": "melrose_hub",
+    "reliability": 0.96,
+    "area": "campus",
+    "artworkKey": "dessert",
+    "coupons": []
+  },
+  {
+    "id": "hyderabadi_spice",
+    "name": "Deccan Dum Biryani",
+    "cuisines": [
+      "Biryani",
+      "South Indian",
+      "Mughlai"
+    ],
+    "rating": 4.4,
+    "ratingCount": 1290,
+    "distanceKm": 2.2,
+    "prepMin": 15,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 12,
+    "closeHour": 25,
+    "lat": 28.533,
+    "lng": 77.57,
+    "cluster": "melrose_hub",
+    "reliability": 0.91,
+    "area": "campus",
+    "artworkKey": "biryani",
+    "coupons": []
+  },
+  {
+    "id": "taco_tribe",
+    "name": "Taco Tribe",
+    "cuisines": [
+      "Mexican",
+      "Fast Food",
+      "Healthy"
+    ],
+    "rating": 4.4,
+    "ratingCount": 440,
+    "distanceKm": 2.4,
+    "prepMin": 13,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 12,
+    "closeHour": 24,
+    "lat": 28.533,
+    "lng": 77.569,
+    "cluster": "melrose_hub",
+    "reliability": 0.92,
+    "area": "campus",
+    "artworkKey": "taco",
+    "coupons": []
+  },
+  {
+    "id": "chai_sutta_corner",
+    "name": "Midnight Chai Co.",
+    "cuisines": [
+      "Beverages",
+      "Snacks",
+      "Breakfast"
+    ],
+    "rating": 4.1,
+    "ratingCount": 830,
+    "distanceKm": 0.9,
+    "prepMin": 8,
+    "deliveryFee": 25,
+    "minOrder": 69,
+    "openHour": 6.5,
+    "closeHour": 27,
+    "lat": 28.527,
+    "lng": 77.574,
+    "cluster": "gate_food_street",
+    "reliability": 0.89,
+    "area": "campus",
+    "artworkKey": "chai",
+    "coupons": []
+  },
+  {
+    "id": "green_salad_co",
+    "name": "Green Crunch Salads",
+    "cuisines": [
+      "Healthy",
+      "Continental",
+      "Breakfast"
+    ],
+    "rating": 4.5,
+    "ratingCount": 380,
+    "distanceKm": 1.8,
+    "prepMin": 10,
+    "deliveryFee": 35,
+    "minOrder": 149,
+    "openHour": 7.5,
+    "closeHour": 22.5,
+    "lat": 28.53,
+    "lng": 77.576,
+    "cluster": "gate_food_street",
+    "reliability": 0.95,
+    "area": "campus",
+    "artworkKey": "healthy",
+    "coupons": []
+  },
+  {
+    "id": "street_chaat",
+    "name": "Old Delhi Chaat",
+    "cuisines": [
+      "Snacks",
+      "North Indian",
+      "Street Food"
+    ],
+    "rating": 4.3,
+    "ratingCount": 920,
+    "distanceKm": 1.3,
+    "prepMin": 9,
+    "deliveryFee": 30,
+    "minOrder": 99,
+    "openHour": 13,
+    "closeHour": 23,
+    "lat": 28.529,
+    "lng": 77.575,
+    "cluster": "gate_food_street",
+    "reliability": 0.9,
+    "area": "campus",
+    "artworkKey": "chaat",
+    "coupons": []
+  },
+  {
+    "id": "bad_flag_kitchen",
+    "name": "Late Night Bites (Flagged)",
+    "cuisines": [
+      "Fast Food",
+      "Snacks"
+    ],
+    "rating": 3.4,
+    "ratingCount": 210,
+    "distanceKm": 2.6,
+    "prepMin": 24,
+    "deliveryFee": 40,
+    "minOrder": 149,
+    "openHour": 18,
+    "closeHour": 27,
+    "lat": 28.535,
+    "lng": 77.565,
+    "cluster": "outer_road",
+    "reliability": 0.68,
+    "area": "campus",
+    "badDeliveryFlag": true,
+    "artworkKey": "burger",
+    "coupons": []
+  },
+  {
+    "id": "campus_brew_cafe",
+    "name": "Café Campus Brew",
+    "cuisines": [
+      "Cafe",
+      "Italian",
+      "Beverages",
+      "Desserts"
+    ],
+    "rating": 4.6,
+    "ratingCount": 1540,
+    "distanceKm": 17.5,
+    "prepMin": 15,
+    "deliveryFee": 45,
+    "minOrder": 249,
+    "openHour": 10,
+    "closeHour": 23,
+    "lat": 28.458,
+    "lng": 77.515,
+    "cluster": "city_mall",
+    "reliability": 0.95,
+    "area": "city_mall",
+    "artworkKey": "cafe",
+    "dineout": {
+      "slots": [
+        "10:30",
+        "12:00",
+        "13:30",
+        "15:00",
+        "17:00",
+        "19:30"
+      ],
+      "priceForTwo": 650,
+      "discountPct": 30,
+      "area": "city_mall",
+      "vibeTags": [
+        "aesthetic",
+        "study-friendly",
+        "coffee",
+        "groups"
+      ]
+    },
+    "coupons": []
+  },
+  {
+    "id": "big_chill_citywalk",
+    "name": "Roma Trattoria (CityWalk)",
+    "cuisines": [
+      "Italian",
+      "Pizza",
+      "Pasta",
+      "Desserts"
+    ],
+    "rating": 4.7,
+    "ratingCount": 2410,
+    "distanceKm": 18,
+    "prepMin": 18,
+    "deliveryFee": 45,
+    "minOrder": 299,
+    "openHour": 11,
+    "closeHour": 23.5,
+    "lat": 28.456,
+    "lng": 77.512,
+    "cluster": "city_mall",
+    "reliability": 0.96,
+    "area": "city_mall",
+    "artworkKey": "pasta",
+    "dineout": {
+      "slots": [
+        "11:30",
+        "12:30",
+        "14:00",
+        "16:30",
+        "18:30",
+        "20:00"
+      ],
+      "priceForTwo": 950,
+      "discountPct": 35,
+      "area": "city_mall",
+      "vibeTags": [
+        "hangout",
+        "italian",
+        "birthday",
+        "groups"
+      ]
+    },
+    "coupons": []
+  },
+  {
+    "id": "smoke_house_social",
+    "name": "Social Yard (CityWalk)",
+    "cuisines": [
+      "Continental",
+      "North Indian",
+      "Fast Food",
+      "Beverages"
+    ],
+    "rating": 4.5,
+    "ratingCount": 1880,
+    "distanceKm": 18.1,
+    "prepMin": 16,
+    "deliveryFee": 45,
+    "minOrder": 249,
+    "openHour": 11,
+    "closeHour": 24,
+    "lat": 28.4565,
+    "lng": 77.513,
+    "cluster": "city_mall",
+    "reliability": 0.94,
+    "area": "city_mall",
+    "artworkKey": "burger",
+    "dineout": {
+      "slots": [
+        "12:00",
+        "13:00",
+        "15:00",
+        "17:30",
+        "19:00"
+      ],
+      "priceForTwo": 800,
+      "discountPct": 30,
+      "area": "city_mall",
+      "vibeTags": [
+        "music",
+        "sports-screening",
+        "loud",
+        "groups"
+      ]
+    },
+    "coupons": []
+  },
+  {
+    "id": "waffle_lounge_city",
+    "name": "Belgian Waffle Lounge",
+    "cuisines": [
+      "Desserts",
+      "Cafe",
+      "Beverages"
+    ],
+    "rating": 4.6,
+    "ratingCount": 1120,
+    "distanceKm": 18,
+    "prepMin": 12,
+    "deliveryFee": 40,
+    "minOrder": 199,
+    "openHour": 11,
+    "closeHour": 23,
+    "lat": 28.457,
+    "lng": 77.5125,
+    "cluster": "city_mall",
+    "reliability": 0.96,
+    "area": "city_mall",
+    "artworkKey": "dessert",
+    "dineout": {
+      "slots": [
+        "12:00",
+        "14:30",
+        "16:00",
+        "17:30",
+        "19:30"
+      ],
+      "priceForTwo": 500,
+      "discountPct": 25,
+      "area": "city_mall",
+      "vibeTags": [
+        "chill",
+        "sweet-tooth",
+        "late-afternoon"
+      ]
+    },
+    "coupons": []
+  }
+]

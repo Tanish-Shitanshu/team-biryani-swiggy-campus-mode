@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TEAM BIRYANI — Swiggy Campus Mode | Food for Thought 2.0</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --orange: #FC8019;
+    --orange-dark: #E46F0E;
+    --orange-soft: #FFF5EC;
+    --navy: #0F172A;
+    --slate: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --green: #1BA672;
+    --green-soft: #E9F9F1;
+    --indigo: #4F46E5;
+    --indigo-soft: #EEF2FF;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #FFFFFF;
+    color: var(--navy);
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 0.4in 0.52in 0.52in 0.52in;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide-dark {
+    background: linear-gradient(135deg, #0B1120 0%, #162033 100%);
+    color: #FFFFFF;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 12px;
+  }
+  .kicker {
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--orange-dark);
+  }
+  .team-pill {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 8.5pt;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.6px;
+  }
+  h1 {
+    font-size: 23pt;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.12;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .sub {
+    font-size: 11pt;
+    color: var(--slate);
+    margin-bottom: 14px;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0.2in;
+    left: 0.52in;
+    right: 0.52in;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 5px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-58-42 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 18px; }
+  .card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .card-o {
+    background: var(--orange-soft);
+    border: 1px solid #FFD8B5;
+    border-left: 4px solid var(--orange);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .card-g {
+    background: var(--green-soft);
+    border: 1px solid #B7EBCE;
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .card-n {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .fill-badge {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #B45309;
+    border: 1.5px dashed #D97706;
+    font-size: 9pt;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 7px 9px; font-size: 8.8pt; }
+  td { padding: 6.5px 9px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--green); font-weight: 800; }
+  .shot-card {
+    background: #0F172A;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #334155;
+  }
+  .shot-card img {
+    width: 100%;
+    height: 3.7in;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 9px;
+    background: #fff;
+  }
+  .shot-cap {
+    color: #FDBA74;
+    font-size: 9pt;
+    font-weight: 800;
+    text-align: center;
+  }
+  .shot-sub { color: #CBD5E1; font-size: 7.5pt; text-align: center; line-height: 1.25; }
+  ul { padding-left: 16px; font-size: 10pt; line-height: 1.48; }
+  li { margin-bottom: 5px; }
+  .kpi-num { font-size: 24pt; font-weight: 900; line-height: 1.05; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: CAMPUS INSIGHT & PRIMARY RESEARCH ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <span class="kicker">Slide 1 of 5 &bull; Campus Insight &amp; Primary Research</span>
+    <span class="team-pill">TEAM BIRYANI &bull; SWIGGY CAMPUS MODE</span>
+  </div>
+  <h1>Campuses Are Synchronized, Yet Swiggy Serves Every Student Solo</h1>
+  <div class="sub">India's 45M college students share schedules, hostel gates, mess charts &amp; shuttles — yet face 4 daily frictions that bleed both student wallets and Swiggy's unit margins.</div>
+
+  <div class="grid-58-42" style="flex:1;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card-o">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="font-size:11pt; color:var(--orange-dark);">Primary Campus Survey (Replace With Real Data!)</strong>
+          <span class="fill-badge">[[FILL: N=___ students]]</span>
+        </div>
+        <table>
+          <thead><tr><th>Observed Student Pain Point</th><th class="num">Measured Value</th></tr></thead>
+          <tbody>
+            <tr><td>Abandon cart due to delivery + platform fees</td><td class="num"><span class="fill-badge">[[FILL: ___%]]</span></td></tr>
+            <tr><td>Would join a 5-min Delivery Pool for ₹16–₹25 / Coins</td><td class="num"><span class="fill-badge">[[FILL: ___%]]</span></td></tr>
+            <tr><td>Prefer 4s voice shortcut for repeat snacks/breakfast</td><td class="num"><span class="fill-badge">[[FILL: ___%]]</span></td></tr>
+            <tr><td>Nights/week skipping mess over disliked dishes</td><td class="num"><span class="fill-badge">[[FILL: ___ / wk]]</span></td></tr>
+            <tr><td>Avg time lost debating group food orders (4+ friends)</td><td class="num"><span class="fill-badge">[[FILL: ___ min]]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <strong style="font-size:11pt;">1-Hour Hostel Gate Time-Motion Audit</strong>
+          <span class="fill-badge">[[FILL: 8–9 PM Weekday]]</span>
+        </div>
+        <div class="grid-3" style="text-align:center;">
+          <div style="background:#fff; padding:10px; border-radius:8px; border:1px solid var(--border);">
+            <div class="fill-badge" style="font-size:12pt;">[[FILL]]</div>
+            <div style="font-size:8.5pt; color:var(--muted); margin-top:4px;">Solo bikes / hour at gate</div>
+          </div>
+          <div style="background:#fff; padding:10px; border-radius:8px; border:1px solid var(--border);">
+            <div class="fill-badge" style="font-size:12pt;">[[FILL]] m</div>
+            <div style="font-size:8.5pt; color:var(--muted); margin-top:4px;">Avg rider wait at gate</div>
+          </div>
+          <div style="background:#fff; padding:10px; border-radius:8px; border:1px solid var(--border);">
+            <div class="fill-badge" style="font-size:12pt;">[[FILL]]</div>
+            <div style="font-size:8.5pt; color:var(--muted); margin-top:4px;">Same-kitchen bike pairs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card-n" style="flex:1;">
+        <div style="font-size:9pt; font-weight:800; color:#FDBA74; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">The 4-Way Unsolved Gap</div>
+        <ul style="color:#E2E8F0; font-size:9.8pt;">
+          <li><strong style="color:#fff;">Students:</strong> Solo fees kill affordability; group chats waste 25 min; bad mess nights &amp; outskirts shuttles create daily stress.</li>
+          <li><strong style="color:#fff;">Swiggy P&amp;L:</strong> Solo ₹42 rider payout vs ₹40 fee loses money on low-AOV orders; Student Rewards burns coupons without fixing density.</li>
+          <li><strong style="color:#fff;">Riders &amp; Gates:</strong> 8–12 min idle wait per hostel drop slashes hourly pay &amp; jams security gates.</li>
+          <li><strong style="color:#fff;">Clubs &amp; Cafés:</strong> Tech/non-tech clubs lack meal sponsors while nearby cafés sit empty 2–6 PM.</li>
+        </ul>
+      </div>
+      <div class="card-g">
+        <strong style="font-size:10pt; color:#065F46;">Strategic Gap vs. Existing Swiggy Stack</strong>
+        <p style="font-size:9.3pt; color:#064E3B; margin-top:4px;">Swiggy already owns offices with <strong>DeskEats</strong>, cheap meals with <strong>99 Store / Toing</strong>, and 60+ AI tools via <strong>Swiggy MCP</strong> — yet has <strong>zero Campus Operating System</strong> unifying social ordering, pooling &amp; Dineout.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Food for Thought Challenge 2.0 &bull; TEAM BIRYANI (Tanish Shitanshu, Mohit, Sukhraj, Trishay)</span>
+    <span>Slide 1 / 5 &bull; Primary data template: docs/research/results.csv</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: PROPOSED SOLUTION ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <span class="kicker">Slide 2 of 5 &bull; Proposed Solution &amp; Swiggy MCP Architecture</span>
+    <span class="team-pill">TEAM BIRYANI &bull; SWIGGY CAMPUS MODE</span>
+  </div>
+  <h1>Swiggy Campus Mode: One Verified Tab, Zero CapEx, Built on Swiggy MCP</h1>
+  <div class="sub">The missing 4-year college counterpart to Swiggy DeskEats — combining 14 new Campus MCP tools with Swiggy's existing Food, Dineout, Scenes &amp; Student Rewards stack.</div>
+
+  <div class="grid-3" style="margin-bottom:14px;">
+    <div class="card-o">
+      <div style="font-size:8.5pt; font-weight:900; color:var(--orange-dark); text-transform:uppercase;">Module 1 &bull; Daily &amp; Shared</div>
+      <h3 style="font-size:13pt; margin:4px 0 6px;">SpeakPay, Pools &amp; Mess Radar</h3>
+      <ul>
+        <li><strong>SpeakPay (4s Voice→Pay):</strong> Hinglish voice/text → Best 2 diverse options → straight to UPI. <strong>Works with 0 Coins &amp; 0 history!</strong></li>
+        <li><strong>5-Min Live Delivery Pool:</strong> Zero anchor delay, relevance-targeted pings (never spam). <strong>Shared Bag</strong> vs. <strong>Ride Along</strong> auto-recommended.</li>
+        <li><strong>Mess Radar &amp; Taste Tribes:</strong> Upload menu → Top-15 dish swipe quiz → k-means Tribes (<em>Lauki-Skippers</em> vs <em>Brinjal-Skippers</em>).</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--indigo-soft); border:1px solid #C7D2FE; border-left:4px solid var(--indigo);">
+      <div style="font-size:8.5pt; font-weight:900; color:var(--indigo); text-transform:uppercase;">Module 2 &bull; Group Plans</div>
+      <h3 style="font-size:13pt; margin:4px 0 6px;">Envelopes, Outings &amp; Split</h3>
+      <ul>
+        <li><strong>Prompt-to-Envelopes:</strong> 1 Hinglish prompt → 4 budget-capped meal packs → 20s vote → winning cart!</li>
+        <li><strong>Shuttle Outing AI:</strong> Hidden private budgets → 3 complete Dineout + Scenes / Movie timelines synced to campus shuttle + <strong>Leave Now alert</strong>.</li>
+        <li><strong>Fixed-Budget Splitwise:</strong> Minimum-transfer settlement with UPI deep links &amp; QR codes (zero RBI escrow!).</li>
+      </ul>
+    </div>
+    <div class="card-g">
+      <div style="font-size:8.5pt; font-weight:900; color:var(--green); text-transform:uppercase;">Module 3 &bull; Social Moat</div>
+      <h3 style="font-size:13pt; margin:4px 0 6px;">Wall, Vibe Squads &amp; ClubSync</h3>
+      <ul>
+        <li><strong>Campus Wall + 5★ Nudges:</strong> Verified college feed; peer reorder cards earn 5 Coins ONLY on real conversions.</li>
+        <li><strong>Improved Vibe Squads:</strong> Vibe DNA quiz → Persona label → like-minded Dineout dinner groups (women-only toggle!).</li>
+        <li><strong>ClubSync:</strong> Auto-sponsors tech/non-tech club meals for verified QR check-ins &amp; printable GST invoices.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Lifecycle + MCP Strip -->
+  <div class="grid-2" style="flex:1;">
+    <div class="card-n" style="display:flex; flex-direction:column; justify-content:center;">
+      <div style="font-size:9pt; font-weight:800; color:#FDBA74; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Real Swiggy MCP + Campus MCP Architecture</div>
+      <div style="font-family:ui-monospace, Menlo, monospace; font-size:9.3pt; line-height:1.65; color:#E2E8F0; background:rgba(255,255,255,0.06); padding:10px 12px; border-radius:8px;">
+        UI Action → Campus Brain → McpClient → Live Trace<br>
+        ├─ <span style="color:#34D399;">POST /api/mcp/swiggy</span> (15 mirrored Swiggy tools)<br>
+        └─ <span style="color:#FDBA74;">POST /api/mcp/campus</span> (14 new Campus Mode tools)
+      </div>
+      <p style="font-size:9.2pt; color:#CBD5E1; margin-top:8px;">100% keyless rule-based fallback today; seamless <strong>SWIGGY_MCP_MODE=live</strong> OAuth 2.1 + PKCE adapter for <span style="font-family:monospace;">mcp.swiggy.com</span> (read-only, zero real orders).</p>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+      <div style="font-size:9pt; font-weight:800; color:var(--navy); text-transform:uppercase; letter-spacing:1px;">Swiggy's Missing 10-Year Consumer Lifecycle Bridge</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="flex:1; background:var(--orange); color:#fff; padding:12px; border-radius:10px; text-align:center;">
+          <div style="font-weight:900; font-size:11pt;">CAMPUS MODE</div>
+          <div style="font-size:8.3pt;">Ages 18–22 (NEW!)</div>
+        </div>
+        <div style="font-weight:900; font-size:16pt; color:var(--orange);">→</div>
+        <div style="flex:1; background:var(--navy); color:#fff; padding:12px; border-radius:10px; text-align:center;">
+          <div style="font-weight:900; font-size:11pt;">DESKEATS 2.0</div>
+          <div style="font-size:8.3pt;">Ages 22–27 (Existing)</div>
+        </div>
+        <div style="font-weight:900; font-size:16pt; color:var(--orange);">→</div>
+        <div style="flex:1; background:#334155; color:#fff; padding:12px; border-radius:10px; text-align:center;">
+          <div style="font-weight:900; font-size:11pt;">ONE BLCK</div>
+          <div style="font-size:8.3pt;">Ages 27+ (High LTV)</div>
+        </div>
+      </div>
+      <div style="font-size:9pt; color:var(--slate); text-align:center;">Closed-loop <strong>Swiggy Campus Coins</strong> lock repeat spend inside Food, Dineout &amp; Instamart — zero hardware CapEx!</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Food for Thought Challenge 2.0 &bull; TEAM BIRYANI &bull; Zero arbitrary numbers: every decision has a clickable "Why?" chip</span>
+    <span>Slide 2 / 5</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: LIVE PROTOTYPE USER JOURNEYS ==================== -->
+<div class="slide slide-dark">
+  <div class="top-bar" style="border-bottom-color:rgba(255,255,255,0.2);">
+    <span class="kicker" style="color:#FDBA74;">Slide 3 of 5 &bull; User Journey &amp; Live Prototype Screenshots (30% Rubric)</span>
+    <span class="team-pill" style="background:var(--orange);">LIVE WEB APP + MCP TRACE</span>
+  </div>
+  <h1 style="color:#fff;">Real Working Prototype — Zero Static Mockups</h1>
+  <div class="sub" style="color:#CBD5E1;">Actual screenshots from our Next.js 15 + Swiggy MCP prototype, runnable keyless by any judge at <span style="font-family:monospace; color:#FDBA74;">/judge</span> with 47 passing unit tests.</div>
+
+  <div class="grid-4" style="flex:1; align-items:stretch;">
+    <div class="shot-card">
+      <img src="../screenshots/speakpay.png" alt="SpeakPay Screen">
+      <div class="shot-cap">1. SpeakPay (4s → Pay)</div>
+      <div class="shot-sub">Works for first-time users with 0 orders &amp; 0 Coins. Best 2 options + Why? chip.</div>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/pool.png" alt="Live Delivery Pool">
+      <div class="shot-cap">2. Live Delivery Pool</div>
+      <div class="shot-sub">5-factor relevance targeting (zero spam). Mode A Shared Bag vs Mode B Coins.</div>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/mess.png" alt="Mess Radar">
+      <div class="shot-cap">3. Mess Radar &amp; Tribes</div>
+      <div class="shot-sub">Menu upload → Top-15 quiz → Lauki vs Brinjal targeted skip alerts!</div>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/vibe.png" alt="Vibe Squads">
+      <div class="shot-cap">4. Vibe Squads &amp; Dineout</div>
+      <div class="shot-sub">Vibe DNA → Persona → like-minded dinner groups with women-only toggle.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:9px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:9pt;">
+    <span><strong style="color:#34D399;">Plus Inside /judge:</strong> Live MCP Trace &bull; Multi-Tab Sync &bull; 60 Campus Bots &bull; Prompt-to-Envelopes &amp; Splitwise QR &bull; Shuttle Outing &amp; Leave-Now Alert</span>
+    <span style="color:#FDBA74; font-weight:800; white-space:nowrap;">90–120s Demo Ready</span>
+  </div>
+
+  <div class="footer" style="border-top-color:rgba(255,255,255,0.15); color:#94A3B8;">
+    <span>Prototype Honesty: Sandbox data via Simulated Swiggy MCP &bull; Live OAuth read-only switch included</span>
+    <span>Slide 3 / 5</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4: BUSINESS IMPACT & UNIT ECONOMICS ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <span class="kicker">Slide 4 of 5 &bull; Business Impact &amp; Surplus-Derived Unit Economics</span>
+    <span class="team-pill">TEAM BIRYANI &bull; CFO SANDBOX VERIFIED</span>
+  </div>
+  <h1>Every Rupee Backed by Logistics Surplus — Profitable Even at 100% Coin Redemption</h1>
+  <div class="sub">Zero arbitrary rewards. Illustrative model: ₹40 solo fee, ₹42 solo rider cost, ₹6 Mode-A rider add, ₹10 Mode-A fee add, ₹12 Mode-B rider add, 65% student / 35% Swiggy surplus split, 1.5:1 Anchor weight.</div>
+
+  <div class="grid-58-42" style="flex:1;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <strong style="font-size:10.5pt; display:block; margin-bottom:5px;">Delivery Pool Unit Economics (Mode A &amp; Mode B, Verified by Unit Tests)</strong>
+        <table>
+          <thead>
+            <tr>
+              <th>Pool Size</th>
+              <th class="num">Mode A Fee/Student</th>
+              <th class="num">Mode B Anchor/Joiner</th>
+              <th class="num">Rider Saved (A/B)</th>
+              <th class="num">Swiggy Net vs Solo (A/B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>N = 2</strong></td><td class="num">₹25 (save ₹15)</td><td class="num">11 / 8 Coins</td><td class="num">₹36 / ₹30</td><td class="num pos">+₹3.2 / +₹16.7</td></tr>
+            <tr><td><strong>N = 3</strong></td><td class="num">₹20 (save ₹20)</td><td class="num">17 / 11 Coins</td><td class="num">₹72 / ₹60</td><td class="num pos">+₹7.1 / +₹32.7</td></tr>
+            <tr style="background:#FFF5EC; font-weight:700;"><td><strong>N = 4 ★</strong></td><td class="num">₹18 (save ₹22)</td><td class="num">19 / 13 Coins</td><td class="num">₹108 / ₹90</td><td class="num pos">+₹10.3 / +₹49.4</td></tr>
+            <tr><td><strong>N = 5</strong></td><td class="num">₹16 (save ₹24)</td><td class="num">21 / 14 Coins</td><td class="num">₹144 / ₹120</td><td class="num pos">+₹14.2 / +₹66.1</td></tr>
+            <tr><td><strong>N = 6</strong></td><td class="num">₹15 (save ₹25)</td><td class="num">22 / 15 Coins</td><td class="num">₹180 / ₹150</td><td class="num pos">+₹17.4 / +₹82.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-g" style="text-align:center;">
+          <div class="kpi-num" style="color:var(--green);">₹5</div>
+          <div style="font-size:8.6pt; font-weight:700; color:#065F46;">CAC per 5★ Nudge order vs ₹250+ paid ads</div>
+        </div>
+        <div class="card-o" style="text-align:center;">
+          <div class="kpi-num" style="color:var(--orange-dark);">35%</div>
+          <div style="font-size:8.6pt; font-weight:700; color:var(--orange-dark);">Real rider surplus retained by Swiggy</div>
+        </div>
+        <div class="card" style="background:var(--indigo-soft); border-color:#C7D2FE; text-align:center;">
+          <div class="kpi-num" style="color:var(--indigo);">0 CapEx</div>
+          <div style="font-size:8.6pt; font-weight:700; color:#3730A3;">100% software on existing fleet &amp; MCP</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card-n">
+        <div style="font-size:9pt; font-weight:800; color:#FDBA74; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">500-Campus Illustrative Scale (8.5 Active Mos/Yr)</div>
+        <div class="grid-2" style="gap:10px;">
+          <div style="background:rgba(255,255,255,0.08); padding:9px; border-radius:8px;">
+            <div style="font-size:8pt; color:#CBD5E1;">Annualized GOV</div>
+            <div style="font-size:17pt; font-weight:900; color:#FDBA74;">₹391.2 Cr</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); padding:9px; border-radius:8px;">
+            <div style="font-size:8pt; color:#CBD5E1;">Rider Cost Saved</div>
+            <div style="font-size:17pt; font-weight:900; color:#34D399;">₹21.0 Cr</div>
+          </div>
+        </div>
+        <p style="font-size:8.5pt; color:#CBD5E1; margin-top:8px;">Net contribution: <strong style="color:#fff;">₹88.1 Cr/yr</strong> (+₹22.35/order pooled swing, ₹4.7 Cr Coin liability). Interactive defaults in <span style="font-family:monospace; color:#fff;">/judge → CFO Sandbox</span> (2,200 students/campus, 30% adoption, 50% pooled, 70% redemption, +35% Dineout lift).</p>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:10pt; display:block; margin-bottom:4px;">5 Compounding Revenue Levers</strong>
+        <ul style="font-size:9.3pt;">
+          <li><strong>Higher Frequency:</strong> SpeakPay + Mess Radar crush abandonment.</li>
+          <li><strong>Locked Coins:</strong> 100% reward spend stays inside Swiggy.</li>
+          <li><strong>Ad Take-Rate Lift:</strong> Featured Envelope &amp; Mess-Escape slots.</li>
+          <li><strong>Dineout + Scenes:</strong> Shuttle Outings &amp; City Runs steal Zomato Gold.</li>
+          <li><strong>ClubSync Bulk:</strong> ₹5K–₹50K high-AOV club event budgets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Food for Thought Challenge 2.0 &bull; All assumptions editable live in CFO Sandbox &bull; Tested in tests/unit/economics.test.ts</span>
+    <span>Slide 4 / 5</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: EXECUTION, RISKS & ROADMAP ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <span class="kicker">Slide 5 of 5 &bull; Execution Plan, KPIs &amp; Safety Guardrails</span>
+    <span class="team-pill">TEAM BIRYANI &bull; SHIP-READY IN 8 WEEKS</span>
+  </div>
+  <h1>Low-Risk 3-Phase Rollout Across Swiggy's Existing 3,500+ Student Campuses</h1>
+  <div class="sub">Zero physical lockers, zero student runners, zero restaurant POS changes in v1 — auto-hibernates at ₹0 burn during semester breaks.</div>
+
+  <div class="grid-3" style="margin-bottom:14px;">
+    <div class="card-n">
+      <div style="font-size:8.5pt; font-weight:800; color:#FDBA74; text-transform:uppercase;">Phase 1 &bull; Weeks 1–4 (Pilot)</div>
+      <h3 style="color:#fff; font-size:13pt; margin:4px 0;">5 Campuses (Hostel + Outskirts)</h3>
+      <ul style="color:#E2E8F0; font-size:9.2pt;">
+        <li>Seed via existing Swiggy Campus Catalysts</li>
+        <li>Launch SpeakPay, Pools, Mess Radar &amp; Envelopes</li>
+        <li>Validate pool fill rate, Coin burn &amp; wait time</li>
+      </ul>
+    </div>
+    <div class="card-o">
+      <div style="font-size:8.5pt; font-weight:900; color:var(--orange-dark);">Phase 2 &bull; Months 2–5 (Scale)</div>
+      <h3 style="font-size:13pt; margin:4px 0;">Top 200 Dense Campuses</h3>
+      <ul style="font-size:9.2pt;">
+        <li>Roll out Shuttle Outings, City Runs &amp; Vibe Squads</li>
+        <li>Activate ClubSync QR sponsorships + GST bills</li>
+        <li>Launch Envelope &amp; Mess-Escape ad slots</li>
+      </ul>
+    </div>
+    <div class="card-g">
+      <div style="font-size:8.5pt; font-weight:900; color:var(--green);">Phase 3 &bull; Months 6–12 (National)</div>
+      <h3 style="font-size:13pt; margin:4px 0;">3,500+ Verified Campuses</h3>
+      <ul style="font-size:9.2pt;">
+        <li>Multi-day Trip Ledgers &amp; POS staggered prep</li>
+        <li>Swiggy Instamart Coin redemption expansion</li>
+        <li>Auto-graduate seniors → <strong>Swiggy DeskEats 2.0</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex:1;">
+    <div class="card">
+      <strong style="font-size:10.5pt; display:block; margin-bottom:6px;">North-Star &amp; Guardrail KPIs</strong>
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Pilot Target</th></tr></thead>
+        <tbody>
+          <tr><td>Pool Fill Rate (N ≥ 2 within window)</td><td class="num pos">≥ 55%</td></tr>
+          <tr><td>Orders / Active Student / Month</td><td class="num pos">+35–50% lift</td></tr>
+          <tr><td>Mess Alert CTR (Targeted Tribes)</td><td class="num pos">≥ 18%</td></tr>
+          <tr><td>Swiggy Campus Coin Redemption</td><td class="num">65–75%</td></tr>
+          <tr><td>Notification Mute Rate (Guardrail)</td><td class="num">&lt; 5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <strong style="font-size:10.5pt; display:block; margin-bottom:6px;">Built-In Risk &amp; Safety Guardrails</strong>
+      <ul style="font-size:9.5pt;">
+        <li><strong>Notification Fatigue:</strong> Opt-in only, max 2 pings/day, quiet hours respected.</li>
+        <li><strong>Zero Anchor Delay:</strong> Pool runs concurrently with prep; 0 joiners = normal delivery.</li>
+        <li><strong>Privacy &amp; Safety:</strong> Friends-only names; women-only Vibe groups; no phone numbers; AI moderation on Campus Wall.</li>
+        <li><strong>Anti-Gaming Coins:</strong> 40/day cap; nudge Coins ONLY on distinct converted accounts; flagged kitchens blocked.</li>
+        <li><strong>Semester Breaks:</strong> 100% software auto-hibernates at ₹0 idle cost.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Food for Thought Challenge 2.0 &bull; TEAM BIRYANI — Tanish Shitanshu, Mohit, Sukhraj &amp; Trishay</span>
+    <span>Slide 5 / 5 &bull; Ready to Build</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+metric,value,notes
+survey_n,[[FILL]],Total verified college responses
+hostel_pct,[[FILL]],Percent living in hostel
+fee_abandon_pct,[[FILL]],Often or Always abandon cart due to fees
+pool_join_intent_pct,[[FILL]],Would join 5-min pool for Coins/fee split
+speakpay_interest_pct,[[FILL]],Prefer 4s voice repeat over menu browsing
+mess_skip_nights_avg,[[FILL]],Avg nights/week skipping mess
+group_debate_min_avg,[[FILL]],Avg minutes spent deciding group order
+vibe_interest_pct,[[FILL]],Would join Vibe Squad Dineout outings
+gate_bikes_per_hr,[[FILL]],Observed solo bikes in 60-min audit
+gate_wait_min_avg,[[FILL]],Observed rider wait minutes (n=15)

@@ -1,0 +1,796 @@
+{
+  "id": "mess_hostel_b_dec",
+  "hostel": "Hostel B",
+  "monthLabel": "December 2026",
+  "source": "sample",
+  "days": [
+    {
+      "date": "2026-12-22",
+      "label": "Tue 22 Dec",
+      "meals": {
+        "breakfast": [
+          "Aloo Paratha",
+          "Curd",
+          "Tea"
+        ],
+        "lunch": [
+          "Kadhi Pakora",
+          "Jeera Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wed 23 Dec",
+      "meals": {
+        "breakfast": [
+          "Poha",
+          "Jalebi",
+          "Coffee"
+        ],
+        "lunch": [
+          "Chole",
+          "Puri",
+          "Raita"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Baingan Bharta",
+          "Dal Fry",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "label": "Thu 24 Dec",
+      "meals": {
+        "breakfast": [
+          "Idli Sambar",
+          "Coconut Chutney",
+          "Tea"
+        ],
+        "lunch": [
+          "Dal Tadka",
+          "Aloo Gobhi",
+          "Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Fri 25 Dec",
+      "meals": {
+        "breakfast": [
+          "Bread Butter",
+          "Boiled Egg",
+          "Milk"
+        ],
+        "lunch": [
+          "Dal Makhani",
+          "Bhindi Masala",
+          "Roti",
+          "Rice"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "label": "Sat 26 Dec",
+      "meals": {
+        "breakfast": [
+          "Chole Bhature",
+          "Pickle",
+          "Tea"
+        ],
+        "lunch": [
+          "Sambar Rice",
+          "Cabbage Poriyal",
+          "Papad"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "label": "Sun 27 Dec",
+      "meals": {
+        "breakfast": [
+          "Upma",
+          "Banana",
+          "Tea"
+        ],
+        "lunch": [
+          "Rajma",
+          "Steamed Rice",
+          "Roti",
+          "Salad"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "label": "Mon 28 Dec",
+      "meals": {
+        "breakfast": [
+          "Aloo Paratha",
+          "Curd",
+          "Tea"
+        ],
+        "lunch": [
+          "Kadhi Pakora",
+          "Jeera Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Tue 29 Dec",
+      "meals": {
+        "breakfast": [
+          "Poha",
+          "Jalebi",
+          "Coffee"
+        ],
+        "lunch": [
+          "Chole",
+          "Puri",
+          "Raita"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Wed 30 Dec",
+      "meals": {
+        "breakfast": [
+          "Idli Sambar",
+          "Coconut Chutney",
+          "Tea"
+        ],
+        "lunch": [
+          "Dal Tadka",
+          "Aloo Gobhi",
+          "Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Thu 31 Dec",
+      "meals": {
+        "breakfast": [
+          "Bread Butter",
+          "Boiled Egg",
+          "Milk"
+        ],
+        "lunch": [
+          "Dal Makhani",
+          "Bhindi Masala",
+          "Roti",
+          "Rice"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Fri 1 Jan",
+      "meals": {
+        "breakfast": [
+          "Chole Bhature",
+          "Pickle",
+          "Tea"
+        ],
+        "lunch": [
+          "Sambar Rice",
+          "Cabbage Poriyal",
+          "Papad"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "label": "Sat 2 Jan",
+      "meals": {
+        "breakfast": [
+          "Upma",
+          "Banana",
+          "Tea"
+        ],
+        "lunch": [
+          "Rajma",
+          "Steamed Rice",
+          "Roti",
+          "Salad"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "label": "Sun 3 Jan",
+      "meals": {
+        "breakfast": [
+          "Aloo Paratha",
+          "Curd",
+          "Tea"
+        ],
+        "lunch": [
+          "Kadhi Pakora",
+          "Jeera Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "label": "Mon 4 Jan",
+      "meals": {
+        "breakfast": [
+          "Poha",
+          "Jalebi",
+          "Coffee"
+        ],
+        "lunch": [
+          "Chole",
+          "Puri",
+          "Raita"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "label": "Tue 5 Jan",
+      "meals": {
+        "breakfast": [
+          "Idli Sambar",
+          "Coconut Chutney",
+          "Tea"
+        ],
+        "lunch": [
+          "Dal Tadka",
+          "Aloo Gobhi",
+          "Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "label": "Wed 6 Jan",
+      "meals": {
+        "breakfast": [
+          "Bread Butter",
+          "Boiled Egg",
+          "Milk"
+        ],
+        "lunch": [
+          "Dal Makhani",
+          "Bhindi Masala",
+          "Roti",
+          "Rice"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "label": "Thu 7 Jan",
+      "meals": {
+        "breakfast": [
+          "Chole Bhature",
+          "Pickle",
+          "Tea"
+        ],
+        "lunch": [
+          "Sambar Rice",
+          "Cabbage Poriyal",
+          "Papad"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "label": "Fri 8 Jan",
+      "meals": {
+        "breakfast": [
+          "Upma",
+          "Banana",
+          "Tea"
+        ],
+        "lunch": [
+          "Rajma",
+          "Steamed Rice",
+          "Roti",
+          "Salad"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "label": "Sat 9 Jan",
+      "meals": {
+        "breakfast": [
+          "Aloo Paratha",
+          "Curd",
+          "Tea"
+        ],
+        "lunch": [
+          "Kadhi Pakora",
+          "Jeera Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "label": "Sun 10 Jan",
+      "meals": {
+        "breakfast": [
+          "Poha",
+          "Jalebi",
+          "Coffee"
+        ],
+        "lunch": [
+          "Chole",
+          "Puri",
+          "Raita"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-11",
+      "label": "Mon 11 Jan",
+      "meals": {
+        "breakfast": [
+          "Idli Sambar",
+          "Coconut Chutney",
+          "Tea"
+        ],
+        "lunch": [
+          "Dal Tadka",
+          "Aloo Gobhi",
+          "Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-12",
+      "label": "Tue 12 Jan",
+      "meals": {
+        "breakfast": [
+          "Bread Butter",
+          "Boiled Egg",
+          "Milk"
+        ],
+        "lunch": [
+          "Dal Makhani",
+          "Bhindi Masala",
+          "Roti",
+          "Rice"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-13",
+      "label": "Wed 13 Jan",
+      "meals": {
+        "breakfast": [
+          "Chole Bhature",
+          "Pickle",
+          "Tea"
+        ],
+        "lunch": [
+          "Sambar Rice",
+          "Cabbage Poriyal",
+          "Papad"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-14",
+      "label": "Thu 14 Jan",
+      "meals": {
+        "breakfast": [
+          "Upma",
+          "Banana",
+          "Tea"
+        ],
+        "lunch": [
+          "Rajma",
+          "Steamed Rice",
+          "Roti",
+          "Salad"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-15",
+      "label": "Fri 15 Jan",
+      "meals": {
+        "breakfast": [
+          "Aloo Paratha",
+          "Curd",
+          "Tea"
+        ],
+        "lunch": [
+          "Kadhi Pakora",
+          "Jeera Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-16",
+      "label": "Sat 16 Jan",
+      "meals": {
+        "breakfast": [
+          "Poha",
+          "Jalebi",
+          "Coffee"
+        ],
+        "lunch": [
+          "Chole",
+          "Puri",
+          "Raita"
+        ],
+        "snacks": [
+          "Samosa",
+          "Chai"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-17",
+      "label": "Sun 17 Jan",
+      "meals": {
+        "breakfast": [
+          "Idli Sambar",
+          "Coconut Chutney",
+          "Tea"
+        ],
+        "lunch": [
+          "Dal Tadka",
+          "Aloo Gobhi",
+          "Rice",
+          "Roti"
+        ],
+        "snacks": [
+          "Maggi",
+          "Coffee"
+        ],
+        "dinner": [
+          "Mix Veg",
+          "Rajma",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-18",
+      "label": "Mon 18 Jan",
+      "meals": {
+        "breakfast": [
+          "Bread Butter",
+          "Boiled Egg",
+          "Milk"
+        ],
+        "lunch": [
+          "Dal Makhani",
+          "Bhindi Masala",
+          "Roti",
+          "Rice"
+        ],
+        "snacks": [
+          "Veg Cutlet",
+          "Tea"
+        ],
+        "dinner": [
+          "Karela Fry",
+          "Chana Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-19",
+      "label": "Tue 19 Jan",
+      "meals": {
+        "breakfast": [
+          "Chole Bhature",
+          "Pickle",
+          "Tea"
+        ],
+        "lunch": [
+          "Sambar Rice",
+          "Cabbage Poriyal",
+          "Papad"
+        ],
+        "snacks": [
+          "Bhel Puri",
+          "Iced Tea"
+        ],
+        "dinner": [
+          "Lauki Chana",
+          "Yellow Dal",
+          "Roti",
+          "Rice"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-20",
+      "label": "Wed 20 Jan",
+      "meals": {
+        "breakfast": [
+          "Upma",
+          "Banana",
+          "Tea"
+        ],
+        "lunch": [
+          "Rajma",
+          "Steamed Rice",
+          "Roti",
+          "Salad"
+        ],
+        "snacks": [
+          "Bread Pakora",
+          "Chai"
+        ],
+        "dinner": [
+          "Paneer Butter Masala",
+          "Jeera Rice",
+          "Naan"
+        ]
+      }
+    }
+  ]
+}

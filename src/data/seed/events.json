@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ev_1",
+    "title": "Laugh Riot Stand-Up Night",
+    "category": "stand-up",
+    "venue": "CityWalk Comedy Stage",
+    "area": "city_mall",
+    "startTime": "15:00",
+    "durationMin": 90,
+    "pricePerHead": 249,
+    "rating": 4.7,
+    "seatsLeft": 18
+  },
+  {
+    "id": "ev_2",
+    "title": "Indie Sunset Acoustic Gig",
+    "category": "gig",
+    "venue": "Social Yard Terrace",
+    "area": "city_mall",
+    "startTime": "16:00",
+    "durationMin": 90,
+    "pricePerHead": 199,
+    "rating": 4.6,
+    "seatsLeft": 25
+  },
+  {
+    "id": "ev_3",
+    "title": "Open Mic & Poetry Jam",
+    "category": "open-mic",
+    "venue": "Café Campus Brew",
+    "area": "city_mall",
+    "startTime": "14:30",
+    "durationMin": 75,
+    "pricePerHead": 149,
+    "rating": 4.5,
+    "seatsLeft": 14
+  },
+  {
+    "id": "ev_4",
+    "title": "Latte Art Mini Workshop",
+    "category": "workshop",
+    "venue": "Brew Lab Studio",
+    "area": "city_mall",
+    "startTime": "13:30",
+    "durationMin": 60,
+    "pricePerHead": 299,
+    "rating": 4.8,
+    "seatsLeft": 9
+  },
+  {
+    "id": "ev_5",
+    "title": "Late Afternoon Stand-Up Special",
+    "category": "stand-up",
+    "venue": "CityWalk Arena",
+    "area": "city_mall",
+    "startTime": "16:00",
+    "durationMin": 80,
+    "pricePerHead": 199,
+    "rating": 4.6,
+    "seatsLeft": 32
+  },
+  {
+    "id": "ev_6",
+    "title": "Board Games & Trivia Afternoon",
+    "category": "open-mic",
+    "venue": "Social Yard Lounge",
+    "area": "city_mall",
+    "startTime": "14:00",
+    "durationMin": 90,
+    "pricePerHead": 99,
+    "rating": 4.5,
+    "seatsLeft": 20
+  },
+  {
+    "id": "ev_7",
+    "title": "Vinyl Listening Session",
+    "category": "gig",
+    "venue": "Acoustic Attic",
+    "area": "city_mall",
+    "startTime": "17:30",
+    "durationMin": 90,
+    "pricePerHead": 149,
+    "rating": 4.7,
+    "seatsLeft": 12
+  },
+  {
+    "id": "ev_8",
+    "title": "Campus Creators Meetup",
+    "category": "workshop",
+    "venue": "CityWalk Co-Lab",
+    "area": "city_mall",
+    "startTime": "15:30",
+    "durationMin": 75,
+    "pricePerHead": 0,
+    "rating": 4.6,
+    "seatsLeft": 40
+  }
+]

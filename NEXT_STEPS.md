@@ -1,20 +1,26 @@
-# NEXT STEPS — TEAM BIRYANI (Swiggy Campus Mode)
+# NEXT STEPS — TEAM BIRYANI (Post-Build Personalization & Submission)
 
-> Always start from Step 1 below. Rewrite this file at every checkpoint so it always lists the next 5–10 concrete, immediately executable actions.
+The complete keyless **Swiggy Campus Mode** prototype, MCP servers, 47 passing unit tests, Judge Console (`/judge`), screenshots, research kit, video script, and 5-slide PDF deck are built and verified.
 
-1. **T-001 — Write Core Config Files (No interactive `create-next-app`):**
-   - Create `package.json` with pinned deps (`next@15`, `react@19`, `react-dom@19`, `typescript@5`, `tailwindcss@4`, `@tailwindcss/postcss@4`, `zustand`, `zod`, `motion`, `lucide-react`, `qrcode`, `@types/qrcode`, `date-fns`, `@google/genai`, `clsx`, `tailwind-merge`, `vitest`, `@vitejs/plugin-react`, `tsx`, `@types/node`, `@types/react`, `@types/react-dom`) and scripts (`dev`, `build`, `start`, `typecheck`, `test`, `verify`, `seed`, `deck`, `doctor`).
-   - Create `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `vitest.config.ts`, minimal `src/app/layout.tsx`, `src/app/globals.css`, and `src/app/page.tsx`.
-2. **T-002 — Install All Dependencies Upfront:**
-   - Run `npm install` ONCE (with network allowed) so Phases 1–12 require zero further installs.
-3. **T-003 — Create & Push Private GitHub Repo:**
-   - Run `gh auth status` (outside sandbox). If authenticated, run `gh repo create team-biryani-swiggy-campus-mode --private --source . --push` and write the resulting HTTPS URL into `PLAN.md` §0 (`REPO_URL`).
-   - If `gh` is not authenticated, keep committing locally, note `"Run gh auth login && gh repo create ..."` in `NEXT_STEPS.md` and `PROGRESS.md`, and proceed without blocking!
-4. **T-004 — Verify Baseline Build & Tests:**
-   - Create `tests/unit/smoke.test.ts` and run `npm run verify` (`tsc --noEmit && vitest run && next build`).
-   - Update `PROGRESS.md` & `NEXT_STEPS.md`, run `bash scripts/checkpoint.sh "feat(bootstrap): Phase 0 Next 15 + Tailwind v4 + Vitest scaffold"`, then `git push origin main` (standalone command).
-5. **Phase 1 (T-010..T-013) — Design System, Mobile Shell, Stores & Clock:**
-   - Build Tailwind v4 Swiggy tokens (`src/app/globals.css`), offline system fonts, UI primitives (`src/components/ui/*` including `FoodArtwork.tsx` and `WhyChip.tsx`), `PhoneFrame`, mobile bottom-tab shell (`src/app/app/(tabs)/layout.tsx`), all 22 route stubs, Zustand store (`src/store/useAppStore.ts`), simulated clock, Persona Switcher, and `BroadcastChannel` sync bus.
-6. **Phase 2 (T-020..T-026) — Seed Data & Real JSON-RPC Swiggy MCP + Campus MCP:**
-   - Write `scripts/gen-seed.ts` (seed `42`) and commit all 9 seed JSON files under `src/data/seed/`.
-   - Implement `src/lib/mcp/jsonrpc.ts`, `swiggy-sim` (15 Swiggy tools), `campus` MCP server, `McpClient`, stateless `/api/mcp/swiggy` & `/api/mcp/campus` routes, and the live MCP Trace Inspector panel.
+Only Tanish's optional real-world personalization and submission steps remain:
+
+1. **Collect Real Primary Campus Research (Mandatory for Slide 1):**
+   - Run the 10-question survey (`docs/research/SURVEY.md`) and 1-hour hostel gate audit (8–9 PM weekday).
+   - Record raw results in `docs/research/results.csv`.
+   - Replace every visible `[[FILL: ...]]` badge in `docs/deck/deck.html` Slide 1 with your real measured numbers.
+2. **Personalize Campus & Team Metadata:**
+   - Update `src/config/campus.ts` with your real college name, hostel names, shuttle timings, and teammate full names.
+   - Update footer/team text in `docs/deck/deck.html` if needed, rename output PDF to `TEAM_BIRYANI_<YourCollege>.pdf`, and regenerate via:
+     ```bash
+     npm run deck
+     ```
+3. **Optional API Key Upgrade (Not Required to Demo):**
+   - Copy `.env.example` → `.env.local` and optionally add `GEMINI_API_KEY=...` (from Google AI Studio) to upgrade Hinglish parsing, Vision Menu OCR, and moderation beyond the built-in keyless engines.
+4. **Optional Live Swiggy MCP Read-Only Demo:**
+   - Configure Swiggy Builders Club OAuth credentials and set `SWIGGY_MCP_MODE=live` in `.env.local` (read-only search; live order placement stays hard-locked off).
+5. **Optional Public Deploy Link for Judges:**
+   - Deploy the GitHub repo directly on Vercel (zero required env vars) or run `npx vercel`.
+6. **Record the 90–120s Demo Video:**
+   - Open `/judge` → **Guided Demo** and record following `docs/video/SCRIPT.md` second-by-second.
+7. **Re-verify Before Submitting:**
+   - Run `npm run doctor` and `npm run verify` if you edit any config/source file after personalization.

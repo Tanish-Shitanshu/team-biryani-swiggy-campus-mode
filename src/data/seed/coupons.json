@@ -1,0 +1,23 @@
+[
+  {
+    "id": "global_student_20",
+    "code": "STUDENT20",
+    "minOrder": 149,
+    "discount": 25,
+    "description": "₹25 off verified student orders above ₹149"
+  },
+  {
+    "id": "global_night_40",
+    "code": "NIGHT40",
+    "minOrder": 299,
+    "discount": 40,
+    "description": "₹40 off late-night cravings above ₹299"
+  },
+  {
+    "id": "global_group_100",
+    "code": "SQUAD100",
+    "minOrder": 799,
+    "discount": 100,
+    "description": "₹100 off group orders above ₹799"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "club_coding",
+    "name": "Coding Club",
+    "category": "tech",
+    "tagline": "Hackathons, CP contests & midnight builds",
+    "membersCount": 420,
+    "accentColor": "#4F46E5",
+    "upcomingEvent": {
+      "id": "ce_hack",
+      "title": "12-Hour Campus Buildathon",
+      "date": "2026-12-26",
+      "headcount": 80,
+      "budget": 14000,
+      "cuisinePref": "Pizza",
+      "checkedInIds": [
+        "tanish",
+        "mohit",
+        "sukhraj"
+      ]
+    }
+  },
+  {
+    "id": "club_robotics",
+    "name": "Robotics & AI Society",
+    "category": "tech",
+    "tagline": "Bots, drones & late-night lab sprints",
+    "membersCount": 210,
+    "accentColor": "#0EA5E9",
+    "upcomingEvent": {
+      "id": "ce_robo",
+      "title": "Drone Pit-Stop Showcase",
+      "date": "2026-12-28",
+      "headcount": 50,
+      "budget": 8500,
+      "cuisinePref": "Rolls",
+      "checkedInIds": []
+    }
+  },
+  {
+    "id": "club_dance",
+    "name": "Rhythm Dance Crew",
+    "category": "non-tech",
+    "tagline": "Hip-hop, freestyle & stage battles",
+    "membersCount": 185,
+    "accentColor": "#EC4899",
+    "upcomingEvent": {
+      "id": "ce_dance",
+      "title": "Street Cypher Showdown",
+      "date": "2026-12-27",
+      "headcount": 60,
+      "budget": 9000,
+      "cuisinePref": "Fast Food",
+      "checkedInIds": []
+    }
+  },
+  {
+    "id": "club_music",
+    "name": "Octave Music Society",
+    "category": "non-tech",
+    "tagline": "Acoustic nights, jams & battle of bands",
+    "membersCount": 240,
+    "accentColor": "#FC8019"
+  },
+  {
+    "id": "club_drama",
+    "name": "Nukkad Drama Club",
+    "category": "non-tech",
+    "tagline": "Street theatre & annual stage fest",
+    "membersCount": 150,
+    "accentColor": "#1BA672"
+  },
+  {
+    "id": "club_sports",
+    "name": "Athletic & F1 Fan Club",
+    "category": "non-tech",
+    "tagline": "Race screenings, marathons & nutrition",
+    "membersCount": 310,
+    "accentColor": "#E23744",
+    "upcomingEvent": {
+      "id": "ce_f1",
+      "title": "Race Replay Screening & Brunch",
+      "date": "2026-12-29",
+      "headcount": 45,
+      "budget": 7500,
+      "cuisinePref": "Healthy",
+      "checkedInIds": []
+    }
+  }
+]

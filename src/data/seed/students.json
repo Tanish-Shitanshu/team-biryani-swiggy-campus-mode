@@ -1,0 +1,5924 @@
+[
+  {
+    "id": "tanish",
+    "name": "Tanish Shitanshu",
+    "firstName": "Tanish",
+    "dept": "CSE",
+    "year": 3,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "TS",
+    "isNamedPersona": true,
+    "friends": [
+      "mohit",
+      "sukhraj",
+      "trishay",
+      "riya"
+    ],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "medium",
+      "cuisines": [
+        "Breakfast",
+        "Healthy",
+        "Biryani",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        80,
+        220
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "gym",
+        "F1",
+        "startups"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 4,
+      "budgetBand": [
+        250,
+        700
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false,
+      "personaLabel": "Late-Night Code & Chai Crew"
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 9999,
+    "appOpenNow": true,
+    "histSkipRate": 0.48,
+    "upiVpa": "tanish@okhdfcbank",
+    "tagline": "First-time user · 0 Coins · Gym & Protein"
+  },
+  {
+    "id": "mohit",
+    "name": "Mohit Kotta",
+    "firstName": "Mohit",
+    "dept": "ECE",
+    "year": 3,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#4F46E5",
+    "initials": "MK",
+    "isNamedPersona": true,
+    "friends": [
+      "tanish",
+      "riya",
+      "sukhraj",
+      "trishay"
+    ],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Biryani",
+        "Mughlai",
+        "Rolls",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        150,
+        320
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "music",
+        "gaming",
+        "cinema"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 4,
+      "budgetBand": [
+        200,
+        600
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch",
+        "late_night"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false,
+      "personaLabel": "Midnight Biryani Tactician"
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "mo1",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 2,
+        "rating": 5
+      },
+      {
+        "id": "mo2",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i12"
+        ],
+        "itemNames": [
+          "Chicken Boneless Biryani"
+        ],
+        "total": 289,
+        "hourOfDay": 18,
+        "daysAgo": 5,
+        "rating": 5
+      },
+      {
+        "id": "mo3",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Roll Kingdom",
+        "itemIds": [
+          "roll_kingdom_i1"
+        ],
+        "itemNames": [
+          "Double Chicken Egg Roll"
+        ],
+        "total": 194,
+        "hourOfDay": 22,
+        "daysAgo": 7,
+        "rating": 4
+      },
+      {
+        "id": "mo4",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 17,
+        "daysAgo": 10,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2800,
+    "appOpenNow": true,
+    "histSkipRate": 0.62,
+    "upiVpa": "mohit@okicici",
+    "tagline": "Biryani Loyalist · Pool Anchor"
+  },
+  {
+    "id": "riya",
+    "name": "Riya Menon",
+    "firstName": "Riya",
+    "dept": "Design",
+    "year": 2,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "RM",
+    "isNamedPersona": true,
+    "friends": [
+      "mohit",
+      "tanish",
+      "trishay"
+    ],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Biryani",
+        "Italian",
+        "Desserts",
+        "Cafe"
+      ],
+      "budgetPerMeal": [
+        140,
+        300
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "anime",
+        "books",
+        "music",
+        "cinema"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 3,
+      "budgetBand": [
+        300,
+        750
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false,
+      "personaLabel": "Aesthetic Café Chronicler"
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "ry1",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i3"
+        ],
+        "itemNames": [
+          "Paneer Tikka Biryani"
+        ],
+        "total": 259,
+        "hourOfDay": 18,
+        "daysAgo": 1,
+        "rating": 5
+      },
+      {
+        "id": "ry2",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 4,
+        "rating": 5
+      },
+      {
+        "id": "ry3",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 8,
+        "rating": 5
+      },
+      {
+        "id": "ry4",
+        "restaurantId": "waffle_wala",
+        "restaurantName": "Waffle Wala",
+        "itemIds": [
+          "waffle_wala_i1"
+        ],
+        "itemNames": [
+          "Triple Chocolate Waffle"
+        ],
+        "total": 204,
+        "hourOfDay": 20,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1440,
+    "liveIntentRestaurantId": "melrose_biryani",
+    "liveIntentCuisine": "Biryani",
+    "appOpenNow": true,
+    "histSkipRate": 0.72,
+    "upiVpa": "riya@oksbi",
+    "tagline": "High Melrose Affinity · Lauki-Skipper"
+  },
+  {
+    "id": "sukhraj",
+    "name": "Sukhraj Gill",
+    "firstName": "Sukhraj",
+    "dept": "ME",
+    "year": 4,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "SG",
+    "isNamedPersona": true,
+    "friends": [
+      "tanish",
+      "mohit",
+      "trishay"
+    ],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "North Indian",
+        "Italian",
+        "Chinese",
+        "Cafe"
+      ],
+      "budgetPerMeal": [
+        160,
+        400
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "cricket",
+        "cinema",
+        "startups"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 5,
+      "budgetBand": [
+        400,
+        900
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false,
+      "personaLabel": "Weekend Outing Captain"
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "sk1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Tandoori Tales",
+        "itemIds": [
+          "tandoori_tales_i1"
+        ],
+        "itemNames": [
+          "Butter Chicken & 2 Garlic Naan"
+        ],
+        "total": 309,
+        "hourOfDay": 20,
+        "daysAgo": 3,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 4000,
+    "appOpenNow": true,
+    "histSkipRate": 0.55,
+    "upiVpa": "sukhraj@okaxis",
+    "tagline": "Shuttle Outing Planner · Budget ₹750"
+  },
+  {
+    "id": "trishay",
+    "name": "Trishay Nair",
+    "firstName": "Trishay",
+    "dept": "Economics",
+    "year": 2,
+    "hostelId": "hostel_c",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "TN",
+    "isNamedPersona": true,
+    "friends": [
+      "tanish",
+      "mohit",
+      "riya",
+      "sukhraj"
+    ],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Cafe",
+        "Italian",
+        "South Indian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        120,
+        350
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "music",
+        "coding",
+        "cinema"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 3,
+      "budgetBand": [
+        300,
+        700
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false,
+      "personaLabel": "Mood-Driven Café Explorer"
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "tr1",
+        "restaurantId": "pasta_la_vista",
+        "restaurantName": "Pasta La Vista",
+        "itemIds": [
+          "pasta_la_vista_i1"
+        ],
+        "itemNames": [
+          "Pink Sauce Rosé Penne"
+        ],
+        "total": 359,
+        "hourOfDay": 19,
+        "daysAgo": 2,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2500,
+    "appOpenNow": false,
+    "histSkipRate": 0.58,
+    "upiVpa": "trishay@okhdfcbank",
+    "tagline": "Taste DNA & Café-Hopper"
+  },
+  {
+    "id": "bot_1",
+    "name": "Aarav Kapoor",
+    "firstName": "Aarav",
+    "dept": "Design",
+    "year": 1,
+    "hostelId": "hostel_c",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "AK",
+    "isNamedPersona": false,
+    "friends": [
+      "mohit"
+    ],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Biryani",
+        "Rolls",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        98,
+        229
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "cinema",
+        "coding"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 4,
+      "budgetBand": [
+        230,
+        510
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_0_1",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 2,
+        "rating": 5
+      },
+      {
+        "id": "bh_0_2",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 6,
+        "rating": 5
+      },
+      {
+        "id": "bh_0_3",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i3"
+        ],
+        "itemNames": [
+          "Paneer Tikka Biryani"
+        ],
+        "total": 259,
+        "hourOfDay": 17,
+        "daysAgo": 9,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 277,
+    "liveIntentRestaurantId": "melrose_biryani",
+    "liveIntentCuisine": "Biryani",
+    "appOpenNow": true,
+    "histSkipRate": 0.37,
+    "upiVpa": "aarav0@okaxis"
+  },
+  {
+    "id": "bot_2",
+    "name": "Ananya Iyer",
+    "firstName": "Ananya",
+    "dept": "ECE",
+    "year": 2,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "AI",
+    "isNamedPersona": false,
+    "friends": [
+      "mohit"
+    ],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Biryani",
+        "Rolls",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        121,
+        304
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "anime",
+        "startups",
+        "cricket",
+        "coding"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 1,
+      "budgetBand": [
+        258,
+        874
+      ],
+      "availability": [
+        "late_night",
+        "afternoon_gap",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_1_1",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 2,
+        "rating": 5
+      },
+      {
+        "id": "bh_1_2",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i1"
+        ],
+        "itemNames": [
+          "Chicken Dum Biryani"
+        ],
+        "total": 269,
+        "hourOfDay": 18,
+        "daysAgo": 6,
+        "rating": 5
+      },
+      {
+        "id": "bh_1_3",
+        "restaurantId": "melrose_biryani",
+        "restaurantName": "Melrose Biryani House",
+        "itemIds": [
+          "melrose_biryani_i3"
+        ],
+        "itemNames": [
+          "Paneer Tikka Biryani"
+        ],
+        "total": 259,
+        "hourOfDay": 17,
+        "daysAgo": 9,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2484,
+    "liveIntentRestaurantId": "melrose_biryani",
+    "liveIntentCuisine": "Biryani",
+    "appOpenNow": true,
+    "histSkipRate": 0.76,
+    "upiVpa": "ananya1@okaxis"
+  },
+  {
+    "id": "bot_3",
+    "name": "Vivaan Nair",
+    "firstName": "Vivaan",
+    "dept": "CSE",
+    "year": 3,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "VN",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Italian",
+        "North Indian",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        122,
+        233
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "F1",
+        "startups"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 2,
+      "budgetBand": [
+        151,
+        795
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekday_evenings",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_2_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 298,
+        "hourOfDay": 17,
+        "daysAgo": 9,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 319,
+    "appOpenNow": false,
+    "histSkipRate": 0.67,
+    "upiVpa": "vivaan2@okaxis"
+  },
+  {
+    "id": "bot_4",
+    "name": "Diya Gupta",
+    "firstName": "Diya",
+    "dept": "Economics",
+    "year": 3,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "DG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Healthy",
+        "Chinese",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        87,
+        247
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "F1",
+        "books",
+        "startups"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 5,
+      "budgetBand": [
+        285,
+        680
+      ],
+      "availability": [
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_3_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 187,
+        "hourOfDay": 22,
+        "daysAgo": 5,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3730,
+    "appOpenNow": false,
+    "histSkipRate": 0.68,
+    "upiVpa": "diya3@okaxis"
+  },
+  {
+    "id": "bot_5",
+    "name": "Aditya Sharma",
+    "firstName": "Aditya",
+    "dept": "MBA",
+    "year": 3,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "AS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Rolls",
+        "Breakfast",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        124,
+        344
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cinema",
+        "anime",
+        "gaming",
+        "books"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 4,
+      "budgetBand": [
+        179,
+        767
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "skip",
+      "dal makhani": "skip",
+      "dal tadka": "skip",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_4_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 291,
+        "hourOfDay": 19,
+        "daysAgo": 6,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 740,
+    "appOpenNow": false,
+    "histSkipRate": 0.47,
+    "upiVpa": "aditya4@okaxis"
+  },
+  {
+    "id": "bot_6",
+    "name": "Aisha Rao",
+    "firstName": "Aisha",
+    "dept": "ME",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "AR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "South Indian",
+        "North Indian",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        90,
+        211
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "startups",
+        "cricket"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        180,
+        878
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_5_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 220,
+        "hourOfDay": 13,
+        "daysAgo": 13,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1430,
+    "appOpenNow": false,
+    "histSkipRate": 0.69,
+    "upiVpa": "aisha5@okaxis"
+  },
+  {
+    "id": "bot_7",
+    "name": "Vihaan Iyer",
+    "firstName": "Vihaan",
+    "dept": "ME",
+    "year": 2,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "VI",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "spicy",
+      "cuisines": [
+        "Italian",
+        "South Indian",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        118,
+        316
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "music",
+        "coding",
+        "books",
+        "F1"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 3,
+      "budgetBand": [
+        242,
+        787
+      ],
+      "availability": [
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "love",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_6_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 197,
+        "hourOfDay": 22,
+        "daysAgo": 5,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3639,
+    "appOpenNow": false,
+    "histSkipRate": 0.39,
+    "upiVpa": "vihaan6@okaxis"
+  },
+  {
+    "id": "bot_8",
+    "name": "Meera Sharma",
+    "firstName": "Meera",
+    "dept": "Economics",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "MS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "mild",
+      "cuisines": [
+        "Healthy",
+        "South Indian",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        119,
+        204
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cinema",
+        "gym",
+        "anime",
+        "coding"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 3,
+      "budgetBand": [
+        293,
+        570
+      ],
+      "availability": [
+        "weekend_lunch",
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_7_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 218,
+        "hourOfDay": 19,
+        "daysAgo": 2,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2652,
+    "appOpenNow": false,
+    "histSkipRate": 0.44,
+    "upiVpa": "meera7@okaxis"
+  },
+  {
+    "id": "bot_9",
+    "name": "Arjun Kumar",
+    "firstName": "Arjun",
+    "dept": "ECE",
+    "year": 3,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "AK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Italian",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        109,
+        301
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "F1",
+        "coding"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 5,
+      "budgetBand": [
+        204,
+        670
+      ],
+      "availability": [
+        "late_night",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "skip",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_8_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 272,
+        "hourOfDay": 15,
+        "daysAgo": 13,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2883,
+    "appOpenNow": false,
+    "histSkipRate": 0.37,
+    "upiVpa": "arjun8@okaxis"
+  },
+  {
+    "id": "bot_10",
+    "name": "Priya Iyer",
+    "firstName": "Priya",
+    "dept": "ECE",
+    "year": 3,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "PI",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Rolls",
+        "North Indian",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        116,
+        342
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "music",
+        "cricket",
+        "cinema"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 5,
+      "budgetBand": [
+        297,
+        887
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_9_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 156,
+        "hourOfDay": 16,
+        "daysAgo": 11,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3792,
+    "appOpenNow": false,
+    "histSkipRate": 0.7,
+    "upiVpa": "priya9@okaxis"
+  },
+  {
+    "id": "bot_11",
+    "name": "Reyansh Gupta",
+    "firstName": "Reyansh",
+    "dept": "MBA",
+    "year": 2,
+    "hostelId": "hostel_d",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "RG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Breakfast",
+        "South Indian",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        131,
+        295
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "books",
+        "music",
+        "anime"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 2,
+      "budgetBand": [
+        238,
+        567
+      ],
+      "availability": [
+        "late_night",
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_10_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 168,
+        "hourOfDay": 19,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3884,
+    "appOpenNow": false,
+    "histSkipRate": 0.35,
+    "upiVpa": "reyansh10@okaxis"
+  },
+  {
+    "id": "bot_12",
+    "name": "Sneha Sharma",
+    "firstName": "Sneha",
+    "dept": "ME",
+    "year": 3,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "SS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "medium",
+      "cuisines": [
+        "Healthy",
+        "Biryani",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        116,
+        251
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "coding",
+        "F1"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        297,
+        508
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekday_evenings",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "love",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "ok",
+      "dal tadka": "love",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_11_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 245,
+        "hourOfDay": 19,
+        "daysAgo": 13,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2272,
+    "appOpenNow": false,
+    "histSkipRate": 0.45,
+    "upiVpa": "sneha11@okaxis"
+  },
+  {
+    "id": "bot_13",
+    "name": "Kabir Gupta",
+    "firstName": "Kabir",
+    "dept": "Biotech",
+    "year": 2,
+    "hostelId": "hostel_d",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "KG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "North Indian",
+        "Chinese",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        99,
+        202
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "cinema",
+        "music",
+        "books"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 2,
+      "budgetBand": [
+        243,
+        687
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_12_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 252,
+        "hourOfDay": 18,
+        "daysAgo": 14,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2076,
+    "appOpenNow": true,
+    "histSkipRate": 0.65,
+    "upiVpa": "kabir12@okaxis"
+  },
+  {
+    "id": "bot_14",
+    "name": "Kavya Kapoor",
+    "firstName": "Kavya",
+    "dept": "MBA",
+    "year": 3,
+    "hostelId": "hostel_f",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "KK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Desserts",
+        "Chinese",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        106,
+        248
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "coding",
+        "cinema",
+        "books"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 5,
+      "budgetBand": [
+        183,
+        672
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_13_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 139,
+        "hourOfDay": 18,
+        "daysAgo": 8,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1712,
+    "appOpenNow": false,
+    "histSkipRate": 0.68,
+    "upiVpa": "kavya13@okaxis"
+  },
+  {
+    "id": "bot_15",
+    "name": "Rohan Nair",
+    "firstName": "Rohan",
+    "dept": "Economics",
+    "year": 4,
+    "hostelId": "hostel_c",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "RN",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Desserts",
+        "Healthy",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        109,
+        260
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "music",
+        "anime",
+        "coding"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 4,
+      "budgetBand": [
+        226,
+        829
+      ],
+      "availability": [
+        "late_night",
+        "afternoon_gap",
+        "weekend_evening"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_14_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 128,
+        "hourOfDay": 21,
+        "daysAgo": 9,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 165,
+    "appOpenNow": false,
+    "histSkipRate": 0.65,
+    "upiVpa": "rohan14@okaxis"
+  },
+  {
+    "id": "bot_16",
+    "name": "Isha Kapoor",
+    "firstName": "Isha",
+    "dept": "MBA",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "IK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Healthy",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        83,
+        333
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "startups",
+        "music",
+        "coding",
+        "books"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 3,
+      "budgetBand": [
+        214,
+        662
+      ],
+      "availability": [
+        "late_night",
+        "weekday_evenings",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_15_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 282,
+        "hourOfDay": 12,
+        "daysAgo": 14,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3710,
+    "appOpenNow": false,
+    "histSkipRate": 0.7,
+    "upiVpa": "isha15@okaxis"
+  },
+  {
+    "id": "bot_17",
+    "name": "Siddharth Singh",
+    "firstName": "Siddharth",
+    "dept": "Design",
+    "year": 4,
+    "hostelId": "hostel_c",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "SS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Breakfast",
+        "Italian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        102,
+        240
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "books",
+        "anime"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 4,
+      "budgetBand": [
+        239,
+        620
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "skip",
+      "dal tadka": "skip",
+      "mix veg": "love",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_16_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 139,
+        "hourOfDay": 17,
+        "daysAgo": 13,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 4245,
+    "appOpenNow": false,
+    "histSkipRate": 0.53,
+    "upiVpa": "siddharth16@okaxis"
+  },
+  {
+    "id": "bot_18",
+    "name": "Nisha Nair",
+    "firstName": "Nisha",
+    "dept": "ECE",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "NN",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Chinese",
+        "Breakfast",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        123,
+        329
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "music",
+        "books"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 4,
+      "budgetBand": [
+        191,
+        857
+      ],
+      "availability": [
+        "weekday_evenings",
+        "afternoon_gap",
+        "weekend_lunch"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_17_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 239,
+        "hourOfDay": 18,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 481,
+    "appOpenNow": false,
+    "histSkipRate": 0.67,
+    "upiVpa": "nisha17@okaxis"
+  },
+  {
+    "id": "bot_19",
+    "name": "Karan Chopra",
+    "firstName": "Karan",
+    "dept": "Design",
+    "year": 1,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "KC",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Healthy",
+        "Rolls",
+        "Biryani"
+      ],
+      "budgetPerMeal": [
+        134,
+        349
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "F1",
+        "cinema"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 2,
+      "budgetBand": [
+        253,
+        824
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_18_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 177,
+        "hourOfDay": 23,
+        "daysAgo": 15,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3295,
+    "appOpenNow": false,
+    "histSkipRate": 0.36,
+    "upiVpa": "karan18@okaxis"
+  },
+  {
+    "id": "bot_20",
+    "name": "Tanvi Rao",
+    "firstName": "Tanvi",
+    "dept": "ME",
+    "year": 3,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "TR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Italian",
+        "Biryani",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        83,
+        276
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "cinema",
+        "F1",
+        "gaming"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 5,
+      "budgetBand": [
+        264,
+        800
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_19_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 167,
+        "hourOfDay": 21,
+        "daysAgo": 7,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 295,
+    "appOpenNow": false,
+    "histSkipRate": 0.44,
+    "upiVpa": "tanvi19@okaxis"
+  },
+  {
+    "id": "bot_21",
+    "name": "Harsh Bansal",
+    "firstName": "Harsh",
+    "dept": "Biotech",
+    "year": 1,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "HB",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "mild",
+      "cuisines": [
+        "North Indian",
+        "Biryani",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        95,
+        262
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "F1",
+        "gym"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 5,
+      "budgetBand": [
+        210,
+        833
+      ],
+      "availability": [
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "skip",
+      "dal makhani": "ok",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_20_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 314,
+        "hourOfDay": 16,
+        "daysAgo": 5,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 961,
+    "appOpenNow": true,
+    "histSkipRate": 0.37,
+    "upiVpa": "harsh20@okaxis"
+  },
+  {
+    "id": "bot_22",
+    "name": "Sanya Singh",
+    "firstName": "Sanya",
+    "dept": "CSE",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "SS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "medium",
+      "cuisines": [
+        "Breakfast",
+        "Italian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        104,
+        251
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "startups",
+        "anime",
+        "cinema",
+        "cricket"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 4,
+      "budgetBand": [
+        212,
+        754
+      ],
+      "availability": [
+        "weekend_evening",
+        "afternoon_gap",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_21_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 214,
+        "hourOfDay": 17,
+        "daysAgo": 15,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2878,
+    "appOpenNow": false,
+    "histSkipRate": 0.46,
+    "upiVpa": "sanya21@okaxis"
+  },
+  {
+    "id": "bot_23",
+    "name": "Dev Rao",
+    "firstName": "Dev",
+    "dept": "Design",
+    "year": 1,
+    "hostelId": "hostel_b",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "DR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Breakfast",
+        "Biryani",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        130,
+        293
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "gaming",
+        "F1"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 4,
+      "budgetBand": [
+        223,
+        719
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_22_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 128,
+        "hourOfDay": 17,
+        "daysAgo": 13,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3202,
+    "appOpenNow": true,
+    "histSkipRate": 0.59,
+    "upiVpa": "dev22@okaxis"
+  },
+  {
+    "id": "bot_24",
+    "name": "Ritika Kumar",
+    "firstName": "Ritika",
+    "dept": "Design",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "RK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "South Indian",
+        "Italian",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        127,
+        209
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "music",
+        "cricket"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 5,
+      "budgetBand": [
+        236,
+        533
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_23_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 290,
+        "hourOfDay": 15,
+        "daysAgo": 3,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1822,
+    "appOpenNow": false,
+    "histSkipRate": 0.4,
+    "upiVpa": "ritika23@okaxis"
+  },
+  {
+    "id": "bot_25",
+    "name": "Nikhil Singh",
+    "firstName": "Nikhil",
+    "dept": "ECE",
+    "year": 4,
+    "hostelId": "hostel_c",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "NS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Healthy",
+        "Desserts",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        137,
+        226
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "F1",
+        "cricket"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 5,
+      "budgetBand": [
+        227,
+        511
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekday_evenings",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "skip",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_24_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 203,
+        "hourOfDay": 13,
+        "daysAgo": 12,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 846,
+    "appOpenNow": false,
+    "histSkipRate": 0.54,
+    "upiVpa": "nikhil24@okaxis"
+  },
+  {
+    "id": "bot_26",
+    "name": "Shruti Rao",
+    "firstName": "Shruti",
+    "dept": "CSE",
+    "year": 1,
+    "hostelId": "hostel_f",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "SR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Breakfast",
+        "Biryani"
+      ],
+      "budgetPerMeal": [
+        98,
+        216
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "startups",
+        "gaming",
+        "gym"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 3,
+      "budgetBand": [
+        216,
+        519
+      ],
+      "availability": [
+        "late_night",
+        "afternoon_gap",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_25_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 174,
+        "hourOfDay": 14,
+        "daysAgo": 11,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2522,
+    "appOpenNow": false,
+    "histSkipRate": 0.43,
+    "upiVpa": "shruti25@okaxis"
+  },
+  {
+    "id": "bot_27",
+    "name": "Pranav Desai",
+    "firstName": "Pranav",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_d",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "PD",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "mild",
+      "cuisines": [
+        "Chinese",
+        "Biryani",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        134,
+        279
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "anime",
+        "music",
+        "F1"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 2,
+      "budgetBand": [
+        263,
+        568
+      ],
+      "availability": [
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_26_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 181,
+        "hourOfDay": 15,
+        "daysAgo": 4,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1575,
+    "appOpenNow": true,
+    "histSkipRate": 0.63,
+    "upiVpa": "pranav26@okaxis"
+  },
+  {
+    "id": "bot_28",
+    "name": "Pooja Kapoor",
+    "firstName": "Pooja",
+    "dept": "CSE",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "PK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Healthy",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        135,
+        335
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "cricket",
+        "F1",
+        "cinema"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 2,
+      "budgetBand": [
+        272,
+        856
+      ],
+      "availability": [
+        "weekend_lunch",
+        "late_night",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_27_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 142,
+        "hourOfDay": 23,
+        "daysAgo": 13,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2703,
+    "appOpenNow": false,
+    "histSkipRate": 0.66,
+    "upiVpa": "pooja27@okaxis"
+  },
+  {
+    "id": "bot_29",
+    "name": "Yash Singh",
+    "firstName": "Yash",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "YS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "North Indian",
+        "Biryani",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        117,
+        270
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "anime",
+        "startups",
+        "gaming",
+        "cinema"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 4,
+      "budgetBand": [
+        160,
+        833
+      ],
+      "availability": [
+        "late_night",
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "ok",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_28_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 143,
+        "hourOfDay": 19,
+        "daysAgo": 1,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1880,
+    "appOpenNow": true,
+    "histSkipRate": 0.48,
+    "upiVpa": "yash28@okaxis"
+  },
+  {
+    "id": "bot_30",
+    "name": "Nandini Chopra",
+    "firstName": "Nandini",
+    "dept": "Economics",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "NC",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Rolls",
+        "Breakfast",
+        "Chinese"
+      ],
+      "budgetPerMeal": [
+        130,
+        223
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "cricket",
+        "gym",
+        "cinema"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 4,
+      "budgetBand": [
+        157,
+        667
+      ],
+      "availability": [
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_29_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 295,
+        "hourOfDay": 18,
+        "daysAgo": 1,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 4262,
+    "appOpenNow": false,
+    "histSkipRate": 0.71,
+    "upiVpa": "nandini29@okaxis"
+  },
+  {
+    "id": "bot_31",
+    "name": "Ishaan Iyer",
+    "firstName": "Ishaan",
+    "dept": "ECE",
+    "year": 2,
+    "hostelId": "hostel_d",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "II",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Desserts",
+        "Biryani",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        102,
+        248
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "music",
+        "books",
+        "gym",
+        "gaming"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 4,
+      "budgetBand": [
+        219,
+        655
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekend_evening",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "love",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_30_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 175,
+        "hourOfDay": 18,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2934,
+    "appOpenNow": false,
+    "histSkipRate": 0.57,
+    "upiVpa": "ishaan30@okaxis"
+  },
+  {
+    "id": "bot_32",
+    "name": "Aditi Verma",
+    "firstName": "Aditi",
+    "dept": "CSE",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "AV",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "North Indian",
+        "Breakfast",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        113,
+        283
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "gym",
+        "startups",
+        "books"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 3,
+      "budgetBand": [
+        164,
+        583
+      ],
+      "availability": [
+        "late_night",
+        "weekend_evening"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "ok",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_31_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 314,
+        "hourOfDay": 22,
+        "daysAgo": 4,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3035,
+    "appOpenNow": false,
+    "histSkipRate": 0.73,
+    "upiVpa": "aditi31@okaxis"
+  },
+  {
+    "id": "bot_33",
+    "name": "Ansh Kumar",
+    "firstName": "Ansh",
+    "dept": "CSE",
+    "year": 1,
+    "hostelId": "hostel_b",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "AK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Healthy",
+        "Chinese",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        87,
+        238
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "music",
+        "coding"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 2,
+      "budgetBand": [
+        235,
+        787
+      ],
+      "availability": [
+        "weekend_evening",
+        "late_night",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_32_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 175,
+        "hourOfDay": 20,
+        "daysAgo": 6,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 881,
+    "appOpenNow": true,
+    "histSkipRate": 0.69,
+    "upiVpa": "ansh32@okaxis"
+  },
+  {
+    "id": "bot_34",
+    "name": "Khushi Gupta",
+    "firstName": "Khushi",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_f",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "KG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Rolls",
+        "Chinese",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        92,
+        326
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cinema",
+        "coding",
+        "music"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 3,
+      "budgetBand": [
+        153,
+        773
+      ],
+      "availability": [
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_33_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 242,
+        "hourOfDay": 20,
+        "daysAgo": 15,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 242,
+    "appOpenNow": false,
+    "histSkipRate": 0.77,
+    "upiVpa": "khushi33@okaxis"
+  },
+  {
+    "id": "bot_35",
+    "name": "Manav Desai",
+    "firstName": "Manav",
+    "dept": "CSE",
+    "year": 3,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "MD",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "South Indian",
+        "North Indian",
+        "Biryani"
+      ],
+      "budgetPerMeal": [
+        128,
+        259
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "startups",
+        "gym"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 1,
+      "budgetBand": [
+        171,
+        851
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekday_evenings",
+        "weekend_lunch"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_34_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 246,
+        "hourOfDay": 13,
+        "daysAgo": 2,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1342,
+    "appOpenNow": false,
+    "histSkipRate": 0.56,
+    "upiVpa": "manav34@okaxis"
+  },
+  {
+    "id": "bot_36",
+    "name": "Aarohi Sharma",
+    "firstName": "Aarohi",
+    "dept": "MBA",
+    "year": 3,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "AS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Chinese",
+        "Rolls",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        80,
+        234
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "F1",
+        "startups"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 4,
+      "budgetBand": [
+        156,
+        854
+      ],
+      "availability": [
+        "weekday_evenings",
+        "late_night",
+        "weekend_lunch"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_35_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 273,
+        "hourOfDay": 18,
+        "daysAgo": 5,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2125,
+    "appOpenNow": false,
+    "histSkipRate": 0.38,
+    "upiVpa": "aarohi35@okaxis"
+  },
+  {
+    "id": "bot_37",
+    "name": "Varun Rao",
+    "firstName": "Varun",
+    "dept": "Biotech",
+    "year": 2,
+    "hostelId": "hostel_a",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "VR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "South Indian",
+        "Desserts",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        97,
+        231
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "books",
+        "startups",
+        "coding"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 1,
+      "budgetBand": [
+        155,
+        543
+      ],
+      "availability": [
+        "afternoon_gap",
+        "late_night",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "skip",
+      "dal tadka": "skip",
+      "mix veg": "skip",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_36_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 251,
+        "hourOfDay": 18,
+        "daysAgo": 11,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 499,
+    "appOpenNow": true,
+    "histSkipRate": 0.6,
+    "upiVpa": "varun36@okaxis"
+  },
+  {
+    "id": "bot_38",
+    "name": "Simran Nair",
+    "firstName": "Simran",
+    "dept": "MBA",
+    "year": 2,
+    "hostelId": "hostel_f",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "SN",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Italian",
+        "Rolls",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        129,
+        286
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "startups",
+        "music",
+        "coding"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        263,
+        811
+      ],
+      "availability": [
+        "weekend_evening",
+        "weekday_evenings",
+        "late_night"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "love",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_37_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 175,
+        "hourOfDay": 19,
+        "daysAgo": 9,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1609,
+    "appOpenNow": false,
+    "histSkipRate": 0.62,
+    "upiVpa": "simran37@okaxis"
+  },
+  {
+    "id": "bot_39",
+    "name": "Kunal Desai",
+    "firstName": "Kunal",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "KD",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "egg",
+      "spice": "mild",
+      "cuisines": [
+        "Biryani",
+        "Chinese",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        136,
+        329
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "anime",
+        "startups",
+        "gaming",
+        "F1"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 4,
+      "budgetBand": [
+        267,
+        525
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekend_evening"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_38_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 199,
+        "hourOfDay": 23,
+        "daysAgo": 14,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2354,
+    "appOpenNow": false,
+    "histSkipRate": 0.61,
+    "upiVpa": "kunal38@okaxis"
+  },
+  {
+    "id": "bot_40",
+    "name": "Neha Sharma",
+    "firstName": "Neha",
+    "dept": "ME",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "girls_hostel_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "NS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Chinese",
+        "Breakfast",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        87,
+        348
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "coding",
+        "gym",
+        "cricket"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        162,
+        512
+      ],
+      "availability": [
+        "weekday_evenings",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_39_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 137,
+        "hourOfDay": 12,
+        "daysAgo": 11,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3637,
+    "appOpenNow": false,
+    "histSkipRate": 0.66,
+    "upiVpa": "neha39@okaxis"
+  },
+  {
+    "id": "bot_41",
+    "name": "Dhruv Gupta",
+    "firstName": "Dhruv",
+    "dept": "ME",
+    "year": 2,
+    "hostelId": "hostel_d",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "DG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Desserts",
+        "Healthy",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        121,
+        215
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "gaming",
+        "cinema"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        258,
+        613
+      ],
+      "availability": [
+        "weekend_evening",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "skip",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "skip",
+      "dal makhani": "ok",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_40_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 241,
+        "hourOfDay": 13,
+        "daysAgo": 15,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2908,
+    "appOpenNow": false,
+    "histSkipRate": 0.54,
+    "upiVpa": "dhruv40@okaxis"
+  },
+  {
+    "id": "bot_42",
+    "name": "Kritika Gupta",
+    "firstName": "Kritika",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "KG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Biryani",
+        "South Indian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        83,
+        235
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cinema",
+        "books",
+        "F1",
+        "gaming"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 1,
+      "budgetBand": [
+        196,
+        845
+      ],
+      "availability": [
+        "late_night",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_41_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 155,
+        "hourOfDay": 16,
+        "daysAgo": 5,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3643,
+    "appOpenNow": false,
+    "histSkipRate": 0.71,
+    "upiVpa": "kritika41@okaxis"
+  },
+  {
+    "id": "bot_43",
+    "name": "Aryan Verma",
+    "firstName": "Aryan",
+    "dept": "Biotech",
+    "year": 2,
+    "hostelId": "hostel_b",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "AV",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "South Indian",
+        "North Indian",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        87,
+        312
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "cinema",
+        "gym"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 1,
+      "budgetBand": [
+        184,
+        622
+      ],
+      "availability": [
+        "late_night",
+        "weekend_lunch"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_42_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 198,
+        "hourOfDay": 17,
+        "daysAgo": 2,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3558,
+    "appOpenNow": false,
+    "histSkipRate": 0.74,
+    "upiVpa": "aryan42@okaxis"
+  },
+  {
+    "id": "bot_44",
+    "name": "Palak Desai",
+    "firstName": "Palak",
+    "dept": "MBA",
+    "year": 2,
+    "hostelId": "hostel_f",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "PD",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "mild",
+      "cuisines": [
+        "North Indian",
+        "Breakfast",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        103,
+        211
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "music",
+        "cricket",
+        "F1",
+        "gym"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 5,
+      "budgetBand": [
+        269,
+        598
+      ],
+      "availability": [
+        "weekend_evening",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "love",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_43_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 178,
+        "hourOfDay": 18,
+        "daysAgo": 10,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 938,
+    "appOpenNow": false,
+    "histSkipRate": 0.48,
+    "upiVpa": "palak43@okaxis"
+  },
+  {
+    "id": "bot_45",
+    "name": "Raghav Jain",
+    "firstName": "Raghav",
+    "dept": "CSE",
+    "year": 1,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "RJ",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Biryani",
+        "South Indian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        97,
+        322
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "anime",
+        "startups"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 1,
+      "budgetBand": [
+        184,
+        772
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_evening"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "skip",
+      "dal makhani": "skip",
+      "dal tadka": "skip",
+      "mix veg": "ok",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_44_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 172,
+        "hourOfDay": 21,
+        "daysAgo": 12,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 971,
+    "appOpenNow": false,
+    "histSkipRate": 0.67,
+    "upiVpa": "raghav44@okaxis"
+  },
+  {
+    "id": "bot_46",
+    "name": "Radhika Sharma",
+    "firstName": "Radhika",
+    "dept": "Biotech",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "RS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Italian",
+        "Breakfast",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        109,
+        234
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "cinema",
+        "books",
+        "coding"
+      ],
+      "foodVibe": "cafe_hopper",
+      "socialEnergy": 1,
+      "budgetBand": [
+        245,
+        629
+      ],
+      "availability": [
+        "weekend_lunch",
+        "weekend_evening",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_45_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 250,
+        "hourOfDay": 13,
+        "daysAgo": 13,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1159,
+    "appOpenNow": false,
+    "histSkipRate": 0.69,
+    "upiVpa": "radhika45@okaxis"
+  },
+  {
+    "id": "bot_47",
+    "name": "Tushar Patel",
+    "firstName": "Tushar",
+    "dept": "MBA",
+    "year": 3,
+    "hostelId": "hostel_c",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "TP",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "Italian",
+        "Rolls",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        95,
+        346
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "music",
+        "anime",
+        "cinema"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 4,
+      "budgetBand": [
+        179,
+        518
+      ],
+      "availability": [
+        "weekday_evenings",
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_46_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 226,
+        "hourOfDay": 13,
+        "daysAgo": 10,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2941,
+    "appOpenNow": false,
+    "histSkipRate": 0.67,
+    "upiVpa": "tushar46@okaxis"
+  },
+  {
+    "id": "bot_48",
+    "name": "Muskan Rao",
+    "firstName": "Muskan",
+    "dept": "Economics",
+    "year": 4,
+    "hostelId": "hostel_f",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "MR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Rolls",
+        "North Indian",
+        "Desserts"
+      ],
+      "budgetPerMeal": [
+        136,
+        268
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "gaming",
+        "music"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 4,
+      "budgetBand": [
+        262,
+        741
+      ],
+      "availability": [
+        "afternoon_gap",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_47_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 264,
+        "hourOfDay": 18,
+        "daysAgo": 12,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1952,
+    "appOpenNow": false,
+    "histSkipRate": 0.69,
+    "upiVpa": "muskan47@okaxis"
+  },
+  {
+    "id": "bot_49",
+    "name": "Akash Chopra",
+    "firstName": "Akash",
+    "dept": "Economics",
+    "year": 4,
+    "hostelId": "hostel_d",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "AC",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Italian",
+        "Biryani"
+      ],
+      "budgetPerMeal": [
+        100,
+        272
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "cinema",
+        "gaming",
+        "coding"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 1,
+      "budgetBand": [
+        191,
+        809
+      ],
+      "availability": [
+        "afternoon_gap",
+        "weekend_evening",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "skip",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_48_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 245,
+        "hourOfDay": 22,
+        "daysAgo": 4,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2048,
+    "appOpenNow": false,
+    "histSkipRate": 0.72,
+    "upiVpa": "akash48@okaxis"
+  },
+  {
+    "id": "bot_50",
+    "name": "Tanya Kapoor",
+    "firstName": "Tanya",
+    "dept": "Design",
+    "year": 3,
+    "hostelId": "hostel_f",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "TK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Biryani",
+        "North Indian",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        110,
+        238
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "F1",
+        "cricket"
+      ],
+      "foodVibe": "high_protein",
+      "socialEnergy": 3,
+      "budgetBand": [
+        242,
+        662
+      ],
+      "availability": [
+        "weekend_evening",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_49_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 137,
+        "hourOfDay": 15,
+        "daysAgo": 6,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 740,
+    "appOpenNow": false,
+    "histSkipRate": 0.59,
+    "upiVpa": "tanya49@okaxis"
+  },
+  {
+    "id": "bot_51",
+    "name": "Shubham Rao",
+    "firstName": "Shubham",
+    "dept": "Design",
+    "year": 4,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "SR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Desserts",
+        "Rolls",
+        "North Indian"
+      ],
+      "budgetPerMeal": [
+        107,
+        337
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "coding",
+        "gym",
+        "F1"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 4,
+      "budgetBand": [
+        153,
+        573
+      ],
+      "availability": [
+        "weekend_evening",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "love",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_50_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 238,
+        "hourOfDay": 15,
+        "daysAgo": 5,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3216,
+    "appOpenNow": false,
+    "histSkipRate": 0.79,
+    "upiVpa": "shubham50@okaxis"
+  },
+  {
+    "id": "bot_52",
+    "name": "Bhavna Singh",
+    "firstName": "Bhavna",
+    "dept": "Design",
+    "year": 4,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "BS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Desserts",
+        "Healthy",
+        "Rolls"
+      ],
+      "budgetPerMeal": [
+        103,
+        259
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "books",
+        "gym",
+        "F1"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 2,
+      "budgetBand": [
+        271,
+        868
+      ],
+      "availability": [
+        "late_night",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "ok",
+      "dal tadka": "love",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_51_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 245,
+        "hourOfDay": 22,
+        "daysAgo": 13,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1591,
+    "appOpenNow": false,
+    "histSkipRate": 0.71,
+    "upiVpa": "bhavna51@okaxis"
+  },
+  {
+    "id": "bot_53",
+    "name": "Samar Desai",
+    "firstName": "Samar",
+    "dept": "Biotech",
+    "year": 4,
+    "hostelId": "hostel_b",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#0EA5E9",
+    "initials": "SD",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "medium",
+      "cuisines": [
+        "Breakfast",
+        "Biryani",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        127,
+        216
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "startups",
+        "music",
+        "anime"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 3,
+      "budgetBand": [
+        162,
+        817
+      ],
+      "availability": [
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "love",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "skip",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_52_1",
+        "restaurantId": "pizza_pronto",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 305,
+        "hourOfDay": 22,
+        "daysAgo": 7,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 4040,
+    "appOpenNow": false,
+    "histSkipRate": 0.57,
+    "upiVpa": "samar52@okaxis"
+  },
+  {
+    "id": "bot_54",
+    "name": "Ishita Kapoor",
+    "firstName": "Ishita",
+    "dept": "MBA",
+    "year": 1,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#8B5CF6",
+    "initials": "IK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Chinese",
+        "North Indian",
+        "Biryani"
+      ],
+      "budgetPerMeal": [
+        81,
+        337
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "F1",
+        "startups",
+        "books"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 1,
+      "budgetBand": [
+        157,
+        550
+      ],
+      "availability": [
+        "late_night",
+        "weekend_lunch",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "love",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_53_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 282,
+        "hourOfDay": 22,
+        "daysAgo": 2,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 832,
+    "appOpenNow": false,
+    "histSkipRate": 0.47,
+    "upiVpa": "ishita53@okaxis"
+  },
+  {
+    "id": "bot_55",
+    "name": "Piyush Verma",
+    "firstName": "Piyush",
+    "dept": "ECE",
+    "year": 2,
+    "hostelId": "hostel_c",
+    "dropZone": "main_gate",
+    "gender": "M",
+    "avatarColor": "#D97706",
+    "initials": "PV",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Biryani",
+        "Rolls",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        102,
+        294
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "music",
+        "coding"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 5,
+      "budgetBand": [
+        181,
+        507
+      ],
+      "availability": [
+        "weekend_evening",
+        "weekend_lunch",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "love",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_54_1",
+        "restaurantId": "maggi_junction",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 280,
+        "hourOfDay": 17,
+        "daysAgo": 2,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": false,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 1304,
+    "appOpenNow": true,
+    "histSkipRate": 0.43,
+    "upiVpa": "piyush54@okaxis"
+  },
+  {
+    "id": "bot_56",
+    "name": "Manya Singh",
+    "firstName": "Manya",
+    "dept": "Biotech",
+    "year": 2,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#EC4899",
+    "initials": "MS",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "mild",
+      "cuisines": [
+        "Breakfast",
+        "Biryani",
+        "South Indian"
+      ],
+      "budgetPerMeal": [
+        88,
+        349
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cricket",
+        "anime",
+        "gym",
+        "coding"
+      ],
+      "foodVibe": "late_night_snacker",
+      "socialEnergy": 5,
+      "budgetBand": [
+        260,
+        869
+      ],
+      "availability": [
+        "weekend_evening",
+        "afternoon_gap"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "ok",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "ok",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_55_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 248,
+        "hourOfDay": 19,
+        "daysAgo": 6,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 3988,
+    "appOpenNow": false,
+    "histSkipRate": 0.61,
+    "upiVpa": "manya55@okaxis"
+  },
+  {
+    "id": "bot_57",
+    "name": "Nitin Kapoor",
+    "firstName": "Nitin",
+    "dept": "ME",
+    "year": 4,
+    "hostelId": "hostel_a",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#FC8019",
+    "initials": "NK",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "medium",
+      "cuisines": [
+        "South Indian",
+        "Rolls",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        113,
+        283
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gaming",
+        "F1",
+        "startups",
+        "gym"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 3,
+      "budgetBand": [
+        270,
+        638
+      ],
+      "availability": [
+        "late_night",
+        "weekend_evening"
+      ],
+      "groupSizePref": 5,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "skip",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "skip",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "love",
+      "dal makhani": "ok",
+      "dal tadka": "love",
+      "mix veg": "love",
+      "palak paneer": "ok",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_56_1",
+        "restaurantId": "tandoori_tales",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 226,
+        "hourOfDay": 19,
+        "daysAgo": 10,
+        "rating": 4
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2229,
+    "appOpenNow": true,
+    "histSkipRate": 0.58,
+    "upiVpa": "nitin56@okaxis"
+  },
+  {
+    "id": "bot_58",
+    "name": "Zoya Iyer",
+    "firstName": "Zoya",
+    "dept": "MBA",
+    "year": 2,
+    "hostelId": "hostel_e",
+    "dropZone": "block_b_gate",
+    "gender": "F",
+    "avatarColor": "#4F46E5",
+    "initials": "ZI",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "non-veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Biryani",
+        "Italian",
+        "Breakfast"
+      ],
+      "budgetPerMeal": [
+        83,
+        250
+      ],
+      "proteinFocus": false,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "books",
+        "gym",
+        "coding",
+        "cinema"
+      ],
+      "foodVibe": "street_food",
+      "socialEnergy": 5,
+      "budgetBand": [
+        238,
+        891
+      ],
+      "availability": [
+        "weekend_evening",
+        "late_night"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "skip",
+      "tinda": "ok",
+      "karela": "skip",
+      "kadhi": "ok",
+      "bhindi": "ok",
+      "rajma": "ok",
+      "chole": "love",
+      "paneer": "ok",
+      "aloo gobhi": "love",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "skip",
+      "palak paneer": "love",
+      "paratha": "love"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_57_1",
+        "restaurantId": "roll_kingdom",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 125,
+        "hourOfDay": 22,
+        "daysAgo": 8,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2303,
+    "appOpenNow": false,
+    "histSkipRate": 0.78,
+    "upiVpa": "zoya57@okaxis"
+  },
+  {
+    "id": "bot_59",
+    "name": "Lakshay Gupta",
+    "firstName": "Lakshay",
+    "dept": "Design",
+    "year": 1,
+    "hostelId": "hostel_d",
+    "dropZone": "block_b_gate",
+    "gender": "M",
+    "avatarColor": "#1BA672",
+    "initials": "LG",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Rolls",
+        "Chinese",
+        "Italian"
+      ],
+      "budgetPerMeal": [
+        98,
+        257
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "gym",
+        "startups",
+        "F1",
+        "books"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 3,
+      "budgetBand": [
+        227,
+        763
+      ],
+      "availability": [
+        "weekday_evenings",
+        "weekend_lunch",
+        "late_night"
+      ],
+      "groupSizePref": 6,
+      "womenOnly": false
+    },
+    "messRatings": {
+      "lauki": "ok",
+      "brinjal": "ok",
+      "tinda": "skip",
+      "karela": "ok",
+      "kadhi": "skip",
+      "bhindi": "skip",
+      "rajma": "love",
+      "chole": "love",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_58_1",
+        "restaurantId": "momo_mantra",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 235,
+        "hourOfDay": 22,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2448,
+    "appOpenNow": false,
+    "histSkipRate": 0.46,
+    "upiVpa": "lakshay58@okaxis"
+  },
+  {
+    "id": "bot_60",
+    "name": "Divya Rao",
+    "firstName": "Divya",
+    "dept": "Economics",
+    "year": 2,
+    "hostelId": "hostel_e",
+    "dropZone": "main_gate",
+    "gender": "F",
+    "avatarColor": "#E23744",
+    "initials": "DR",
+    "isNamedPersona": false,
+    "friends": [],
+    "tasteDNA": {
+      "diet": "veg",
+      "spice": "spicy",
+      "cuisines": [
+        "Breakfast",
+        "North Indian",
+        "Healthy"
+      ],
+      "budgetPerMeal": [
+        118,
+        324
+      ],
+      "proteinFocus": true,
+      "allergens": []
+    },
+    "vibeDNA": {
+      "interests": [
+        "cinema",
+        "startups",
+        "anime"
+      ],
+      "foodVibe": "budget_feaster",
+      "socialEnergy": 3,
+      "budgetBand": [
+        206,
+        678
+      ],
+      "availability": [
+        "late_night",
+        "weekday_evenings"
+      ],
+      "groupSizePref": 4,
+      "womenOnly": true
+    },
+    "messRatings": {
+      "lauki": "love",
+      "brinjal": "love",
+      "tinda": "love",
+      "karela": "skip",
+      "kadhi": "love",
+      "bhindi": "love",
+      "rajma": "ok",
+      "chole": "ok",
+      "paneer": "love",
+      "aloo gobhi": "ok",
+      "dal makhani": "love",
+      "dal tadka": "ok",
+      "mix veg": "ok",
+      "palak paneer": "love",
+      "paratha": "ok"
+    },
+    "orderHistory": [
+      {
+        "id": "bh_59_1",
+        "restaurantId": "south_spice",
+        "restaurantName": "Campus Favorite",
+        "itemIds": [],
+        "itemNames": [
+          "Meal Combo"
+        ],
+        "total": 233,
+        "hourOfDay": 13,
+        "daysAgo": 6,
+        "rating": 5
+      }
+    ],
+    "poolOptIn": true,
+    "openToSharedBag": true,
+    "pingsToday": 0,
+    "lastOrderMinutesAgo": 2499,
+    "appOpenNow": true,
+    "histSkipRate": 0.44,
+    "upiVpa": "divya59@okaxis"
+  }
+]

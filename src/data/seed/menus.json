@@ -1,0 +1,5832 @@
+[
+  {
+    "id": "melrose_biryani_i1",
+    "restaurantId": "melrose_biryani",
+    "name": "Chicken Dum Biryani",
+    "category": "Biryani",
+    "price": 229,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Slow-cooked Hyderabadi chicken biryani with raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i2",
+    "restaurantId": "melrose_biryani",
+    "name": "Hyderabadi Mutton Biryani",
+    "category": "Biryani",
+    "price": 299,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "bestseller",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Tender mutton layered with saffron basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i3",
+    "restaurantId": "melrose_biryani",
+    "name": "Paneer Tikka Biryani",
+    "category": "Biryani",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Char-grilled paneer cubes in aromatic rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i4",
+    "restaurantId": "melrose_biryani",
+    "name": "Veg Subz Biryani",
+    "category": "Biryani",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Seasonal vegetables dum-cooked with spices",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i5",
+    "restaurantId": "melrose_biryani",
+    "name": "Egg Dum Biryani",
+    "category": "Biryani",
+    "price": 189,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "high-protein",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Two spiced boiled eggs with masala basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i6",
+    "restaurantId": "melrose_biryani",
+    "name": "Chicken 65",
+    "category": "Starters",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "starter",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Crispy curry-leaf tossed spicy chicken",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i7",
+    "restaurantId": "melrose_biryani",
+    "name": "Mirchi Ka Salan & Raita Combo",
+    "category": "Sides",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "side"
+    ],
+    "rating": 4.4,
+    "description": "Extra gravy and cool cucumber raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i8",
+    "restaurantId": "melrose_biryani",
+    "name": "Double Ka Meetha",
+    "category": "Desserts",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "sweet"
+    ],
+    "rating": 4.5,
+    "description": "Classic saffron bread pudding",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i9",
+    "restaurantId": "melrose_biryani",
+    "name": "Kebab Platter (4 pcs)",
+    "category": "Starters",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "Assorted seekh and malai tikka",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i10",
+    "restaurantId": "melrose_biryani",
+    "name": "Paneer Malai Tikka",
+    "category": "Starters",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Creamy tandoori paneer skewers",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i11",
+    "restaurantId": "melrose_biryani",
+    "name": "Masala Chaas",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Chilled spiced buttermilk",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "melrose_biryani_i12",
+    "restaurantId": "melrose_biryani",
+    "name": "Chicken Boneless Biryani",
+    "category": "Biryani",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Juicy boneless thighs with fragrant rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "omelette_express_i1",
+    "restaurantId": "omelette_express",
+    "name": "Classic Bread Omelette",
+    "category": "Breakfast",
+    "price": 79,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "breakfast",
+      "egg",
+      "high-protein",
+      "bestseller",
+      "budget"
+    ],
+    "rating": 4.6,
+    "description": "Fluffy 2-egg masala omelette toasted inside brown bread",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i2",
+    "restaurantId": "omelette_express",
+    "name": "Cheese Bread Omelette",
+    "category": "Breakfast",
+    "price": 99,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "breakfast",
+      "egg",
+      "cheesy",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Melted cheddar layered inside spiced omelette toast",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i3",
+    "restaurantId": "omelette_express",
+    "name": "Double Egg Bread Omelette (Brown Bread)",
+    "category": "Breakfast",
+    "price": 109,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "breakfast",
+      "egg",
+      "high-protein",
+      "gym"
+    ],
+    "rating": 4.8,
+    "description": "3-egg protein packed omelette on toasted whole-wheat bread",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i4",
+    "restaurantId": "omelette_express",
+    "name": "Spicy Green Chilli Bread Omelette",
+    "category": "Breakfast",
+    "price": 89,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "breakfast",
+      "egg",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Hostel-style fiery green chilli & onion bread omelette",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i5",
+    "restaurantId": "omelette_express",
+    "name": "Egg Bhurji & 2 Pav",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "breakfast",
+      "egg",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Butter-tossed masala scrambled eggs with soft pav",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i6",
+    "restaurantId": "omelette_express",
+    "name": "Boiled Eggs Box (4 pcs)",
+    "category": "Protein",
+    "price": 85,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "high-protein",
+      "gym",
+      "budget"
+    ],
+    "rating": 4.6,
+    "description": "Freshly boiled eggs with black pepper & rock salt",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i7",
+    "restaurantId": "omelette_express",
+    "name": "Anda Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 129,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "breakfast",
+      "egg",
+      "filling"
+    ],
+    "rating": 4.5,
+    "description": "Crispy egg-stuffed parathas with green chutney",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i8",
+    "restaurantId": "omelette_express",
+    "name": "Paneer Bhurji Toast",
+    "category": "Breakfast",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.4,
+    "description": "Spiced cottage cheese toast",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i9",
+    "restaurantId": "omelette_express",
+    "name": "Masala Chai Flask (2 Cups)",
+    "category": "Beverages",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "mild",
+    "tags": [
+      "chai",
+      "drink",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Strong adrak-elaichi campus chai",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i10",
+    "restaurantId": "omelette_express",
+    "name": "Chicken Egg Roll",
+    "category": "Rolls",
+    "price": 149,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "roll",
+      "late-night",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Double egg wrapped smoky chicken tikka roll",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i11",
+    "restaurantId": "omelette_express",
+    "name": "Veg Cheese Sandwich",
+    "category": "Snacks",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.2,
+    "description": "Grilled bombay masala toast",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "omelette_express_i12",
+    "restaurantId": "omelette_express",
+    "name": "Cold Coffee",
+    "category": "Beverages",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "cafe"
+    ],
+    "rating": 4.4,
+    "description": "Thick chilled instant coffee",
+    "artworkKey": "egg"
+  },
+  {
+    "id": "campus_chai_toast_i1",
+    "restaurantId": "campus_chai_toast",
+    "name": "Bun Maska & Adrak Chai",
+    "category": "Breakfast",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "chai",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Warm buttered bun maska paired with cutting chai",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i2",
+    "restaurantId": "campus_chai_toast",
+    "name": "Bread Omelette (Hostel Style)",
+    "category": "Breakfast",
+    "price": 75,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "breakfast",
+      "egg",
+      "budget",
+      "quick"
+    ],
+    "rating": 4.4,
+    "description": "Simple 2-egg omelette sandwiched in crisp toast",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i3",
+    "restaurantId": "campus_chai_toast",
+    "name": "Masala Chai (250ml)",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "chai",
+      "drink",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Fresh ginger cardamom tea",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i4",
+    "restaurantId": "campus_chai_toast",
+    "name": "Veg Grilled Toast",
+    "category": "Breakfast",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "snack"
+    ],
+    "rating": 4.2,
+    "description": "Crispy herb chutney sandwich",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i5",
+    "restaurantId": "campus_chai_toast",
+    "name": "Poha with Peanuts",
+    "category": "Breakfast",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget",
+      "light"
+    ],
+    "rating": 4.3,
+    "description": "Indori style light breakfast poha",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i6",
+    "restaurantId": "campus_chai_toast",
+    "name": "Maggi Classic Masala",
+    "category": "Snacks",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Steaming masala maggi bowl",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i7",
+    "restaurantId": "campus_chai_toast",
+    "name": "Cheese Corn Maggi",
+    "category": "Snacks",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "late-night",
+      "cheesy"
+    ],
+    "rating": 4.5,
+    "description": "Loaded cheesy sweet corn maggi",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i8",
+    "restaurantId": "campus_chai_toast",
+    "name": "Kulhad Coffee",
+    "category": "Beverages",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "coffee"
+    ],
+    "rating": 4.4,
+    "description": "Frothy hot coffee in clay cup",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i9",
+    "restaurantId": "campus_chai_toast",
+    "name": "Samosa (2 pcs)",
+    "category": "Snacks",
+    "price": 45,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.2,
+    "description": "Crispy aloo samosa with tamarind chutney",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i10",
+    "restaurantId": "campus_chai_toast",
+    "name": "Egg Toast Sandwich",
+    "category": "Breakfast",
+    "price": 95,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.3,
+    "description": "Peppery egg salad grilled toast",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i11",
+    "restaurantId": "campus_chai_toast",
+    "name": "Iced Lemon Tea",
+    "category": "Beverages",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "refreshing"
+    ],
+    "rating": 4.2,
+    "description": "Zesty chilled tea",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "campus_chai_toast_i12",
+    "restaurantId": "campus_chai_toast",
+    "name": "Paneer Puff",
+    "category": "Snacks",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 0.7,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.1,
+    "description": "Flaky baked paneer puff",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "protein_bowl_i1",
+    "restaurantId": "protein_bowl",
+    "name": "Egg White Bread Omelette",
+    "category": "Breakfast",
+    "price": 129,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "breakfast",
+      "egg",
+      "high-protein",
+      "gym",
+      "healthy"
+    ],
+    "rating": 4.7,
+    "description": "4 egg whites on multigrain toast (26g protein)",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i2",
+    "restaurantId": "protein_bowl",
+    "name": "Grilled Chicken Protein Bowl",
+    "category": "Bowls",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "gym",
+      "healthy",
+      "bestseller"
+    ],
+    "rating": 4.8,
+    "description": "38g protein grilled chicken, quinoa & greens",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i3",
+    "restaurantId": "protein_bowl",
+    "name": "Paneer Tikka Quinoa Bowl",
+    "category": "Bowls",
+    "price": 229,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "high-protein",
+      "gym",
+      "healthy"
+    ],
+    "rating": 4.6,
+    "description": "28g protein paneer, roasted veggies & mint yogurt",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i4",
+    "restaurantId": "protein_bowl",
+    "name": "Greek Yogurt Berry Jar",
+    "category": "Breakfast",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Thick yogurt, granola & honey",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i5",
+    "restaurantId": "protein_bowl",
+    "name": "Whole-Wheat Egg Roll",
+    "category": "Rolls",
+    "price": 139,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "high-protein",
+      "gym"
+    ],
+    "rating": 4.5,
+    "description": "Clean whole-wheat wrap with 3 eggs & salsa",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i6",
+    "restaurantId": "protein_bowl",
+    "name": "Peanut Butter Banana Toast",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "gym"
+    ],
+    "rating": 4.6,
+    "description": "High-energy pre-workout sourdough toast",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i7",
+    "restaurantId": "protein_bowl",
+    "name": "Sprouts & Kala Chana Chaat",
+    "category": "Salads",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "healthy",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Protein-rich tangy campus salad",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i8",
+    "restaurantId": "protein_bowl",
+    "name": "Chicken Caesar Wrap",
+    "category": "Wraps",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "high-protein",
+      "healthy"
+    ],
+    "rating": 4.5,
+    "description": "Grilled strips with crisp romaine",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i9",
+    "restaurantId": "protein_bowl",
+    "name": "Cold Pressed Protein Shake",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "high-protein",
+      "gym"
+    ],
+    "rating": 4.6,
+    "description": "24g whey chocolate banana blend",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i10",
+    "restaurantId": "protein_bowl",
+    "name": "Tofu Teriyaki Rice Bowl",
+    "category": "Bowls",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "healthy",
+      "vegan"
+    ],
+    "rating": 4.4,
+    "description": "Crispy sesame tofu over brown rice",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i11",
+    "restaurantId": "protein_bowl",
+    "name": "Avocado Multigrain Toast",
+    "category": "Breakfast",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "healthy"
+    ],
+    "rating": 4.5,
+    "description": "Smashed avocado with chilli flakes",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "protein_bowl_i12",
+    "restaurantId": "protein_bowl",
+    "name": "Peri Peri Egg Salad",
+    "category": "Salads",
+    "price": 159,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "egg",
+      "high-protein",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "3 spiced boiled eggs over crunchy greens",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "pizza_pronto_i1",
+    "restaurantId": "pizza_pronto",
+    "name": "Margherita Woodfire Pizza (10\")",
+    "category": "Pizza",
+    "price": 279,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "San Marzano tomato, fresh mozzarella & basil",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i2",
+    "restaurantId": "pizza_pronto",
+    "name": "Farmhouse Veggie Pizza (10\")",
+    "category": "Pizza",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "italian",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Bell peppers, mushrooms, olives & corn",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i3",
+    "restaurantId": "pizza_pronto",
+    "name": "Spicy Peri-Peri Chicken Pizza (10\")",
+    "category": "Pizza",
+    "price": 399,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "spicy",
+    "tags": [
+      "italian",
+      "shared",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Fiery peri-peri chicken, jalapenos & red paprika",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i4",
+    "restaurantId": "pizza_pronto",
+    "name": "Pepperoni Feast Pizza (10\")",
+    "category": "Pizza",
+    "price": 429,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "shared",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Classic chicken pepperoni & mozzarella",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i5",
+    "restaurantId": "pizza_pronto",
+    "name": "Alfredo Creamy Penne Pasta",
+    "category": "Pasta",
+    "price": 299,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Rich parmesan garlic cream sauce with herbs",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i6",
+    "restaurantId": "pizza_pronto",
+    "name": "Arrabbiata Spicy Penne",
+    "category": "Pasta",
+    "price": 279,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "italian",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Tangy chilli-garlic roasted tomato pasta",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i7",
+    "restaurantId": "pizza_pronto",
+    "name": "Chicken Pesto Penne",
+    "category": "Pasta",
+    "price": 349,
+    "veg": false,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Basil pesto, grilled chicken & pine nuts",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i8",
+    "restaurantId": "pizza_pronto",
+    "name": "Cheesy Garlic Breadsticks (6 pcs)",
+    "category": "Sides",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "side",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "Stuffed mozzarella garlic bread with dip",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i9",
+    "restaurantId": "pizza_pronto",
+    "name": "Truffle Mushroom Risotto",
+    "category": "Mains",
+    "price": 329,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "premium"
+    ],
+    "rating": 4.5,
+    "description": "Creamy arborio rice with wild mushrooms",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i10",
+    "restaurantId": "pizza_pronto",
+    "name": "Loaded Cheese Nachos",
+    "category": "Sides",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.4,
+    "description": "Salsa, sour cream & melted queso",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i11",
+    "restaurantId": "pizza_pronto",
+    "name": "Classic Tiramisu Cup",
+    "category": "Desserts",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "sweet"
+    ],
+    "rating": 4.7,
+    "description": "Espresso-soaked mascarpone layers",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pizza_pronto_i12",
+    "restaurantId": "pizza_pronto",
+    "name": "Peach Iced Tea Pitcher (500ml)",
+    "category": "Beverages",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Chilled peach refresher for the table",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "pasta_la_vista_i1",
+    "restaurantId": "pasta_la_vista",
+    "name": "Pink Sauce Rosé Penne",
+    "category": "Pasta",
+    "price": 319,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Creamy tomato-alfredo blend with oregano",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i2",
+    "restaurantId": "pasta_la_vista",
+    "name": "Classic Carbonara Spaghetti",
+    "category": "Pasta",
+    "price": 369,
+    "veg": false,
+    "egg": true,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "italian",
+      "egg",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Silky egg-parmesan emulsion with crisp chicken",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i3",
+    "restaurantId": "pasta_la_vista",
+    "name": "Aglio Olio Peperoncino",
+    "category": "Pasta",
+    "price": 269,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "italian",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Garlic, olive oil & chilli flakes spaghetti",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i4",
+    "restaurantId": "pasta_la_vista",
+    "name": "Smoked Chicken Alfredo",
+    "category": "Pasta",
+    "price": 349,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "italian",
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Tender chicken strips in velvet cream sauce",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i5",
+    "restaurantId": "pasta_la_vista",
+    "name": "Four Cheese Ravioli",
+    "category": "Pasta",
+    "price": 359,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Hand-folded pasta stuffed with ricotta & cheddar",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i6",
+    "restaurantId": "pasta_la_vista",
+    "name": "Burrata & Basil Flatbread",
+    "category": "Pizza",
+    "price": 389,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "shared"
+    ],
+    "rating": 4.8,
+    "description": "Thin blistered crust with creamy burrata",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i7",
+    "restaurantId": "pasta_la_vista",
+    "name": "BBQ Chicken Flatbread",
+    "category": "Pizza",
+    "price": 379,
+    "veg": false,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Smoky barbecue glaze & caramelized onions",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i8",
+    "restaurantId": "pasta_la_vista",
+    "name": "Bruschetta Trio",
+    "category": "Sides",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "shared",
+      "starter"
+    ],
+    "rating": 4.5,
+    "description": "Tomato basil, pesto & mushroom crostini",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i9",
+    "restaurantId": "pasta_la_vista",
+    "name": "Baked Mac & Cheese",
+    "category": "Mains",
+    "price": 299,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "cheesy"
+    ],
+    "rating": 4.6,
+    "description": "Bubbling golden cheddar crust",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i10",
+    "restaurantId": "pasta_la_vista",
+    "name": "Peri-Peri Chicken Lasagna",
+    "category": "Mains",
+    "price": 399,
+    "veg": false,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "spicy",
+    "tags": [
+      "italian",
+      "shared"
+    ],
+    "rating": 4.7,
+    "description": "Layered spicy chicken sheets with bechamel",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i11",
+    "restaurantId": "pasta_la_vista",
+    "name": "Nutella Panna Cotta",
+    "category": "Desserts",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Silky Italian cream dessert",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "pasta_la_vista_i12",
+    "restaurantId": "pasta_la_vista",
+    "name": "Sparkling Mint Lemonade",
+    "category": "Beverages",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Crisp citrus cooler",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "tuscany_slice_i1",
+    "restaurantId": "tuscany_slice",
+    "name": "Margherita Woodfire Pizza (10\")",
+    "category": "Pizza",
+    "price": 279,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "San Marzano tomato, fresh mozzarella & basil",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i2",
+    "restaurantId": "tuscany_slice",
+    "name": "Farmhouse Veggie Pizza (10\")",
+    "category": "Pizza",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "italian",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Bell peppers, mushrooms, olives & corn",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i3",
+    "restaurantId": "tuscany_slice",
+    "name": "Spicy Peri-Peri Chicken Pizza (10\")",
+    "category": "Pizza",
+    "price": 399,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "spicy",
+    "tags": [
+      "italian",
+      "shared",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Fiery peri-peri chicken, jalapenos & red paprika",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i4",
+    "restaurantId": "tuscany_slice",
+    "name": "Pepperoni Feast Pizza (10\")",
+    "category": "Pizza",
+    "price": 429,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "shared",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Classic chicken pepperoni & mozzarella",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i5",
+    "restaurantId": "tuscany_slice",
+    "name": "Alfredo Creamy Penne Pasta",
+    "category": "Pasta",
+    "price": 299,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Rich parmesan garlic cream sauce with herbs",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i6",
+    "restaurantId": "tuscany_slice",
+    "name": "Arrabbiata Spicy Penne",
+    "category": "Pasta",
+    "price": 279,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "italian",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Tangy chilli-garlic roasted tomato pasta",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i7",
+    "restaurantId": "tuscany_slice",
+    "name": "Chicken Pesto Penne",
+    "category": "Pasta",
+    "price": 349,
+    "veg": false,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Basil pesto, grilled chicken & pine nuts",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i8",
+    "restaurantId": "tuscany_slice",
+    "name": "Cheesy Garlic Breadsticks (6 pcs)",
+    "category": "Sides",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "side",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "Stuffed mozzarella garlic bread with dip",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i9",
+    "restaurantId": "tuscany_slice",
+    "name": "Truffle Mushroom Risotto",
+    "category": "Mains",
+    "price": 329,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "premium"
+    ],
+    "rating": 4.5,
+    "description": "Creamy arborio rice with wild mushrooms",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i10",
+    "restaurantId": "tuscany_slice",
+    "name": "Loaded Cheese Nachos",
+    "category": "Sides",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.4,
+    "description": "Salsa, sour cream & melted queso",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i11",
+    "restaurantId": "tuscany_slice",
+    "name": "Classic Tiramisu Cup",
+    "category": "Desserts",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "sweet"
+    ],
+    "rating": 4.7,
+    "description": "Espresso-soaked mascarpone layers",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "tuscany_slice_i12",
+    "restaurantId": "tuscany_slice",
+    "name": "Peach Iced Tea Pitcher (500ml)",
+    "category": "Beverages",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Chilled peach refresher for the table",
+    "artworkKey": "pizza"
+  },
+  {
+    "id": "maggi_junction_i1",
+    "restaurantId": "maggi_junction",
+    "name": "Schezwan Hakka Noodles",
+    "category": "Noodles",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "spicy",
+      "bestseller"
+    ],
+    "rating": 4.4,
+    "description": "Wok-tossed smoky spicy noodles",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i2",
+    "restaurantId": "maggi_junction",
+    "name": "Chicken Chilli Garlic Noodles",
+    "category": "Noodles",
+    "price": 189,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "chinese",
+      "spicy",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Loaded street-style chicken noodles",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i3",
+    "restaurantId": "maggi_junction",
+    "name": "Classic Hostel Maggi",
+    "category": "Maggi",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Original masala maggi",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i4",
+    "restaurantId": "maggi_junction",
+    "name": "Egg Tadka Maggi",
+    "category": "Maggi",
+    "price": 89,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "egg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.6,
+    "description": "Spicy scrambled egg maggi bowl",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i5",
+    "restaurantId": "maggi_junction",
+    "name": "Peri-Peri Cheese Maggi",
+    "category": "Maggi",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "late-night",
+      "cheesy"
+    ],
+    "rating": 4.5,
+    "description": "Peri-peri dusted cheesy maggi",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i6",
+    "restaurantId": "maggi_junction",
+    "name": "Veg Manchurian Dry",
+    "category": "Starters",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Crispy veggie balls in dark garlic sauce",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i7",
+    "restaurantId": "maggi_junction",
+    "name": "Chilli Paneer Gravy",
+    "category": "Mains",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Indo-Chinese paneer tossed with peppers",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i8",
+    "restaurantId": "maggi_junction",
+    "name": "Chicken Fried Rice",
+    "category": "Rice",
+    "price": 179,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "chinese",
+      "egg",
+      "filling"
+    ],
+    "rating": 4.4,
+    "description": "Smoky egg & chicken wok rice",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i9",
+    "restaurantId": "maggi_junction",
+    "name": "Honey Chilli Potato",
+    "category": "Starters",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Crispy sesame honey glazed fries",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i10",
+    "restaurantId": "maggi_junction",
+    "name": "Veg Spring Rolls (6 pcs)",
+    "category": "Starters",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Golden fried rolls with sweet chilli",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i11",
+    "restaurantId": "maggi_junction",
+    "name": "Hot & Sour Soup",
+    "category": "Soups",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "rainy"
+    ],
+    "rating": 4.4,
+    "description": "Warm peppery comfort soup",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "maggi_junction_i12",
+    "restaurantId": "maggi_junction",
+    "name": "Iced Peach Cooler",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.2,
+    "description": "Chilled refresher",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "tandoori_tales_i1",
+    "restaurantId": "tandoori_tales",
+    "name": "Butter Chicken & 2 Garlic Naan",
+    "category": "Combos",
+    "price": 269,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "bestseller",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Velvety makhani gravy with crisp garlic naan",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i2",
+    "restaurantId": "tandoori_tales",
+    "name": "Dal Makhani & Jeera Rice",
+    "category": "Combos",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget",
+      "comfort"
+    ],
+    "rating": 4.5,
+    "description": "Slow-simmered creamy black lentils",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i3",
+    "restaurantId": "tandoori_tales",
+    "name": "Kadhai Paneer & 2 Roti",
+    "category": "Combos",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "spicy",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Fresh pounded spices & bell peppers",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i4",
+    "restaurantId": "tandoori_tales",
+    "name": "Rajma Chawal Bowl",
+    "category": "Combos",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "budget",
+      "comfort"
+    ],
+    "rating": 4.5,
+    "description": "Homestyle Jammu rajma with steamed rice",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i5",
+    "restaurantId": "tandoori_tales",
+    "name": "Chole Bhature (2 pcs)",
+    "category": "Combos",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "breakfast",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Fluffy bhature with tangy Amritsari chole",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i6",
+    "restaurantId": "tandoori_tales",
+    "name": "Paneer Butter Masala",
+    "category": "Mains",
+    "price": 239,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Rich cashew tomato gravy",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i7",
+    "restaurantId": "tandoori_tales",
+    "name": "Tandoori Chicken (Half)",
+    "category": "Starters",
+    "price": 279,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "shared",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Smoky clay-oven roasted chicken",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i8",
+    "restaurantId": "tandoori_tales",
+    "name": "Crispy Aloo Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Served with white butter, curd & pickle",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i9",
+    "restaurantId": "tandoori_tales",
+    "name": "Lassi Sweet Kulhad",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.6,
+    "description": "Thick Punjabi malai lassi",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i10",
+    "restaurantId": "tandoori_tales",
+    "name": "Gulab Jamun (2 pcs)",
+    "category": "Desserts",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Warm syrupy khoya dumplings",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i11",
+    "restaurantId": "tandoori_tales",
+    "name": "Butter Garlic Naan",
+    "category": "Breads",
+    "price": 55,
+    "veg": true,
+    "egg": false,
+    "serves": 0.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "bread"
+    ],
+    "rating": 4.4,
+    "description": "Soft tandoori naan",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "tandoori_tales_i12",
+    "restaurantId": "tandoori_tales",
+    "name": "Chicken Tikka Roll",
+    "category": "Rolls",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "late-night"
+    ],
+    "rating": 4.5,
+    "description": "Charred chicken wrapped in rumali",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "momo_mantra_i1",
+    "restaurantId": "momo_mantra",
+    "name": "Steamed Veg Momos (8 pcs)",
+    "category": "Momos",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "budget",
+      "snack"
+    ],
+    "rating": 4.4,
+    "description": "Served with fiery red garlic chutney",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i2",
+    "restaurantId": "momo_mantra",
+    "name": "Kurkure Paneer Momos (8 pcs)",
+    "category": "Momos",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "bestseller",
+      "crunchy"
+    ],
+    "rating": 4.6,
+    "description": "Crunchy spiced cottage cheese momos",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i3",
+    "restaurantId": "momo_mantra",
+    "name": "Tandoori Chicken Momos (8 pcs)",
+    "category": "Momos",
+    "price": 179,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller",
+      "spicy"
+    ],
+    "rating": 4.7,
+    "description": "Charred in smoky tandoor marinade",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i4",
+    "restaurantId": "momo_mantra",
+    "name": "Afghani Malai Momos (8 pcs)",
+    "category": "Momos",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "creamy"
+    ],
+    "rating": 4.5,
+    "description": "Tossed in rich cream cheese sauce",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i5",
+    "restaurantId": "momo_mantra",
+    "name": "Classic Chicken Steam Momos (8 pcs)",
+    "category": "Momos",
+    "price": 129,
+    "veg": false,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Juicy minced chicken dumplings",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i6",
+    "restaurantId": "momo_mantra",
+    "name": "Pan-Fried Schezwan Momos",
+    "category": "Momos",
+    "price": 159,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "spicy",
+      "late-night"
+    ],
+    "rating": 4.5,
+    "description": "Wok-tossed fiery red momos",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i7",
+    "restaurantId": "momo_mantra",
+    "name": "Thukpa Noodle Soup",
+    "category": "Soups",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "rainy",
+      "comfort"
+    ],
+    "rating": 4.5,
+    "description": "Warm Himalayan veggie broth",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i8",
+    "restaurantId": "momo_mantra",
+    "name": "Chilli Cheese Fries",
+    "category": "Sides",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.3,
+    "description": "Loaded campus fries",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i9",
+    "restaurantId": "momo_mantra",
+    "name": "Darjeeling Iced Tea",
+    "category": "Beverages",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.3,
+    "description": "Light floral iced tea",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "momo_mantra_i10",
+    "restaurantId": "momo_mantra",
+    "name": "Chicken Spring Roll",
+    "category": "Sides",
+    "price": 149,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "snack",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Crispy shredded chicken rolls",
+    "artworkKey": "momos"
+  },
+  {
+    "id": "waffle_wala_i1",
+    "restaurantId": "waffle_wala",
+    "name": "Triple Chocolate Waffle",
+    "category": "Waffles",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.8,
+    "description": "Dark, milk & white Belgian chocolate drizzle",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i2",
+    "restaurantId": "waffle_wala",
+    "name": "Lotus Biscoff Waffle",
+    "category": "Waffles",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Caramelized biscuit crunch & butter",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i3",
+    "restaurantId": "waffle_wala",
+    "name": "Nutella Banana Pancake Stack",
+    "category": "Pancakes",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "4 fluffy mini pancakes",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i4",
+    "restaurantId": "waffle_wala",
+    "name": "Warm Fudge Brownie Sundae",
+    "category": "Desserts",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Hot brownie with vanilla scoop",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i5",
+    "restaurantId": "waffle_wala",
+    "name": "Belgian Dark Chocolate Shake",
+    "category": "Beverages",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Thick couverture chocolate shake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i6",
+    "restaurantId": "waffle_wala",
+    "name": "Blueberry Cheesecake Slice",
+    "category": "Cakes",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "premium"
+    ],
+    "rating": 4.7,
+    "description": "Creamy baked cheesecake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i7",
+    "restaurantId": "waffle_wala",
+    "name": "Mini Waffle Box (4 Assorted)",
+    "category": "Combos",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 2.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared",
+      "party"
+    ],
+    "rating": 4.7,
+    "description": "Perfect group dessert box",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_wala_i8",
+    "restaurantId": "waffle_wala",
+    "name": "Hazelnut Cold Brew",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee"
+    ],
+    "rating": 4.5,
+    "description": "Smooth cold brew with hazelnut",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "south_spice_i1",
+    "restaurantId": "south_spice",
+    "name": "Mysore Masala Dosa",
+    "category": "Dosa",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "breakfast",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Crispy dosa with fiery red garlic chutney",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i2",
+    "restaurantId": "south_spice",
+    "name": "Classic Ghee Roast Dosa",
+    "category": "Dosa",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Paper-thin golden ghee roast",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i3",
+    "restaurantId": "south_spice",
+    "name": "Idli Sambar (3 pcs)",
+    "category": "Breakfast",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "healthy",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Steamed soft idlis & tangy sambar",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i4",
+    "restaurantId": "south_spice",
+    "name": "Egg Dosa",
+    "category": "Dosa",
+    "price": 149,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Spiced egg spread over crispy dosa",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i5",
+    "restaurantId": "south_spice",
+    "name": "Paneer Butter Dosa",
+    "category": "Dosa",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "filling"
+    ],
+    "rating": 4.5,
+    "description": "Stuffed with spiced paneer bhurji",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i6",
+    "restaurantId": "south_spice",
+    "name": "Filter Coffee (Flask)",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee",
+      "breakfast"
+    ],
+    "rating": 4.7,
+    "description": "Authentic South Indian decoction coffee",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i7",
+    "restaurantId": "south_spice",
+    "name": "Medu Vada (2 pcs)",
+    "category": "Breakfast",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast"
+    ],
+    "rating": 4.4,
+    "description": "Crispy lentil donuts with chutney",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "south_spice_i8",
+    "restaurantId": "south_spice",
+    "name": "Onion Rava Dosa",
+    "category": "Dosa",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "breakfast"
+    ],
+    "rating": 4.4,
+    "description": "Lacy semolina crepe",
+    "artworkKey": "dosa"
+  },
+  {
+    "id": "roll_kingdom_i1",
+    "restaurantId": "roll_kingdom",
+    "name": "Double Chicken Egg Roll",
+    "category": "Rolls",
+    "price": 159,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller",
+      "late-night"
+    ],
+    "rating": 4.6,
+    "description": "Kolkata-style crispy paratha wrap",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i2",
+    "restaurantId": "roll_kingdom",
+    "name": "Paneer Tikka Kathi Roll",
+    "category": "Rolls",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "bestseller",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Charred paneer, onions & mint mayo",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i3",
+    "restaurantId": "roll_kingdom",
+    "name": "Classic Double Egg Roll",
+    "category": "Rolls",
+    "price": 99,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "budget",
+      "quick",
+      "late-night"
+    ],
+    "rating": 4.4,
+    "description": "Two-egg flaky wrap with lemon & chaat masala",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i4",
+    "restaurantId": "roll_kingdom",
+    "name": "Malai Chaap Roll",
+    "category": "Rolls",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "creamy"
+    ],
+    "rating": 4.4,
+    "description": "Smoky soya chaap in creamy sauce",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i5",
+    "restaurantId": "roll_kingdom",
+    "name": "Fiery Peri-Peri Chicken Roll",
+    "category": "Rolls",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "spicy",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Extra spicy garlic peri-peri wrap",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i6",
+    "restaurantId": "roll_kingdom",
+    "name": "Mutton Seekh Roll",
+    "category": "Rolls",
+    "price": 199,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "premium",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Juicy minced mutton kebab roll",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i7",
+    "restaurantId": "roll_kingdom",
+    "name": "Classic Shawarma Wrap",
+    "category": "Rolls",
+    "price": 139,
+    "veg": false,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Garlic toum chicken shawarma",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i8",
+    "restaurantId": "roll_kingdom",
+    "name": "Loaded Fries",
+    "category": "Sides",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Salted masala fries",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i9",
+    "restaurantId": "roll_kingdom",
+    "name": "Mint Mojito",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.3,
+    "description": "Chilled lime mint fizz",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "roll_kingdom_i10",
+    "restaurantId": "roll_kingdom",
+    "name": "Chocolate Brownie",
+    "category": "Desserts",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.4,
+    "description": "Fudgy warm brownie",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "wok_express_i1",
+    "restaurantId": "wok_express",
+    "name": "Schezwan Hakka Noodles",
+    "category": "Noodles",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "spicy",
+      "bestseller"
+    ],
+    "rating": 4.4,
+    "description": "Wok-tossed smoky spicy noodles",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i2",
+    "restaurantId": "wok_express",
+    "name": "Chicken Chilli Garlic Noodles",
+    "category": "Noodles",
+    "price": 189,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "chinese",
+      "spicy",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Loaded street-style chicken noodles",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i3",
+    "restaurantId": "wok_express",
+    "name": "Classic Hostel Maggi",
+    "category": "Maggi",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Original masala maggi",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i4",
+    "restaurantId": "wok_express",
+    "name": "Egg Tadka Maggi",
+    "category": "Maggi",
+    "price": 89,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "egg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.6,
+    "description": "Spicy scrambled egg maggi bowl",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i5",
+    "restaurantId": "wok_express",
+    "name": "Peri-Peri Cheese Maggi",
+    "category": "Maggi",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "late-night",
+      "cheesy"
+    ],
+    "rating": 4.5,
+    "description": "Peri-peri dusted cheesy maggi",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i6",
+    "restaurantId": "wok_express",
+    "name": "Veg Manchurian Dry",
+    "category": "Starters",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Crispy veggie balls in dark garlic sauce",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i7",
+    "restaurantId": "wok_express",
+    "name": "Chilli Paneer Gravy",
+    "category": "Mains",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Indo-Chinese paneer tossed with peppers",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i8",
+    "restaurantId": "wok_express",
+    "name": "Chicken Fried Rice",
+    "category": "Rice",
+    "price": 179,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "chinese",
+      "egg",
+      "filling"
+    ],
+    "rating": 4.4,
+    "description": "Smoky egg & chicken wok rice",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i9",
+    "restaurantId": "wok_express",
+    "name": "Honey Chilli Potato",
+    "category": "Starters",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Crispy sesame honey glazed fries",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i10",
+    "restaurantId": "wok_express",
+    "name": "Veg Spring Rolls (6 pcs)",
+    "category": "Starters",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "chinese",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Golden fried rolls with sweet chilli",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i11",
+    "restaurantId": "wok_express",
+    "name": "Hot & Sour Soup",
+    "category": "Soups",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "chinese",
+      "rainy"
+    ],
+    "rating": 4.4,
+    "description": "Warm peppery comfort soup",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "wok_express_i12",
+    "restaurantId": "wok_express",
+    "name": "Iced Peach Cooler",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.2,
+    "description": "Chilled refresher",
+    "artworkKey": "noodles"
+  },
+  {
+    "id": "burger_barn_i1",
+    "restaurantId": "burger_barn",
+    "name": "Crispy Aloo Tikki Burger",
+    "category": "Burgers",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget",
+      "bestseller"
+    ],
+    "rating": 4.3,
+    "description": "Classic crunchy patty with tangy mayo",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i2",
+    "restaurantId": "burger_barn",
+    "name": "Smash Double Chicken Burger",
+    "category": "Burgers",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Two juicy smashed patties & melted cheddar",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i3",
+    "restaurantId": "burger_barn",
+    "name": "Peri-Peri Paneer Burger",
+    "category": "Burgers",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Crispy spicy cottage cheese fillet",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i4",
+    "restaurantId": "burger_barn",
+    "name": "Egg & Cheese Breakfast Muffin",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Fluffy egg patty with melted cheese",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i5",
+    "restaurantId": "burger_barn",
+    "name": "Peri-Peri Loaded Fries",
+    "category": "Sides",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.5,
+    "description": "Crispy fries with cheese drizzle",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i6",
+    "restaurantId": "burger_barn",
+    "name": "Chicken Popcorn (12 pcs)",
+    "category": "Sides",
+    "price": 149,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Bite-sized crispy chicken",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i7",
+    "restaurantId": "burger_barn",
+    "name": "Oreo Thick Shake",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Rich ice-cream Oreo blend",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i8",
+    "restaurantId": "burger_barn",
+    "name": "Classic Cold Coffee",
+    "category": "Beverages",
+    "price": 109,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Chilled frothy coffee",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i9",
+    "restaurantId": "burger_barn",
+    "name": "Grilled Chicken Wrap",
+    "category": "Wraps",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "high-protein"
+    ],
+    "rating": 4.4,
+    "description": "Whole-wheat tortilla wrap",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "burger_barn_i10",
+    "restaurantId": "burger_barn",
+    "name": "Veg Cheesy Nachos",
+    "category": "Sides",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Tortilla chips & salsa",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "punjabi_dhaba_i1",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Butter Chicken & 2 Garlic Naan",
+    "category": "Combos",
+    "price": 269,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "bestseller",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Velvety makhani gravy with crisp garlic naan",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i2",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Dal Makhani & Jeera Rice",
+    "category": "Combos",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget",
+      "comfort"
+    ],
+    "rating": 4.5,
+    "description": "Slow-simmered creamy black lentils",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i3",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Kadhai Paneer & 2 Roti",
+    "category": "Combos",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "spicy",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Fresh pounded spices & bell peppers",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i4",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Rajma Chawal Bowl",
+    "category": "Combos",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "budget",
+      "comfort"
+    ],
+    "rating": 4.5,
+    "description": "Homestyle Jammu rajma with steamed rice",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i5",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Chole Bhature (2 pcs)",
+    "category": "Combos",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "breakfast",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Fluffy bhature with tangy Amritsari chole",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i6",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Paneer Butter Masala",
+    "category": "Mains",
+    "price": 239,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Rich cashew tomato gravy",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i7",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Tandoori Chicken (Half)",
+    "category": "Starters",
+    "price": 279,
+    "veg": false,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "shared",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Smoky clay-oven roasted chicken",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i8",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Crispy Aloo Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Served with white butter, curd & pickle",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i9",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Lassi Sweet Kulhad",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.6,
+    "description": "Thick Punjabi malai lassi",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i10",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Gulab Jamun (2 pcs)",
+    "category": "Desserts",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Warm syrupy khoya dumplings",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i11",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Butter Garlic Naan",
+    "category": "Breads",
+    "price": 55,
+    "veg": true,
+    "egg": false,
+    "serves": 0.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "bread"
+    ],
+    "rating": 4.4,
+    "description": "Soft tandoori naan",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "punjabi_dhaba_i12",
+    "restaurantId": "punjabi_dhaba",
+    "name": "Chicken Tikka Roll",
+    "category": "Rolls",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "late-night"
+    ],
+    "rating": 4.5,
+    "description": "Charred chicken wrapped in rumali",
+    "artworkKey": "north_indian"
+  },
+  {
+    "id": "bowl_story_i1",
+    "restaurantId": "bowl_story",
+    "name": "Chicken Dum Biryani",
+    "category": "Biryani",
+    "price": 229,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Slow-cooked Hyderabadi chicken biryani with raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i2",
+    "restaurantId": "bowl_story",
+    "name": "Hyderabadi Mutton Biryani",
+    "category": "Biryani",
+    "price": 299,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "bestseller",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Tender mutton layered with saffron basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i3",
+    "restaurantId": "bowl_story",
+    "name": "Paneer Tikka Biryani",
+    "category": "Biryani",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Char-grilled paneer cubes in aromatic rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i4",
+    "restaurantId": "bowl_story",
+    "name": "Veg Subz Biryani",
+    "category": "Biryani",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Seasonal vegetables dum-cooked with spices",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i5",
+    "restaurantId": "bowl_story",
+    "name": "Egg Dum Biryani",
+    "category": "Biryani",
+    "price": 189,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "high-protein",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Two spiced boiled eggs with masala basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i6",
+    "restaurantId": "bowl_story",
+    "name": "Chicken 65",
+    "category": "Starters",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "starter",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Crispy curry-leaf tossed spicy chicken",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i7",
+    "restaurantId": "bowl_story",
+    "name": "Mirchi Ka Salan & Raita Combo",
+    "category": "Sides",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "side"
+    ],
+    "rating": 4.4,
+    "description": "Extra gravy and cool cucumber raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i8",
+    "restaurantId": "bowl_story",
+    "name": "Double Ka Meetha",
+    "category": "Desserts",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "sweet"
+    ],
+    "rating": 4.5,
+    "description": "Classic saffron bread pudding",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i9",
+    "restaurantId": "bowl_story",
+    "name": "Kebab Platter (4 pcs)",
+    "category": "Starters",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "Assorted seekh and malai tikka",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i10",
+    "restaurantId": "bowl_story",
+    "name": "Paneer Malai Tikka",
+    "category": "Starters",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Creamy tandoori paneer skewers",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i11",
+    "restaurantId": "bowl_story",
+    "name": "Masala Chaas",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Chilled spiced buttermilk",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "bowl_story_i12",
+    "restaurantId": "bowl_story",
+    "name": "Chicken Boneless Biryani",
+    "category": "Biryani",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Juicy boneless thighs with fragrant rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "paratha_palace_i1",
+    "restaurantId": "paratha_palace",
+    "name": "Double Aloo Pyaz Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Loaded homestyle potato onion parathas",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i2",
+    "restaurantId": "paratha_palace",
+    "name": "Anda Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 139,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Crispy spiced egg parathas",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i3",
+    "restaurantId": "paratha_palace",
+    "name": "Paneer Mirchi Paratha (2 pcs)",
+    "category": "Paratha",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "high-protein",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Fresh paneer & green chilli stuffing",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i4",
+    "restaurantId": "paratha_palace",
+    "name": "Bread Omelette Desi",
+    "category": "Breakfast",
+    "price": 85,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "2-egg toasted masala bread omelette",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i5",
+    "restaurantId": "paratha_palace",
+    "name": "Chicken Keema Paratha",
+    "category": "Paratha",
+    "price": 189,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "spicy",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Juicy minced chicken flatbread",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i6",
+    "restaurantId": "paratha_palace",
+    "name": "Boondi Raita & Pickle",
+    "category": "Sides",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "side"
+    ],
+    "rating": 4.3,
+    "description": "Chilled spiced curd",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i7",
+    "restaurantId": "paratha_palace",
+    "name": "Sweet Punjabi Lassi",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.5,
+    "description": "Thick frothy yogurt drink",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "paratha_palace_i8",
+    "restaurantId": "paratha_palace",
+    "name": "Adrak Chai",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "chai"
+    ],
+    "rating": 4.4,
+    "description": "Strong ginger tea",
+    "artworkKey": "paratha"
+  },
+  {
+    "id": "nizam_shawarma_i1",
+    "restaurantId": "nizam_shawarma",
+    "name": "Double Chicken Egg Roll",
+    "category": "Rolls",
+    "price": 159,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller",
+      "late-night"
+    ],
+    "rating": 4.6,
+    "description": "Kolkata-style crispy paratha wrap",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i2",
+    "restaurantId": "nizam_shawarma",
+    "name": "Paneer Tikka Kathi Roll",
+    "category": "Rolls",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "bestseller",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Charred paneer, onions & mint mayo",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i3",
+    "restaurantId": "nizam_shawarma",
+    "name": "Classic Double Egg Roll",
+    "category": "Rolls",
+    "price": 99,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "budget",
+      "quick",
+      "late-night"
+    ],
+    "rating": 4.4,
+    "description": "Two-egg flaky wrap with lemon & chaat masala",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i4",
+    "restaurantId": "nizam_shawarma",
+    "name": "Malai Chaap Roll",
+    "category": "Rolls",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "creamy"
+    ],
+    "rating": 4.4,
+    "description": "Smoky soya chaap in creamy sauce",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i5",
+    "restaurantId": "nizam_shawarma",
+    "name": "Fiery Peri-Peri Chicken Roll",
+    "category": "Rolls",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "spicy",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Extra spicy garlic peri-peri wrap",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i6",
+    "restaurantId": "nizam_shawarma",
+    "name": "Mutton Seekh Roll",
+    "category": "Rolls",
+    "price": 199,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "premium",
+      "high-protein"
+    ],
+    "rating": 4.6,
+    "description": "Juicy minced mutton kebab roll",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i7",
+    "restaurantId": "nizam_shawarma",
+    "name": "Classic Shawarma Wrap",
+    "category": "Rolls",
+    "price": 139,
+    "veg": false,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Garlic toum chicken shawarma",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i8",
+    "restaurantId": "nizam_shawarma",
+    "name": "Loaded Fries",
+    "category": "Sides",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Salted masala fries",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i9",
+    "restaurantId": "nizam_shawarma",
+    "name": "Mint Mojito",
+    "category": "Beverages",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.3,
+    "description": "Chilled lime mint fizz",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "nizam_shawarma_i10",
+    "restaurantId": "nizam_shawarma",
+    "name": "Chocolate Brownie",
+    "category": "Desserts",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.4,
+    "description": "Fudgy warm brownie",
+    "artworkKey": "roll"
+  },
+  {
+    "id": "gelato_club_i1",
+    "restaurantId": "gelato_club",
+    "name": "Triple Chocolate Waffle",
+    "category": "Waffles",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.8,
+    "description": "Dark, milk & white Belgian chocolate drizzle",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i2",
+    "restaurantId": "gelato_club",
+    "name": "Lotus Biscoff Waffle",
+    "category": "Waffles",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Caramelized biscuit crunch & butter",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i3",
+    "restaurantId": "gelato_club",
+    "name": "Nutella Banana Pancake Stack",
+    "category": "Pancakes",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "4 fluffy mini pancakes",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i4",
+    "restaurantId": "gelato_club",
+    "name": "Warm Fudge Brownie Sundae",
+    "category": "Desserts",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Hot brownie with vanilla scoop",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i5",
+    "restaurantId": "gelato_club",
+    "name": "Belgian Dark Chocolate Shake",
+    "category": "Beverages",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Thick couverture chocolate shake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i6",
+    "restaurantId": "gelato_club",
+    "name": "Blueberry Cheesecake Slice",
+    "category": "Cakes",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "premium"
+    ],
+    "rating": 4.7,
+    "description": "Creamy baked cheesecake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i7",
+    "restaurantId": "gelato_club",
+    "name": "Mini Waffle Box (4 Assorted)",
+    "category": "Combos",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 2.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared",
+      "party"
+    ],
+    "rating": 4.7,
+    "description": "Perfect group dessert box",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "gelato_club_i8",
+    "restaurantId": "gelato_club",
+    "name": "Hazelnut Cold Brew",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee"
+    ],
+    "rating": 4.5,
+    "description": "Smooth cold brew with hazelnut",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "hyderabadi_spice_i1",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Chicken Dum Biryani",
+    "category": "Biryani",
+    "price": 229,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Slow-cooked Hyderabadi chicken biryani with raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i2",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Hyderabadi Mutton Biryani",
+    "category": "Biryani",
+    "price": 299,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "spicy",
+    "tags": [
+      "bestseller",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Tender mutton layered with saffron basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i3",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Paneer Tikka Biryani",
+    "category": "Biryani",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Char-grilled paneer cubes in aromatic rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i4",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Veg Subz Biryani",
+    "category": "Biryani",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Seasonal vegetables dum-cooked with spices",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i5",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Egg Dum Biryani",
+    "category": "Biryani",
+    "price": 189,
+    "veg": false,
+    "egg": true,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "high-protein",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Two spiced boiled eggs with masala basmati",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i6",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Chicken 65",
+    "category": "Starters",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "starter",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Crispy curry-leaf tossed spicy chicken",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i7",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Mirchi Ka Salan & Raita Combo",
+    "category": "Sides",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "side"
+    ],
+    "rating": 4.4,
+    "description": "Extra gravy and cool cucumber raita",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i8",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Double Ka Meetha",
+    "category": "Desserts",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "sweet"
+    ],
+    "rating": 4.5,
+    "description": "Classic saffron bread pudding",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i9",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Kebab Platter (4 pcs)",
+    "category": "Starters",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "Assorted seekh and malai tikka",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i10",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Paneer Malai Tikka",
+    "category": "Starters",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Creamy tandoori paneer skewers",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i11",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Masala Chaas",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "budget"
+    ],
+    "rating": 4.3,
+    "description": "Chilled spiced buttermilk",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "hyderabadi_spice_i12",
+    "restaurantId": "hyderabadi_spice",
+    "name": "Chicken Boneless Biryani",
+    "category": "Biryani",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "bestseller",
+      "high-protein"
+    ],
+    "rating": 4.7,
+    "description": "Juicy boneless thighs with fragrant rice",
+    "artworkKey": "biryani"
+  },
+  {
+    "id": "taco_tribe_i1",
+    "restaurantId": "taco_tribe",
+    "name": "Crispy Chicken Tacos (3 pcs)",
+    "category": "Tacos",
+    "price": 219,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Crunchy shells with chipotle slaw",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "taco_tribe_i2",
+    "restaurantId": "taco_tribe",
+    "name": "Black Bean Veg Burrito Bowl",
+    "category": "Bowls",
+    "price": 209,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "healthy",
+      "filling"
+    ],
+    "rating": 4.5,
+    "description": "Cilantro lime rice, guac & salsa",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "taco_tribe_i3",
+    "restaurantId": "taco_tribe",
+    "name": "Loaded Quesadilla Veg",
+    "category": "Mains",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "cheesy",
+      "shared"
+    ],
+    "rating": 4.4,
+    "description": "Grilled tortilla stuffed with cheese & corn",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "taco_tribe_i4",
+    "restaurantId": "taco_tribe",
+    "name": "Chipotle Chicken Burrito",
+    "category": "Wraps",
+    "price": 239,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "spicy"
+    ],
+    "rating": 4.6,
+    "description": "Packed protein burrito",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "taco_tribe_i5",
+    "restaurantId": "taco_tribe",
+    "name": "Guacamole & Tortilla Chips",
+    "category": "Sides",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Fresh smashed avocado dip",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "taco_tribe_i6",
+    "restaurantId": "taco_tribe",
+    "name": "Churros with Chocolate Dip",
+    "category": "Desserts",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Cinnamon sugar sticks",
+    "artworkKey": "taco"
+  },
+  {
+    "id": "chai_sutta_corner_i1",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Bun Maska & Adrak Chai",
+    "category": "Breakfast",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "chai",
+      "breakfast",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Warm buttered bun maska paired with cutting chai",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i2",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Bread Omelette (Hostel Style)",
+    "category": "Breakfast",
+    "price": 75,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "breakfast",
+      "egg",
+      "budget",
+      "quick"
+    ],
+    "rating": 4.4,
+    "description": "Simple 2-egg omelette sandwiched in crisp toast",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i3",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Masala Chai (250ml)",
+    "category": "Beverages",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "chai",
+      "drink",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Fresh ginger cardamom tea",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i4",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Veg Grilled Toast",
+    "category": "Breakfast",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "snack"
+    ],
+    "rating": 4.2,
+    "description": "Crispy herb chutney sandwich",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i5",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Poha with Peanuts",
+    "category": "Breakfast",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "budget",
+      "light"
+    ],
+    "rating": 4.3,
+    "description": "Indori style light breakfast poha",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i6",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Maggi Classic Masala",
+    "category": "Snacks",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "late-night",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Steaming masala maggi bowl",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i7",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Cheese Corn Maggi",
+    "category": "Snacks",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "late-night",
+      "cheesy"
+    ],
+    "rating": 4.5,
+    "description": "Loaded cheesy sweet corn maggi",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i8",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Kulhad Coffee",
+    "category": "Beverages",
+    "price": 69,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "coffee"
+    ],
+    "rating": 4.4,
+    "description": "Frothy hot coffee in clay cup",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i9",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Samosa (2 pcs)",
+    "category": "Snacks",
+    "price": 45,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.2,
+    "description": "Crispy aloo samosa with tamarind chutney",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i10",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Egg Toast Sandwich",
+    "category": "Breakfast",
+    "price": 95,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.3,
+    "description": "Peppery egg salad grilled toast",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i11",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Iced Lemon Tea",
+    "category": "Beverages",
+    "price": 59,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "refreshing"
+    ],
+    "rating": 4.2,
+    "description": "Zesty chilled tea",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "chai_sutta_corner_i12",
+    "restaurantId": "chai_sutta_corner",
+    "name": "Paneer Puff",
+    "category": "Snacks",
+    "price": 49,
+    "veg": true,
+    "egg": false,
+    "serves": 0.7,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.1,
+    "description": "Flaky baked paneer puff",
+    "artworkKey": "chai"
+  },
+  {
+    "id": "green_salad_co_i1",
+    "restaurantId": "green_salad_co",
+    "name": "Egg White Bread Omelette",
+    "category": "Breakfast",
+    "price": 129,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "breakfast",
+      "egg",
+      "high-protein",
+      "gym",
+      "healthy"
+    ],
+    "rating": 4.7,
+    "description": "4 egg whites on multigrain toast (26g protein)",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i2",
+    "restaurantId": "green_salad_co",
+    "name": "Grilled Chicken Protein Bowl",
+    "category": "Bowls",
+    "price": 249,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "gym",
+      "healthy",
+      "bestseller"
+    ],
+    "rating": 4.8,
+    "description": "38g protein grilled chicken, quinoa & greens",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i3",
+    "restaurantId": "green_salad_co",
+    "name": "Paneer Tikka Quinoa Bowl",
+    "category": "Bowls",
+    "price": 229,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "high-protein",
+      "gym",
+      "healthy"
+    ],
+    "rating": 4.6,
+    "description": "28g protein paneer, roasted veggies & mint yogurt",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i4",
+    "restaurantId": "green_salad_co",
+    "name": "Greek Yogurt Berry Jar",
+    "category": "Breakfast",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Thick yogurt, granola & honey",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i5",
+    "restaurantId": "green_salad_co",
+    "name": "Whole-Wheat Egg Roll",
+    "category": "Rolls",
+    "price": 139,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "egg",
+      "high-protein",
+      "gym"
+    ],
+    "rating": 4.5,
+    "description": "Clean whole-wheat wrap with 3 eggs & salsa",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i6",
+    "restaurantId": "green_salad_co",
+    "name": "Peanut Butter Banana Toast",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "gym"
+    ],
+    "rating": 4.6,
+    "description": "High-energy pre-workout sourdough toast",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i7",
+    "restaurantId": "green_salad_co",
+    "name": "Sprouts & Kala Chana Chaat",
+    "category": "Salads",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "healthy",
+      "budget"
+    ],
+    "rating": 4.4,
+    "description": "Protein-rich tangy campus salad",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i8",
+    "restaurantId": "green_salad_co",
+    "name": "Chicken Caesar Wrap",
+    "category": "Wraps",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "high-protein",
+      "healthy"
+    ],
+    "rating": 4.5,
+    "description": "Grilled strips with crisp romaine",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i9",
+    "restaurantId": "green_salad_co",
+    "name": "Cold Pressed Protein Shake",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "drink",
+      "high-protein",
+      "gym"
+    ],
+    "rating": 4.6,
+    "description": "24g whey chocolate banana blend",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i10",
+    "restaurantId": "green_salad_co",
+    "name": "Tofu Teriyaki Rice Bowl",
+    "category": "Bowls",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "healthy",
+      "vegan"
+    ],
+    "rating": 4.4,
+    "description": "Crispy sesame tofu over brown rice",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i11",
+    "restaurantId": "green_salad_co",
+    "name": "Avocado Multigrain Toast",
+    "category": "Breakfast",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "breakfast",
+      "healthy"
+    ],
+    "rating": 4.5,
+    "description": "Smashed avocado with chilli flakes",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "green_salad_co_i12",
+    "restaurantId": "green_salad_co",
+    "name": "Peri Peri Egg Salad",
+    "category": "Salads",
+    "price": 159,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "egg",
+      "high-protein",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "3 spiced boiled eggs over crunchy greens",
+    "artworkKey": "healthy"
+  },
+  {
+    "id": "street_chaat_i1",
+    "restaurantId": "street_chaat",
+    "name": "Dahi Puri (6 pcs)",
+    "category": "Chaat",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "snack",
+      "budget"
+    ],
+    "rating": 4.5,
+    "description": "Tangy sweet chilled dahi puris",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "street_chaat_i2",
+    "restaurantId": "street_chaat",
+    "name": "Aloo Tikki Chaat",
+    "category": "Chaat",
+    "price": 99,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "snack",
+      "bestseller"
+    ],
+    "rating": 4.5,
+    "description": "Crispy potato patties with chole & curd",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "street_chaat_i3",
+    "restaurantId": "street_chaat",
+    "name": "Raj Kachori",
+    "category": "Chaat",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "filling"
+    ],
+    "rating": 4.6,
+    "description": "Royal stuffed crispy kachori",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "street_chaat_i4",
+    "restaurantId": "street_chaat",
+    "name": "Pav Bhaji Extra Butter",
+    "category": "Mains",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "comfort",
+      "budget"
+    ],
+    "rating": 4.6,
+    "description": "Mumbai style buttery bhaji with 2 pav",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "street_chaat_i5",
+    "restaurantId": "street_chaat",
+    "name": "Pani Puri Party Box (24 pcs)",
+    "category": "Party",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 3,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "shared",
+      "party"
+    ],
+    "rating": 4.6,
+    "description": "Comes with 2 flavoured waters",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "street_chaat_i6",
+    "restaurantId": "street_chaat",
+    "name": "Kesar Pista Lassi",
+    "category": "Beverages",
+    "price": 89,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Rich saffron lassi",
+    "artworkKey": "chaat"
+  },
+  {
+    "id": "bad_flag_kitchen_i1",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Crispy Aloo Tikki Burger",
+    "category": "Burgers",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget",
+      "bestseller"
+    ],
+    "rating": 4.3,
+    "description": "Classic crunchy patty with tangy mayo",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i2",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Smash Double Chicken Burger",
+    "category": "Burgers",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Two juicy smashed patties & melted cheddar",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i3",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Peri-Peri Paneer Burger",
+    "category": "Burgers",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Crispy spicy cottage cheese fillet",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i4",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Egg & Cheese Breakfast Muffin",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Fluffy egg patty with melted cheese",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i5",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Peri-Peri Loaded Fries",
+    "category": "Sides",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.5,
+    "description": "Crispy fries with cheese drizzle",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i6",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Chicken Popcorn (12 pcs)",
+    "category": "Sides",
+    "price": 149,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Bite-sized crispy chicken",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i7",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Oreo Thick Shake",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Rich ice-cream Oreo blend",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i8",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Classic Cold Coffee",
+    "category": "Beverages",
+    "price": 109,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Chilled frothy coffee",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i9",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Grilled Chicken Wrap",
+    "category": "Wraps",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "high-protein"
+    ],
+    "rating": 4.4,
+    "description": "Whole-wheat tortilla wrap",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "bad_flag_kitchen_i10",
+    "restaurantId": "bad_flag_kitchen",
+    "name": "Veg Cheesy Nachos",
+    "category": "Sides",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Tortilla chips & salsa",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "campus_brew_cafe_i1",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Iced Spanish Latte",
+    "category": "Coffee",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Creamy condensed milk espresso",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i2",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Cappuccino Classic",
+    "category": "Coffee",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee"
+    ],
+    "rating": 4.5,
+    "description": "Rich double-shot espresso",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i3",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Pesto Bocconcini Bagel",
+    "category": "Sandwiches",
+    "price": 229,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "cafe"
+    ],
+    "rating": 4.6,
+    "description": "Toasted sesame bagel with basil pesto",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i4",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Truffle Mushroom Pasta",
+    "category": "Pasta",
+    "price": 319,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller"
+    ],
+    "rating": 4.6,
+    "description": "Creamy garlic mushroom penne",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i5",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Smoked Chicken Club Sandwich",
+    "category": "Sandwiches",
+    "price": 249,
+    "veg": false,
+    "egg": true,
+    "serves": 1.2,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "cafe"
+    ],
+    "rating": 4.5,
+    "description": "Triple-decker café classic",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i6",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Warm Walnut Brownie",
+    "category": "Desserts",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Dark chocolate fudge",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i7",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Berry Smoothie Bowl",
+    "category": "Healthy",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "healthy"
+    ],
+    "rating": 4.5,
+    "description": "Instagrammable granola bowl",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "campus_brew_cafe_i8",
+    "restaurantId": "campus_brew_cafe",
+    "name": "Sharing Mezze Platter",
+    "category": "Sides",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 2.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared",
+      "cafe"
+    ],
+    "rating": 4.5,
+    "description": "Hummus, falafel, pita & olives",
+    "artworkKey": "cafe"
+  },
+  {
+    "id": "big_chill_citywalk_i1",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Pink Sauce Rosé Penne",
+    "category": "Pasta",
+    "price": 319,
+    "veg": true,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "italian",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Creamy tomato-alfredo blend with oregano",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i2",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Classic Carbonara Spaghetti",
+    "category": "Pasta",
+    "price": 369,
+    "veg": false,
+    "egg": true,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "italian",
+      "egg",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Silky egg-parmesan emulsion with crisp chicken",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i3",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Aglio Olio Peperoncino",
+    "category": "Pasta",
+    "price": 269,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "italian",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Garlic, olive oil & chilli flakes spaghetti",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i4",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Smoked Chicken Alfredo",
+    "category": "Pasta",
+    "price": 349,
+    "veg": false,
+    "egg": false,
+    "serves": 1.3,
+    "spice": "mild",
+    "tags": [
+      "italian",
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Tender chicken strips in velvet cream sauce",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i5",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Four Cheese Ravioli",
+    "category": "Pasta",
+    "price": 359,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "premium"
+    ],
+    "rating": 4.6,
+    "description": "Hand-folded pasta stuffed with ricotta & cheddar",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i6",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Burrata & Basil Flatbread",
+    "category": "Pizza",
+    "price": 389,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "shared"
+    ],
+    "rating": 4.8,
+    "description": "Thin blistered crust with creamy burrata",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i7",
+    "restaurantId": "big_chill_citywalk",
+    "name": "BBQ Chicken Flatbread",
+    "category": "Pizza",
+    "price": 379,
+    "veg": false,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "medium",
+    "tags": [
+      "italian",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Smoky barbecue glaze & caramelized onions",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i8",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Bruschetta Trio",
+    "category": "Sides",
+    "price": 219,
+    "veg": true,
+    "egg": false,
+    "serves": 1.8,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "shared",
+      "starter"
+    ],
+    "rating": 4.5,
+    "description": "Tomato basil, pesto & mushroom crostini",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i9",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Baked Mac & Cheese",
+    "category": "Mains",
+    "price": 299,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "cheesy"
+    ],
+    "rating": 4.6,
+    "description": "Bubbling golden cheddar crust",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i10",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Peri-Peri Chicken Lasagna",
+    "category": "Mains",
+    "price": 399,
+    "veg": false,
+    "egg": false,
+    "serves": 1.4,
+    "spice": "spicy",
+    "tags": [
+      "italian",
+      "shared"
+    ],
+    "rating": 4.7,
+    "description": "Layered spicy chicken sheets with bechamel",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i11",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Nutella Panna Cotta",
+    "category": "Desserts",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "italian",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Silky Italian cream dessert",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "big_chill_citywalk_i12",
+    "restaurantId": "big_chill_citywalk",
+    "name": "Sparkling Mint Lemonade",
+    "category": "Beverages",
+    "price": 119,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Crisp citrus cooler",
+    "artworkKey": "pasta"
+  },
+  {
+    "id": "smoke_house_social_i1",
+    "restaurantId": "smoke_house_social",
+    "name": "Crispy Aloo Tikki Burger",
+    "category": "Burgers",
+    "price": 79,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "budget",
+      "bestseller"
+    ],
+    "rating": 4.3,
+    "description": "Classic crunchy patty with tangy mayo",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i2",
+    "restaurantId": "smoke_house_social",
+    "name": "Smash Double Chicken Burger",
+    "category": "Burgers",
+    "price": 199,
+    "veg": false,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "spicy",
+    "tags": [
+      "high-protein",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Two juicy smashed patties & melted cheddar",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i3",
+    "restaurantId": "smoke_house_social",
+    "name": "Peri-Peri Paneer Burger",
+    "category": "Burgers",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "spicy"
+    ],
+    "rating": 4.5,
+    "description": "Crispy spicy cottage cheese fillet",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i4",
+    "restaurantId": "smoke_house_social",
+    "name": "Egg & Cheese Breakfast Muffin",
+    "category": "Breakfast",
+    "price": 119,
+    "veg": false,
+    "egg": true,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "egg",
+      "breakfast",
+      "high-protein"
+    ],
+    "rating": 4.5,
+    "description": "Fluffy egg patty with melted cheese",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i5",
+    "restaurantId": "smoke_house_social",
+    "name": "Peri-Peri Loaded Fries",
+    "category": "Sides",
+    "price": 129,
+    "veg": true,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "spicy",
+    "tags": [
+      "veg",
+      "shared",
+      "snack"
+    ],
+    "rating": 4.5,
+    "description": "Crispy fries with cheese drizzle",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i6",
+    "restaurantId": "smoke_house_social",
+    "name": "Chicken Popcorn (12 pcs)",
+    "category": "Sides",
+    "price": 149,
+    "veg": false,
+    "egg": false,
+    "serves": 1.5,
+    "spice": "medium",
+    "tags": [
+      "high-protein",
+      "shared"
+    ],
+    "rating": 4.5,
+    "description": "Bite-sized crispy chicken",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i7",
+    "restaurantId": "smoke_house_social",
+    "name": "Oreo Thick Shake",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Rich ice-cream Oreo blend",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i8",
+    "restaurantId": "smoke_house_social",
+    "name": "Classic Cold Coffee",
+    "category": "Beverages",
+    "price": 109,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink"
+    ],
+    "rating": 4.4,
+    "description": "Chilled frothy coffee",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i9",
+    "restaurantId": "smoke_house_social",
+    "name": "Grilled Chicken Wrap",
+    "category": "Wraps",
+    "price": 169,
+    "veg": false,
+    "egg": false,
+    "serves": 1.1,
+    "spice": "medium",
+    "tags": [
+      "high-protein"
+    ],
+    "rating": 4.4,
+    "description": "Whole-wheat tortilla wrap",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "smoke_house_social_i10",
+    "restaurantId": "smoke_house_social",
+    "name": "Veg Cheesy Nachos",
+    "category": "Sides",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.6,
+    "spice": "medium",
+    "tags": [
+      "veg",
+      "shared"
+    ],
+    "rating": 4.3,
+    "description": "Tortilla chips & salsa",
+    "artworkKey": "burger"
+  },
+  {
+    "id": "waffle_lounge_city_i1",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Triple Chocolate Waffle",
+    "category": "Waffles",
+    "price": 169,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.8,
+    "description": "Dark, milk & white Belgian chocolate drizzle",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i2",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Lotus Biscoff Waffle",
+    "category": "Waffles",
+    "price": 199,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "bestseller"
+    ],
+    "rating": 4.7,
+    "description": "Caramelized biscuit crunch & butter",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i3",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Nutella Banana Pancake Stack",
+    "category": "Pancakes",
+    "price": 179,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "shared"
+    ],
+    "rating": 4.6,
+    "description": "4 fluffy mini pancakes",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i4",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Warm Fudge Brownie Sundae",
+    "category": "Desserts",
+    "price": 159,
+    "veg": true,
+    "egg": false,
+    "serves": 1.2,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Hot brownie with vanilla scoop",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i5",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Belgian Dark Chocolate Shake",
+    "category": "Beverages",
+    "price": 149,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "drink",
+      "sweet"
+    ],
+    "rating": 4.6,
+    "description": "Thick couverture chocolate shake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i6",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Blueberry Cheesecake Slice",
+    "category": "Cakes",
+    "price": 189,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "sweet",
+      "premium"
+    ],
+    "rating": 4.7,
+    "description": "Creamy baked cheesecake",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i7",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Mini Waffle Box (4 Assorted)",
+    "category": "Combos",
+    "price": 349,
+    "veg": true,
+    "egg": false,
+    "serves": 2.5,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "shared",
+      "party"
+    ],
+    "rating": 4.7,
+    "description": "Perfect group dessert box",
+    "artworkKey": "dessert"
+  },
+  {
+    "id": "waffle_lounge_city_i8",
+    "restaurantId": "waffle_lounge_city",
+    "name": "Hazelnut Cold Brew",
+    "category": "Beverages",
+    "price": 139,
+    "veg": true,
+    "egg": false,
+    "serves": 1,
+    "spice": "mild",
+    "tags": [
+      "veg",
+      "coffee"
+    ],
+    "rating": 4.5,
+    "description": "Smooth cold brew with hazelnut",
+    "artworkKey": "dessert"
+  }
+]

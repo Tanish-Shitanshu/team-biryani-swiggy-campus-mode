@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mv_1",
+    "title": "Stardust Velocity",
+    "genre": "Sci-Fi",
+    "cinema": "CityWalk Cinemas",
+    "language": "English",
+    "startTime": "14:30",
+    "durationMin": 125,
+    "pricePerHead": 220,
+    "rating": 4.6,
+    "externalUrl": "https://example.com/book/stardust-velocity"
+  },
+  {
+    "id": "mv_2",
+    "title": "Hostel Express",
+    "genre": "Comedy",
+    "cinema": "CityWalk Cinemas",
+    "language": "Hindi",
+    "startTime": "15:00",
+    "durationMin": 115,
+    "pricePerHead": 180,
+    "rating": 4.5,
+    "externalUrl": "https://example.com/book/hostel-express"
+  },
+  {
+    "id": "mv_3",
+    "title": "Monsoon in Mumbai",
+    "genre": "Drama",
+    "cinema": "CityWalk Cinemas",
+    "language": "Hindi",
+    "startTime": "13:30",
+    "durationMin": 130,
+    "pricePerHead": 190,
+    "rating": 4.7,
+    "externalUrl": "https://example.com/book/monsoon-mumbai"
+  },
+  {
+    "id": "mv_4",
+    "title": "Apex Circuit 2026",
+    "genre": "Action",
+    "cinema": "CityWalk Cinemas",
+    "language": "English",
+    "startTime": "14:00",
+    "durationMin": 120,
+    "pricePerHead": 240,
+    "rating": 4.8,
+    "externalUrl": "https://example.com/book/apex-circuit"
+  },
+  {
+    "id": "mv_5",
+    "title": "Chai & Chaos",
+    "genre": "Rom-Com",
+    "cinema": "CityWalk Cinemas",
+    "language": "Hindi",
+    "startTime": "16:15",
+    "durationMin": 110,
+    "pricePerHead": 170,
+    "rating": 4.4,
+    "externalUrl": "https://example.com/book/chai-chaos"
+  },
+  {
+    "id": "mv_6",
+    "title": "Neon Tokyo Drift",
+    "genre": "Anime",
+    "cinema": "CityWalk Cinemas",
+    "language": "Japanese/Sub",
+    "startTime": "14:15",
+    "durationMin": 118,
+    "pricePerHead": 210,
+    "rating": 4.8,
+    "externalUrl": "https://example.com/book/neon-tokyo"
+  }
+]

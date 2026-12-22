@@ -13,7 +13,7 @@
 | Field | Value |
 |---|---|
 | Local workspace | `/Users/tanishshitanshu/Desktop/project_Swiggy` |
-| GitHub repo | `REPO_URL: (populated in T-002; if blank run "gh repo view --json url" or ask Tanish)` |
+| GitHub repo | `https://github.com/Tanish-Shitanshu/team-biryani-swiggy-campus-mode` |
 | Default branch | `main` |
 | Live progress | `PROGRESS.md` (status table, decisions, known gaps, handoff block) |
 | Immediate queue | `NEXT_STEPS.md` (next 5–10 concrete actions with exact file paths) |
@@ -176,7 +176,7 @@ All constants live in `src/config/economics.ts` (editable live in Judge Console)
 | `RIDER_SOLO` | ₹42 | Swiggy solo rider trip payout (industry benchmark ₹30–₹50) |
 | `RIDER_ADD_SHARED` | ₹6 | Marginal rider effort per extra meal in **Mode A (1 pickup, 1 drop)** |
 | `RIDER_ADD_RIDE` | ₹12 | Marginal rider payout per extra private drop in **Mode B (same gate)** |
-| `SHARED_FEE_ADD` | ₹8 | Marginal customer fee per extra person in Mode A (`(40 + (N-1)*8) / N`) |
+| `SHARED_FEE_ADD` | ₹10 | Marginal customer fee per extra person in Mode A (`(40 + (N-1)*10) / N`; tuned so N=2..6 strictly beats solo even at 100% Coin redemption) |
 | `STUDENT_SURPLUS_SHARE` | `0.65` | 65% of real logistics surplus returned to students; **35% kept by Swiggy** |
 | `ANCHOR_WEIGHT` | `1.5` | First-mover weight for seeding the pool vs. `1.0` per Joiner |
 | `POOL_MAX` | `6` | Rider thermal bag limit |
