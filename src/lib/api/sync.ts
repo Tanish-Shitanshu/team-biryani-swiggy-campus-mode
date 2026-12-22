@@ -1,0 +1,76 @@
+"use client";
+
+import type { ActiveOrder, DeliveryPool, MessRating, WallPost } from "@/lib/domain/types";
+
+function safeFetch(url: string, init: RequestInit): void {
+  if (typeof window === "undefined") return;
+  fetch(url, {
+    ...init,
+    headers: { "Content-Type": "application/json", ...(init.headers ?? {}) },
+  }).catch(() => {
+    // Non-blocking optimistic sync — UI remains responsive offline
+  });
+}
+
+export function syncCreatePool(pool: DeliveryPool): void {
+  const anchor = pool.participants.find((p) => p.isAnchor) ?? pool.participants[0];
+  safeFetch("/api/pools", {
+    method: "POST",
+    body: JSON.stringify({
+      anchorId: pool.anchorId,
+      restaurantId: pool.restaurantId,
+      dropZone: pool.dropZone,
+      itemIds: anchor?.itemIds ?? [],
+      subtotal: anchor?.subtotal ?? 229,
+      isMessEscape: pool.isMessEscape,
+      tribeName: pool.tribeName,
+    }),
+  });
+}
+
+export function syncPlaceOrder(order: ActiveOrder, coinsUsed: number): void {
+  safeFetch("/api/orders", {
+    method: "POST",
+    body: JSON.stringify({
+      studentId: order.studentId,
+      restaurantId: order.restaurantId,
+      items: order.items,
+      coinsUsed,
+      poolId: order.poolId,
+      deliveryFeeOverride: order.deliveryFee,
+    }),
+  });
+}
+
+export function syncWallPost(post: WallPost): void {
+  safeFetch("/api/wall", {
+    method: "POST",
+    body: JSON.stringify({
+      authorId: post.authorId,
+      type: post.type,
+      content: post.content,
+      pollOptions: post.pollOptions?.map((p) => p.label),
+      reorderMeta: post.reorderMeta
+        ? {
+            restaurantId: post.reorderMeta.restaurantId,
+            restaurantName: post.reorderMeta.restaurantName,
+            itemId: post.reorderMeta.itemId,
+            itemName: post.reorderMeta.itemName,
+            price: post.reorderMeta.price,
+            rating: post.reorderMeta.rating,
+          }
+        : undefined,
+    }),
+  });
+}
+
+export function syncMessRating(studentId: string, dish: string, rating: MessRating): void {
+  safeFetch("/api/mess/rate", {
+    method: "POST",
+    body: JSON.stringify({ studentId, dish, rating }),
+  });
+}
+
+export function syncResetBackend(): void {
+  safeFetch("/api/state/reset", { method: "POST" });
+}

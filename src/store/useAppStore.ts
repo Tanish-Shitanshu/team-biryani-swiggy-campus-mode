@@ -12,6 +12,13 @@ import { extractTopDishes, buildMessAlertsForDate } from "@/lib/domain/mess";
 import { computeTasteTribes } from "@/lib/domain/tribes";
 import { computeCappedEarn, getDailyEarnedCoins } from "@/lib/domain/coins";
 import { broadcastSync } from "@/lib/sim/broadcast";
+import {
+  syncCreatePool,
+  syncMessRating,
+  syncPlaceOrder,
+  syncResetBackend,
+  syncWallPost,
+} from "@/lib/api/sync";
 import { formatDateISO } from "@/lib/sim/clock";
 import { uid } from "@/lib/utils";
 import type {
@@ -292,6 +299,7 @@ export const useAppStore = create<AppState>()(
               : s
           ),
         }));
+        syncMessRating(studentId, dish, rating);
       },
 
       setMessMenu: (menu) => {
@@ -365,7 +373,10 @@ export const useAppStore = create<AppState>()(
         set((s) => ({
           pools: [pool, ...s.pools.filter((p) => p.id !== pool.id)],
         }));
-        if (broadcast) broadcastSync({ type: "POOL_CREATED", poolId: pool.id, payload: pool });
+        if (broadcast) {
+          broadcastSync({ type: "POOL_CREATED", poolId: pool.id, payload: pool });
+          syncCreatePool(pool);
+        }
       },
 
       updatePool: (pool, broadcast = true) => {
@@ -414,6 +425,7 @@ export const useAppStore = create<AppState>()(
       },
 
       placeOrder: (order, coinsUsed = 0) => {
+        syncPlaceOrder(order, coinsUsed);
         set((s) => ({
           orders: [order, ...s.orders],
           coinTxs:
@@ -574,7 +586,10 @@ export const useAppStore = create<AppState>()(
 
       addWallPost: (post, broadcast = true) => {
         set((s) => ({ wallPosts: [post, ...s.wallPosts] }));
-        if (broadcast) broadcastSync({ type: "WALL_POST_ADDED", payload: post });
+        if (broadcast) {
+          broadcastSync({ type: "WALL_POST_ADDED", payload: post });
+          syncWallPost(post);
+        }
       },
 
       toggleWallLike: (postId, studentId) => {
@@ -709,6 +724,7 @@ export const useAppStore = create<AppState>()(
       },
 
       resetDemoState: () => {
+        syncResetBackend();
         set({
           currentPersonaId: FEATURE_FLAGS.defaultPersonaId,
           students: INITIAL_STUDENTS,

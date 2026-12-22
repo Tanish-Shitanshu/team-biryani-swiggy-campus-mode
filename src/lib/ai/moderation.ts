@@ -13,7 +13,7 @@ export function moderateText(text: string): { allowed: boolean; reason?: string 
       };
     }
   }
-  if (/\b\d{10}\b/.test(text.replace(/[\s-]/g, ""))) {
+  if (/\b(?:\+91[\s-]?)?[6-9]\d{9}\b/.test(text) || /(?<!\d)[6-9]\d{9}(?!\d)/.test(text.replace(/[\s-]/g, ""))) {
     return {
       allowed: false,
       reason: "Phone numbers are blocked on the public Campus Wall for student safety.",

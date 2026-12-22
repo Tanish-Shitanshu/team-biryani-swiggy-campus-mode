@@ -160,6 +160,14 @@ export interface DeliveryPool {
   participants: PoolParticipant[];
   isMessEscape?: boolean;
   tribeName?: string;
+  settlement?: {
+    n: number;
+    mode: PoolMode;
+    riderCost: number;
+    surplus: number;
+    swiggyNetDelta: number;
+    formulaSummary: string;
+  };
 }
 
 export interface MessDayMenu {
@@ -313,6 +321,7 @@ export interface CoinTx {
   reason: string;
   formula: string;
   refType: "pool_mode_a" | "pool_mode_b" | "nudge_conversion" | "order_redeem" | "bonus";
+  refId?: string;
   ts: string;
 }
 

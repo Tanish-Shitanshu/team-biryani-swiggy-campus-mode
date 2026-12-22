@@ -25,3 +25,5 @@ pnpm-debug.log*
 coverage/
 .vercel/
 .tmp/
+data/
+*.tmp

@@ -24,6 +24,7 @@ import { buildMessAlertsForDate } from "@/lib/domain/mess";
 import { formatDateISO, formatTimeHHMM } from "@/lib/sim/clock";
 import { Button, Card, Chip, SwiggyWordmark, Tabs } from "@/components/ui/primitives";
 import { CampusProviders } from "@/components/ui/MobileShell";
+import { BackendInspector } from "@/components/judge/BackendInspector";
 import { cn, formatINR } from "@/lib/utils";
 
 const QUICK_ROUTES = [
@@ -200,6 +201,7 @@ function JudgeConsoleInner() {
             items={[
               { id: "controls", label: "Demo & Guided" },
               { id: "mcp", label: "MCP Trace", badge: traceEvents.length },
+              { id: "backend", label: "Backend & Data" },
               { id: "cfo", label: "CFO Sandbox" },
               { id: "partner", label: "Partner View" },
             ]}
@@ -465,6 +467,9 @@ function JudgeConsoleInner() {
               </Card>
             </div>
           )}
+
+          {/* TAB 2B: LIVE PERSISTENT BACKEND & REST API EXPLORER */}
+          {rightTab === "backend" && <BackendInspector />}
 
           {/* TAB 4: PARTNER DEMAND FORECAST */}
           {rightTab === "partner" && (
