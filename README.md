@@ -2,87 +2,107 @@
 
 # 🧡 TEAM BIRYANI — Swiggy Campus Mode
 
-### *45 million students live in sync. Swiggy still serves them one bike at a time.*
-**DeskEats for the Four College Years · Shiv Nadar University (SNU) · Swiggy Food for Thought Challenge 2.0**
+### *Students eat at the same times — but Swiggy still sends one bike per order.*
+**An Add-On Inside Swiggy for College Students · Shiv Nadar University (SNU) · Swiggy Food for Thought Challenge 2.0**
 
 [![Live Production App](https://img.shields.io/badge/Live_Demo-Vercel_Production-FC8019?style=for-the-badge&logo=vercel&logoColor=white)](https://team-biryani-swiggy-campus-mode.vercel.app)
 [![Judge Cockpit](https://img.shields.io/badge/Judge_Cockpit-CFO_Sandbox_%2B_MCP_Trace-111827?style=for-the-badge&logo=databricks&logoColor=FC8019)](https://team-biryani-swiggy-campus-mode.vercel.app/judge)
-[![Pitch Deck](https://img.shields.io/badge/Final_Deck-TEAM__BIRYANI__SNU.pdf-E11D48?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/deck/TEAM_BIRYANI_SNU.pdf)
 [![Tests](https://img.shields.io/badge/Tests-67%2F67_Passing-1BA672?style=for-the-badge&logo=vitest&logoColor=white)](#-verification--test-suite-6767-passing)
 [![API Routes](https://img.shields.io/badge/Server_APIs-36_Live_Routes-4F46E5?style=for-the-badge)](#%EF%B8%8F-full-stack-architecture--36-api-routes)
 [![MCP Tools](https://img.shields.io/badge/JSON--RPC_2.0-29_MCP_Tools-7C3AED?style=for-the-badge)](#real-json-rpc-20-mcp-endpoints)
 
-[**🚀 Launch Live App**](https://team-biryani-swiggy-campus-mode.vercel.app/app/home) · [**🎛️ Open Judge Cockpit**](https://team-biryani-swiggy-campus-mode.vercel.app/judge) · [**📑 Final Pitch Deck (SNU PDF)**](docs/deck/TEAM_BIRYANI_SNU.pdf) · [**🏗️ Architecture & SQL DDL**](docs/architecture/ARCHITECTURE.md)
+[**🚀 Launch Live App**](https://team-biryani-swiggy-campus-mode.vercel.app/app/home) · [**🎛️ Open Judge Cockpit**](https://team-biryani-swiggy-campus-mode.vercel.app/judge) · [**🏗️ Architecture & SQL DDL**](docs/architecture/ARCHITECTURE.md)
 
 <br/>
 
 <img src="docs/screenshots/home-desktop.png" alt="Swiggy Campus Mode — Desktop Home in Swiggy Ember Theme" width="100%" />
 
-*One verified tab inside Swiggy that turns campus timing into cheaper, social orders — **software only, ₹0 hardware, zero fleet overhaul**, built natively on **Swiggy MCP** across Food Delivery, Dineout, and Scenes.*
+*A tab inside the Swiggy app, only for verified students. It helps friends order together, plan group meals, and find good food through each other — **software only, ₹0 hardware, zero fleet overhaul**, built natively on **Swiggy MCP** across Food, Dineout, and Scenes.*
 
 </div>
 
 ---
 
-## 🎯 Campus Insight & The Swiggy Opportunity
+## 🎯 Campus Insight & Primary Research Validation
 
-Hostel gates, mess menus, and campus shuttles put India's college students on the exact same clock — yet food delivery still serves them one solo bike at a time.
+On campus, everyone orders at the exact same times — right after class, after a bad mess meal, or late at night. Yet every order still goes out alone. Students pay the full fee, riders wait at the hostel gate again and again, and Swiggy loses money on solo campus drops.
+
+### What We Found on Campus *(Primary Research — Shiv Nadar University)*
+
+| Validation Method | Key Finding | What It Proves |
+| :--- | :---: | :--- |
+| **Student Survey** | **5 in 10** | Students have skipped an order specifically because of the delivery fee |
+| **Concept Test** | **~1 in 2** | Would happily wait **5 minutes** to pay **₹18** instead of **₹40** |
+| **Hostel Gate Watch** | **6 in 10** | Evening delivery bikes arriving at the hostel gate carry **just one order** |
+| **Rider Interviews** | **Gate Wait** *(~8–12 min)* | Waiting at the hostel security desk for single handoffs is riders' biggest time loss |
+
+> **How Primary Research Changed Our Design:** *If the upfront delivery fee is what stops students from ordering, a coupon won't fix it. So our 5-minute pool **cuts the actual fee in cash first** (Mode A: Shared Bag), and **Campus Coins come second** (Mode B: Ride Along for private orders).*
 
 ### Market Context *(Secondary Research)*
+
 | Metric | Scale | Source |
 | :--- | :---: | :--- |
 | **Indian Higher-Education Students** | **45M** | AISHE 2023–24, Ministry of Education |
-| **Swiggy Student Rewards Footprint** | **3,500 campuses · 3L students** | Swiggy Press Release *(Aug 2025)* |
+| **Swiggy Student Rewards Footprint** | **3,500 campuses · 3 lakh students** | Swiggy Press Release *(Aug 2025)* |
 | **Swiggy Campus Streaks Reach** | **4,800+ campuses** | Swiggy *(2025)* |
-| **Swiggy DeskEats (Office Counterpart)** | **7,000+ tech parks** | Swiggy Press Release *(Aug 2025)* |
 
-> **The Structural Loophole:** Coupons and streaks reward students *one by one* — burning margin without fixing drop density. Nothing pools what students already do together.
+> **What's Missing Today:** Existing student offers help *one person at a time* — burning margin without fixing drop density. Nothing helps friends order together.
 
-### The Three-Sided Friction → Solved in One 5-Minute Window
+### The Four-Sided Friction → Solved in One 5-Minute Window
 
-| Stakeholder | Today *(Solo Campus Drops)* | With Swiggy Campus Mode *(N = 4, Shared Bag)* |
+| Stakeholder | Today *(4 Orders, 4 Solo Bikes)* | With Swiggy Campus Mode *(4 Orders, 1 Bike)* |
 | :--- | :--- | :--- |
-| **Students** | **₹40 fee** on an ₹89 bread omelette (**45% of the meal**) → high cart abandonment | **₹18 fee** (**-55%**) or **19/13 Campus Coins** back + 4-second SpeakPay checkout |
-| **Swiggy** | **-₹2/order** (`₹40` fee in vs `₹42` rider payout out; `-₹8` across 4 solo bikes) | **+₹2.30/pool** in Shared Bag (**+₹10.30** vs solo) or **+₹41.40/pool** in Ride Along |
-| **Riders** | **8–12 min** idle at hostel security gates per single-order handoff (`₹168` total payout) | **1 pickup → up to 6 drops** at the same gate (**-64% rider cost**: `₹168 → ₹60`) |
-| **Restaurants** | Fragmented solo tickets & empty weekday tables | Batched demand on mess-skip nights, bulk ClubSync orders & 20-student City Runs |
+| **Students** | **₹40 fee** on an ₹89 bread omelette (**45% of the meal**) → skipped orders | **₹18 fee** (**-55%**) or **19/13 Campus Coins** back + 4-second SpeakPay checkout |
+| **Swiggy** | **-₹2/order** (`₹40` fee in vs `₹42` rider cost; `-₹8` across 4 solo bikes) | **+₹2.30/pool** in Shared Bag (**+₹10.30** vs solo) or **+₹41.40/pool** in Ride Along |
+| **Riders** | **8–12 min** gate wait per solo handoff (`₹168` total payout across 4 bikes) | **1 pickup → up to 6 drops** at the same gate (**-64% rider cost**: `₹168 → ₹60`) |
+| **Restaurants** | Fragmented solo tickets & empty weekday tables | Batched demand on bad mess nights, bulk ClubSync orders & 20-student City Runs |
 
-### Why Swiggy Should Build This — The Lifetime Habit Ladder
+### Why Swiggy Should Build This
+
+Swiggy already owns the students, restaurants, riders, and MCP layer. Students start using **Swiggy Campus Mode** daily at 18 and stay loyal to Swiggy long after college:
 
 ```
-  [ NEW · AGE 18–22 ]               [ EXISTING · 22–27 ]            [ EXISTING · 27+ ]
-  Swiggy Campus Mode       ───▶      Swiggy DeskEats       ───▶       Swiggy One
-  Acquire at ₹5 / 5★ nudge           Office lunch density             Household loyalty
-  Retain spend via Campus Coins      7,000+ tech parks                Food · Instamart · Dineout
+  [ NEW · AGE 18–22 ]                         [ AFTER COLLEGE ]
+  Swiggy Campus Mode             ───▶            Swiggy One
+  Daily pooled habit · ₹5 nudge CAC           Long-term household loyalty
+  Campus Coins spent strictly in Swiggy       Food · Dineout · Instamart
 ```
 
 ---
 
-## 🧩 Proposed Solution — Three Integrated Pillars
+## 🧩 Proposed Solution — Three Pillars + Context Brain
 
 1. **Daily Habit — *Pool it, pay less***
-   - **5-Min Delivery Pool:** Runs silently *while the kitchen cooks* (zero anchor delay). Peers who love that kitchen receive one targeted ping (`relevance ≥ 0.45`, max 2/day) and ride the same delivery trip via **Mode A (Shared Bag)** or **Mode B (Ride Along)**.
-   - **SpeakPay:** Say or type Hinglish (`"bread omelette"`, `"2 anda paratha aur chai"`, `"order my usual biryani from Melrose"`) → Best 2 ranked campus picks → straight to UPI / PayPal checkout in 4 seconds. Works on **Day 1 with 0 Coins & 0 past orders**.
-   - **Mess Radar & Taste Tribes:** Upload the hostel mess chart (photo OCR / CSV / voice) → swipe 15 repeating dishes → deterministic k-means++ clustering (*Lauki-Skippers*, *Brinjal-Skippers*) → escape alerts sent **only** to students who dislike tonight's dish (`pSkip ≥ 0.60`).
-2. **Group Plans — *Plan in seconds, split fairly***
-   - **Prompt-to-Envelopes:** One Hinglish prompt (`"Biryani nahi, Italian, ₹2500, 4 very hungry, 2 veg"`) builds 4 budget-capped Meal Envelopes to unfold and vote on in 45 seconds.
-   - **Fixed-Budget Value-Aware Split:** Hard budget cap + itemized dish allocation + minimum-transfer Splitwise UPI deep links & QR codes.
-   - **Shuttle Outing AI + City Run of the Week:** Private per-head budgets → 3 complete Dineout + Movie / Swiggy Scenes timelines synced to outskirts campus shuttles with a **15-min return `"Leave Now"` alert**. At 20 student commits, **City Run** unlocks 35% off.
-3. **Social Layer — *Discovery from people you trust***
-   - **5★ Peer Reorder Cards:** `"Mohit rated this 5★"` turns into a 1-tap Campus Wall reorder card linked to a live pool. Rater earns `+5 Coins` only on real verified orders from distinct accounts (₹5 acquisition cost, server-guarded).
-   - **Vibe Squads (Improved VibeTable):** Vibe DNA quiz → Persona label → interest-matched Dineout groups (4–6 peers) with a strict **women-only safety toggle** and menu-derived automatic splits.
-   - **ClubSync:** Matches tech & non-tech college club events with food/beverage sponsors via verified student QR check-ins and instant GST invoices.
+   - **5-Min Delivery Pool:** Runs silently *while the kitchen cooks* (zero delay). Friends who love that kitchen get one targeted ping (`relevance ≥ 0.45`, max 2/day). Joining within 5 minutes splits the rider via **Mode A (Shared Bag)** or **Mode B (Ride Along)**.
+   - **SpeakPay:** Say or type Hinglish (`"bread omelette"`, `"2 anda paratha aur chai"`, `"order my usual biryani from Melrose"`) → Best 2 ranked campus picks → straight to Razorpay UPI / PayPal checkout in 4 seconds. Works on **Day 1 with 0 Coins & 0 past orders**.
+   - **Mess Radar & Taste Tribes:** Snap one photo or upload the hostel mess chart → swipe 15 repeating dishes → deterministic k-means++ clustering (*Lauki-Skippers*, *Brinjal-Skippers*) → escape alerts sent **only** to students who hate tonight's dish (`pSkip ≥ 0.60`).
+2. **Group Plans — *Plan group meals, split fairly***
+   - **Prompt-to-Envelopes:** Type `"Biryani nahi, Italian, ₹2,500, 4 very hungry, 2 veg"` → Swiggy MCP generates 4 budget-capped meal packs to unfold and vote on in 30 seconds.
+   - **Fixed-Budget Value-Aware Split:** Hard budget cap + itemized dish allocation + minimum-transfer Splitwise UPI links & QR codes — zero chasing friends for money.
+   - **Shuttle Outing AI + City Run of the Week:** Private hidden per-head budgets → 3 complete Dineout + Movie / Swiggy Scenes timelines synced to campus shuttles with a **6:15 PM `"Leave Now"` alert**. At 20 student commits, **City Run** unlocks 35% off.
+3. **Social Layer — *Find food through friends***
+   - **5★ Peer Reorder Cards:** `"Mohit rated this 5★"` becomes a 1-tap Campus Wall reorder card linked to a live pool. Rater earns `+5 Coins` only when a distinct peer actually places a real order (`₹5` acquisition cost, server-guarded).
+   - **Vibe Squads:** Group dinners with campus peers who share your food vibe and interests — complete with a strict **women-only safety toggle** and automatic splits.
+   - **ClubSync:** Matches tech & cultural college club events with food/beverage sponsors via verified student QR check-ins and clean GST invoices.
 
-### A Student's Whole Day, Live in the App
+### Smart Picks Under Everything *(Context Brain)*
+Inspired by **Netflix's first-day taste quiz** and **Starbucks Deep Brew**, every screen adapts dynamically across five campus signals:
+- **Taste quiz on day one** *(dietary rules, spice/protein tags, mess dislikes)*
+- **Local and regional dishes** *(campus favorites & nearby specialties)*
+- **Weather awareness** *(e.g. something warm in winter or rainy-evening combos)*
+- **Local festivals and campus events** *(hackathons, fests, cultural nights)*
+- **Time of day & exam week** *(late-night study fuel, curfew-safe drops)*
+
+### A Normal College Day, Working Live in Our App
 
 | Time | Module | Real Campus Flow *(Try It Live on `/judge`)* |
 | :---: | :--- | :--- |
-| **8:05 AM** | **SpeakPay** | Tanish (0 Coins, first-time user) says `"bread omelette"` → 2 ranked picks → straight to UPI Pay in 4s |
-| **9:00 AM** | **Mess Radar** | Riya marked *Lauki* as Skip → gets tonight's escape alert & pool; Tanish loves Lauki → gets **zero spam** |
-| **5:55 PM** | **Delivery Pool** | Mohit orders Melrose Biryani → pings 8 high-affinity peers → at 4 joiners fee drops `₹40 → ₹18` |
-| **7:30 PM** | **Party Envelopes** | `"Italian, ₹2,500, 4 hungry, 2 veg"` → 4 capped packs → live group vote → value-aware UPI split |
-| **Saturday** | **Shuttle Outing** | Sukhraj's squad syncs Dineout + Movie/Scenes to the 7:00 PM shuttle + `"Leave Now"` alert at 6:15 PM |
-| **Anytime** | **Campus Wall & Clubs** | 5★ reorder card converts peers at ₹5 CAC; Coding Club unlocks sponsored hackathon meals via QR |
+| **8:05 AM** | **SpeakPay** | Tanish (0 Coins, new user) says `"bread omelette"` → 2 ranked picks → pays by UPI in 4s |
+| **9:00 AM** | **Mess Radar** | Riya hates *Lauki* → gets tonight's escape alert & pool; Tanish loves Lauki → **zero spam** |
+| **5:55 PM** | **Delivery Pool** | Mohit orders Melrose Biryani → 8 fans pinged → at 4 joiners fee drops **`₹40 → ₹18`** |
+| **7:30 PM** | **Party Envelopes** | `"Italian, ₹2,500, 4 hungry, 2 veg"` → 4 capped packs → live group vote → itemized UPI split |
+| **Saturday** | **Shuttle Outing** | Food + Movie/Scenes timed to the 7 PM shuttle + 6:15 PM alert; 20 students unlock 35% off |
+| **Anytime** | **Campus Wall & Clubs** | 5★ review becomes a 1-tap reorder card (`₹5` CAC); Coding Club unlocks sponsored meals + GST |
 
 ---
 
@@ -203,7 +223,7 @@ Split-screen evaluator console pairing a live interactive mobile app with a **7-
   <tr>
     <td width="33%" align="center">
       <img src="docs/screenshots/vibe.png" alt="Vibe Squads Persona Matching" width="260" />
-      <br/><sub><b>Vibe Squads (Improved VibeTable)</b><br/>Vibe DNA quiz → Persona label → like-minded Dineout dinner groups with women-only safety toggle & auto-split</sub>
+      <br/><sub><b>Vibe Squads</b><br/>Vibe DNA quiz → Persona label → like-minded Dineout dinner groups with women-only safety toggle & auto-split</sub>
     </td>
     <td width="33%" align="center">
       <img src="docs/screenshots/community.png" alt="Verified Campus Wall" width="260" />
@@ -220,21 +240,21 @@ Split-screen evaluator console pairing a live interactive mobile app with a **7-
 
 ## 📊 Business Impact & Surplus-Derived Unit Economics
 
-> **Core Financial Thesis:** *Pooling turns a loss-making campus order into margin — even if every single Coin is redeemed.*
+> **Core Financial Thesis:** *When students pool, campus orders make money — even if every single Coin gets spent.*
 
-### Exact Pooling Formulas *(Verified in `src/lib/domain/economics.ts`)*
-- **Solo Baseline:** `₹40` student fee vs `₹42` rider payout → **`-₹2.00` delivery margin per solo order** (`-₹2 × N` solo counterfactual).
-- **Mode A — Shared Bag** *(1 combined bag, 1 pickup, 1 drop — rider cost `+₹6` per extra meal)*:
+### Cost Model *(Verified in `src/lib/domain/economics.ts`)*
+- **Solo Baseline:** `₹40` delivery fee vs `₹42` rider payout → **`-₹2.00` loss per solo order** (`-₹2 × N` solo counterfactual).
+- **Mode A — Shared Bag** *(1 combined bag, 1 pickup, 1 gate drop — `+₹6` rider cost per extra meal)*:
   - `RiderCost(N) = ₹42 + (N - 1) × ₹6` *(drops from `₹42/order` solo → **`₹15/order` at N=4** → **`₹12/order` at N=6**)*
   - `PerPersonFee(N) = ceil((₹40 + (N - 1) × ₹10) / N)` + pro-rata restaurant coupon share
   - `AnchorBonusCoins = min(40, round(0.10 × (N × ₹42 - RiderCost(N))))`
-- **Mode B — Ride Along** *(Separate private bills, same rider trip — rider cost `+₹12` per extra drop)*:
+- **Mode B — Ride Along** *(Separate private bills, same rider trip — `+₹12` rider cost per extra drop)*:
   - `RiderCost(N) = ₹42 + (N - 1) × ₹12` *(drops from `₹42/order` solo → **`₹17/order` at N=6**)*
-  - `Surplus(N) = (N - 1) × (₹42 - ₹12)` → **65%** credited as locked **Swiggy Campus Coins** (weighted `1.5×` Anchor / `1.0×` Joiner), **35%** retained by Swiggy.
+  - `Surplus(N) = (N - 1) × (₹42 - ₹12)` → **65%** credited as locked **Swiggy Campus Coins** (`1.5×` Anchor / `1.0×` Joiner), **35%** retained by Swiggy.
 
-### Verified Per-Pool P&L Table (`N = 2..6`, 70% Expected Coin Redemption)
+### Verified Per-Pool P&L Table (`N = 2..6`, Assumes 70% Coin Redemption)
 
-| Pool Size (`N`) | Rider Cost / Order *(Shared / Ride)* | Mode A: Fee / Student *(Cash Saved)* | Mode B: Anchor / Joiner Coins | Mode A: Swiggy Margin *(vs Solo)* | Mode B: Swiggy Margin *(vs Solo)* |
+| Pool Size (`N`) | Rider Cost / Order *(Shared / Ride)* | Mode A: Fee / Student *(Cash Saved)* | Mode B: Anchor / Joiner Coins | Mode A: Swiggy Profit *(vs Solo)* | Mode B: Swiggy Profit *(vs Solo)* |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **N = 2** | `₹24 / ₹27` *(vs ₹42)* | `₹25` *(save ₹15)* | `11 / 8 Coins` | `-₹0.80` (**+₹3.20**) | `+₹12.70` (**+₹16.70**) |
 | **N = 3** | `₹18 / ₹22` *(vs ₹42)* | `₹20` *(save ₹20)* | `17 / 11 Coins` | `+₹1.10` (**+₹7.10**) | `+₹26.70` (**+₹32.70**) |
@@ -242,52 +262,52 @@ Split-screen evaluator console pairing a live interactive mobile app with a **7-
 | **N = 5** | `₹13.2 / ₹18` *(vs ₹42)* | `₹16` *(save ₹24)* | `21 / 14 Coins` | `+₹4.20` (**+₹14.20**) | `+₹56.10` (**+₹66.10**) |
 | **N = 6** | **`₹12 / ₹17`** *(vs ₹42)* | **`₹15`** *(save ₹25)* | `22 / 15 Coins` | `+₹5.40` (**+₹17.40**) | `+₹70.10` (**+₹82.10**) |
 
-> **Unit-Tested Invariant:** Both Mode A and Mode B strictly beat solo P&L for **every `N = 2..6`**, even at a stress-tested **100% Coin redemption rate** (`tests/unit/economics.test.ts`).
+> **Unit-Tested Invariant:** Even at **100% Coin redemption**, both Mode A and Mode B strictly beat solo delivery P&L for every `N = 2..6` (`tests/unit/economics.test.ts`).
 
-### 500-Campus Illustrative Scale Model *(Every Input Is a Live Slider in `/judge` CFO Sandbox)*
+### 500-Campus Illustrative Scale Model *(Every Number Is Adjustable Live in `/judge` CFO Sandbox)*
 
-| Annual Metric *(8.5 Active Academic Months / Year)* | Illustrative Output | Underlying Assumptions |
+| Annual Metric *(8.5 Active College Months / Year)* | Illustrative Output | Underlying Assumptions |
 | :--- | :---: | :--- |
-| **Annual Gross Order Value (GOV)** | **₹391.2 Cr** | 500 campuses × 2,200 students × 30% adoption × 6 orders/mo × ₹185 AOV + 35% Dineout lift |
-| **Net Annual Contribution** | **₹88.1 Cr** | **+₹22.35 margin swing per pooled order** · **₹0 hardware CapEx** |
+| **Annual Food & Dineout GOV** | **₹391.2 Cr** | 500 campuses × 2,200 students × 30% adoption × 6 orders/mo × ₹185 AOV + 35% Dineout lift |
+| **Annual Net Contribution for Swiggy** | **₹88.1 Cr** | **+₹22.35 margin swing per pooled order** · **₹0 hardware CapEx** |
 | **Annual Rider Cost Saved** | **₹21.02 Cr** | 50% pooled order share at average pool size `N = 4` |
-| **Locked In-App Coin Liability** | **₹4.73 Cr** | 70% expected redemption, spent strictly on Swiggy Food, Dineout & Instamart |
-| **Organic Incremental Order CAC** | **₹5 / order** | Earned via 5★ Peer Reorder Cards only when a distinct peer completes a real order |
+| **Locked In-App Coin Liability** | **₹4.73 Cr** | 70% expected redemption, spent strictly on Swiggy |
+| **Cost of an Order from a 5★ Card** | **₹5 / order** | Earned only when a distinct peer places a real verified order |
 
 ---
 
 ## 🚀 Phased Execution Plan, Pilot Scorecard & Risk Controls
 
-*No lockers, no student runners, and no restaurant POS changes in v1 — everything ships on Swiggy's existing Student Rewards ID check, Swiggy MCP tools, and UPI checkout.*
+*Nothing physical to build: no lockers, no student delivery staff, no changes at restaurants. Runs strictly on what Swiggy already has — Student ID checks, Swiggy MCP, and UPI checkout.*
 
 ### 3-Phase Stage-Gated Rollout
 
 | Phase | Horizon & Footprint | Scope & Gate Criteria |
 | :--- | :--- | :--- |
-| **Phase 1 · Pilot** | **Weeks 1–4 · 5 Campuses** | Dense hostels & outskirts colleges seeded via **Swiggy Campus Catalysts**. Launch SpeakPay, 5-Min Delivery Pools, Mess Radar & Prompt-to-Envelopes. |
-| **Stage Gate** | **End of Week 4** | Scale **only** if: **Pool fill ≥ 55%** · **Delivery margin strictly above solo** · **Notification mute rate < 5%**. |
-| **Phase 2 · Scale** | **Months 2–5 · Top 200 Campuses** | Roll out Shuttle Outings, City Runs, Vibe Squads, ClubSync sponsors & paid Envelope placements for local kitchens. |
-| **Phase 3 · National** | **Months 6–12 · 3,500+ Campuses** | Expand to all Student Rewards campuses, enable Campus Coins on Instamart, multi-day trip ledgers, kitchen prep-sync & graduation funnel into **DeskEats**. |
+| **Phase 1 · Pilot** | **Weeks 1–4 · 5 Campuses** | Colleges with dense hostels, launched with **Swiggy Campus Catalysts**. Start with Pools, SpeakPay, Mess Radar & Envelopes. |
+| **Stage Gate** | **End of Week 4** | Move on **only if**: **55%+ pools fill** · **Profit beats solo** · **Under 5% mute alerts**. |
+| **Phase 2 · Scale** | **Months 2–5 · Top 200 Campuses** | Add Shuttle Outings, City Runs, Vibe Squads, ClubSync sponsors & paid meal-pack slots for restaurants. |
+| **Phase 3 · National** | **Months 6–12 · 3,500+ Campuses** | Every Student Rewards campus, Coins usable on Instamart, multi-day trip budgets & seamless long-term retention on **Swiggy One** after college. |
 
 ### Pilot Investment & 4-Week Scorecard
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <b>4-Week Pilot Scorecard Targets</b>
+      <b>4-Week Pilot Targets</b>
       <ul>
-        <li><b>Pool fill rate (2+ students in window):</b> <code>≥ 55%</code></li>
-        <li><b>Orders per active student / month:</b> <code>+35–50%</code></li>
-        <li><b>Mess Radar alert click-through:</b> <code>≥ 18%</code></li>
-        <li><b>Campus Coin redemption:</b> <code>65–75%</code></li>
-        <li><b>Notification mute rate:</b> <code>&lt; 5%</code></li>
+        <li><b>Pools with 2+ students:</b> <code>≥ 55%</code></li>
+        <li><b>More orders per student / month:</b> <code>+35–50%</code></li>
+        <li><b>Students who tap the mess alert:</b> <code>≥ 18%</code></li>
+        <li><b>Coins that actually get used:</b> <code>65–75%</code></li>
+        <li><b>Students who mute our alerts:</b> <code>&lt; 5%</code></li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <b>What the Pilot Needs: ₹14–18 L Total</b>
       <ul>
         <li><b>6 engineers, 1 PM, 1 designer</b> for a 6-week MVP sprint</li>
-        <li><b>₹3–4 L</b> seed liquidity · <b>₹0 hardware</b></li>
+        <li><b>₹3–4 L</b> to fund the first Coins · <b>₹0 hardware cost</b></li>
         <li>Reuses existing <b>Student Rewards ID</b> verification</li>
         <li>Reuses existing <b>Swiggy MCP</b> (Food, Dineout, Scenes)</li>
         <li>Reuses existing <b>cart, UPI intent & Campus Catalysts</b></li>
@@ -296,14 +316,14 @@ Split-screen evaluator console pairing a live interactive mobile app with a **7-
   </tr>
 </table>
 
-### Built-In Risk Mitigations *(Enforced Directly in Code)*
+### Built-In Risk Controls *(Enforced Directly in Code)*
 
 | Risk | How Swiggy Campus Mode Handles It |
 | :--- | :--- |
-| **Pools don't fill** | Pilot only dense hostels. The 5-minute window runs *while the kitchen cooks* — zero joiners simply executes as a normal solo delivery with **zero delay**. |
-| **Notification fatigue** | Opt-in only, 5-factor relevance score `≥ 0.45`, strict **max 2 pings/day**, and quiet hours (`23:00–07:00`). |
-| **Coin liability & farming** | Hard **40 Coins/day** earn cap, **20% max bill** redemption cap, and server-side guards ensuring 5★ nudge Coins are credited only on real orders from distinct accounts. |
-| **Student safety & privacy** | Verified college IDs, private per-head budgets never exposed to peers, women-only Vibe Squad safety toggle, and PII/phone-blocking Campus Wall moderation (`422`). |
+| **Pools don't fill** | Start in crowded hostels. The 5-minute window runs *while the kitchen cooks* — if no one joins, the order goes out normally with **zero delay**. |
+| **Too many notifications** | Opt-in only, 5-factor relevance score `≥ 0.45`, strict **max 2 pings/day**, none late at night (`23:00–07:00`). |
+| **People gaming Coins** | Hard **40 Coins/day** cap, **20% max off a bill**, and server-side guards crediting nudge rewards only from real, separate accounts. |
+| **Safety & privacy** | Verified college IDs only, hidden private budgets, names shown to friends only, strict women-only Vibe toggle & PII-blocking moderated Wall (`422`). |
 
 ---
 
@@ -406,7 +426,7 @@ npm run doctor   # Inspect environment, DB readiness & optional GEMINI / Swiggy 
 
 ## ✅ Verification & Test Suite (67/67 Passing)
 
-`npm run verify` enforces strict TypeScript (`tsc --noEmit`), **67 automated tests across 7 suites** *(expanded from the deck's 60-test snapshot with 7 additional server-side money & split integrity tests)*, and a clean Next.js 15 production build:
+`npm run verify` enforces strict TypeScript (`tsc --noEmit`), **67 automated tests across 7 suites**, and a clean Next.js 15 production build:
 
 | Test Suite | Tests | Coverage |
 | :--- | :---: | :--- |
@@ -421,11 +441,10 @@ npm run doctor   # Inspect environment, DB readiness & optional GEMINI / Swiggy 
 
 ---
 
-## 📦 Clean Submission Repository Map
+## 📦 Clean Repository Map
 
 | Path | Description |
 | :--- | :--- |
-| [`docs/deck/TEAM_BIRYANI_SNU.pdf`](docs/deck/TEAM_BIRYANI_SNU.pdf) | **Final 5-Slide Executive Pitch Deck (PDF)** — Campus Insight, Solution, Live App Journey, Unit Economics & 4-Week Pilot Plan |
 | [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) | **System Architecture Overview** — Component diagram, all 36 API contracts & security hardening |
 | [`docs/architecture/schema.sql`](docs/architecture/schema.sql) | **Production PostgreSQL DDL** — Normalized relational schema for Swiggy-scale deployment |
 | [`docs/screenshots/`](docs/screenshots/) | **19 Live Production Screenshots** — Desktop (Ember, Neon, Genie Bot, Judge Cockpit) + Mobile PWA |
@@ -443,7 +462,7 @@ Built for **Swiggy Food for Thought Challenge 2.0**:
 | **Tanish Shitanshu** *(Team Lead)* | SpeakPay, Mess Radar & Taste Tribes, Prompt-to-Envelopes, Campus Wall, Full-Stack MCP Architecture & Live Production Deployment |
 | **Sai Mohit Kotta** | 5-Min Delivery Pool, 5★ Peer Reorder Nudges, Closed-Loop Campus Coins & Split Ledger |
 | **Sukhraj Singh Nandhra** | Shuttle Outing AI, City Run of the Week, Value-Aware Splits, Pro-Rata Pool Settlement & Server-Side Financial Guards (PR #1) |
-| **Trishay Kaul** | Context Brain (Taste DNA, Weather, Exam Week & Campus Personalization) |
+| **Trishay Kaul** | Context Brain (Taste DNA, Regional Dishes, Weather, Festivals & Exam Week) |
 
 ---
 
