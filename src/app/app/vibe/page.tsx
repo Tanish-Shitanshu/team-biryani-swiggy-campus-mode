@@ -8,6 +8,7 @@ import { deriveVibePersonaLabel, findTopVibeMatches, formVibeGroups } from "@/li
 import { computeSplitLedger } from "@/lib/domain/split";
 import { callMcpTool } from "@/lib/mcp/client";
 import { Button, Card, Chip, WhyChip, Avatar, Tabs } from "@/components/ui/primitives";
+import { FloatingFoodStickers } from "@/components/ui/FoodArtwork";
 import { cn, uid } from "@/lib/utils";
 import restaurantsData from "@/data/seed/restaurants.json";
 import type { Restaurant, Student } from "@/lib/domain/types";
@@ -137,23 +138,24 @@ export default function VibePage() {
         ]}
       />
 
-      {/* Persona Card */}
-      <Card className="p-3.5 bg-gradient-to-br from-[#1B1E24] to-[#312E81] text-white border-[#1B1E24]">
-        <div className="flex items-center justify-between">
+      {/* Animated Persona Hero Card */}
+      <div className="relative rounded-3xl p-4 bg-hero-indigo shimmer-card text-white shadow-[0_12px_28px_rgba(80,70,229,0.3)]">
+        <FloatingFoodStickers emojis={["🧋", "🧇", "✨"]} />
+        <div className="relative z-10 flex items-center justify-between gap-2">
           <div>
-            <div className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74] flex items-center gap-1">
+            <div className="text-[10px] font-black uppercase tracking-wider text-[#FDE68A] flex items-center gap-1">
               <Sparkles className="w-3 h-3" /> {me.firstName}&apos;s Vibe Persona
             </div>
-            <div className="text-base font-black mt-0.5">{personaLabel}</div>
-            <div className="text-[10.5px] text-white/75 mt-1">
+            <div className="text-base font-black mt-0.5 leading-snug">{personaLabel}</div>
+            <div className="text-[10.5px] text-white/85 mt-1 font-semibold">
               {me.vibeDNA.interests.join(" · ")}
             </div>
           </div>
-          <Button variant="secondary" size="sm" onClick={() => setSubTab(subTab === "quiz" ? "matches" : "quiz")}>
+          <Button variant="secondary" size="sm" className="shrink-0" onClick={() => setSubTab(subTab === "quiz" ? "matches" : "quiz")}>
             {subTab === "quiz" ? "View Matches" : "Edit Quiz"}
           </Button>
         </div>
-      </Card>
+      </div>
 
       {subTab === "quiz" && (
         <Card className="p-3.5 space-y-3">

@@ -110,21 +110,21 @@ export function MobileShell({
   ];
 
   const shellContent = (
-    <div className={cn("bg-[#F5F6F8] flex flex-col relative w-full", embedded ? "h-full overflow-hidden" : "min-h-screen")}>
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-[#E9E9EB] px-3 py-2 flex items-center justify-between gap-1.5 w-full min-w-0">
+    <div className={cn("bg-campus-canvas flex flex-col relative w-full", embedded ? "h-full overflow-hidden" : "min-h-screen")}>
+      {/* Sticky Frosted Header */}
+      <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-[#FFDAB8] px-3 py-2 flex items-center justify-between gap-1.5 w-full min-w-0 shadow-[0_2px_12px_rgba(252,128,25,0.06)]">
         <Link href="/app/home" className="shrink-0">
           <SwiggyWordmark compact />
         </Link>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-[#F5F6F8] text-[10px] font-bold text-[#3D4152] border border-[#E9E9EB]">
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFF1E3] text-[10px] font-extrabold text-[#D95F00] border border-[#FFD1A6]">
             {formatTimeHHMM(clockIso)}
           </span>
           <select
             aria-label="Switch demo persona"
             value={me.id}
             onChange={(e) => setPersona(e.target.value)}
-            className="text-[10.5px] font-bold bg-[#FFF5EC] text-[#E46F0E] border border-[#FFD8B5] rounded-full px-2 py-1 outline-none cursor-pointer"
+            className="text-[10.5px] font-extrabold bg-gradient-to-r from-[#FFF3E6] to-[#FFE7CF] text-[#D95F00] border border-[#FFC994] rounded-full px-2 py-1 outline-none cursor-pointer"
           >
             {named.map((s) => (
               <option key={s.id} value={s.id}>
@@ -134,17 +134,17 @@ export function MobileShell({
           </select>
           <Link
             href="/app/notifications"
-            className="relative p-1.5 rounded-full bg-[#F5F6F8] hover:bg-[#E9E9EB] transition"
+            className="relative p-1.5 rounded-full bg-[#FFF3E6] hover:bg-[#FFE3C7] border border-[#FFDAB8] transition"
             aria-label="Notifications"
           >
-            <Bell className="w-4 h-4 text-[#1B1E24]" />
+            <Bell className="w-4 h-4 text-[#17181E]" />
             {unread > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#E23744] text-white text-[9px] font-black flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#E23744] text-white text-[9px] font-black flex items-center justify-center animate-bounce">
                 {unread > 9 ? "9+" : unread}
               </span>
             )}
           </Link>
-          <Link href="/app/onboarding" aria-label="Taste & Vibe Profile">
+          <Link href="/app/onboarding" aria-label="Taste & Vibe Profile" className="ring-2 ring-[#FFD1A6] rounded-full">
             <Avatar initials={me.initials} color={me.avatarColor} size="sm" />
           </Link>
         </div>
@@ -155,17 +155,17 @@ export function MobileShell({
         {children}
       </main>
 
-      {/* Floating SpeakPay Mic FAB */}
+      {/* Floating SpeakPay Mic FAB with Live Glow Pulse */}
       <Link
         href="/app/speakpay"
         aria-label="Open SpeakPay Voice Checkout"
-        className="absolute bottom-[74px] right-4 z-40 w-13 h-13 rounded-full bg-[#FC8019] hover:bg-[#E46F0E] text-white shadow-[0_6px_18px_rgba(252,128,25,0.45)] flex items-center justify-center transition-transform active:scale-95"
+        className="absolute bottom-[78px] right-4 z-40 w-13 h-13 rounded-full bg-gradient-to-br from-[#FC8019] to-[#FF5E1A] text-white animate-glow-pulse flex items-center justify-center transition-transform active:scale-95 border-2 border-white/80"
       >
         <Mic className="w-6 h-6" />
       </Link>
 
-      {/* Bottom Tab Bar */}
-      <nav className="sticky bottom-0 z-30 bg-white border-t border-[#E9E9EB] px-2 py-1.5 flex items-center justify-around">
+      {/* Frosted Bottom Tab Dock */}
+      <nav className="sticky bottom-0 z-30 bg-white/92 backdrop-blur-xl border-t border-[#FFDAB8] px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(252,128,25,0.06)]">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -174,12 +174,14 @@ export function MobileShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition",
-                active ? "text-[#FC8019]" : "text-[#686B78] hover:text-[#1B1E24]"
+                "relative flex flex-col items-center gap-0.5 px-3.5 py-1 rounded-2xl transition-all",
+                active
+                  ? "text-[#FC8019] bg-[#FFF1E3]"
+                  : "text-[#686B78] hover:text-[#17181E]"
               )}
             >
-              <Icon className="w-5 h-5" strokeWidth={active ? 2.5 : 2} />
-              <span className="text-[10px] font-bold">{item.label}</span>
+              <Icon className="w-5 h-5" strokeWidth={active ? 2.6 : 2} />
+              <span className="text-[10px] font-extrabold">{item.label}</span>
             </Link>
           );
         })}
@@ -198,7 +200,7 @@ export function MobileShell({
 
   return (
     <CampusProviders>
-      <div className="min-h-screen bg-gradient-to-br from-[#F1F3F6] via-[#F5F6F8] to-[#FFF5EC] flex flex-col items-center justify-start lg:py-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#FFEBD9] via-[#FFF4E8] to-[#EFE8FF] flex flex-col items-center justify-start lg:py-6">
         {/* Desktop Top Utility Strip */}
         <div className="hidden lg:flex items-center justify-between w-full max-w-[430px] mb-3 px-1">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1B1E24]">

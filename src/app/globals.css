@@ -3,22 +3,25 @@
 @theme inline {
   --color-swiggy: #FC8019;
   --color-swiggy-dark: #E46F0E;
-  --color-swiggy-soft: #FFF5EC;
-  --color-swiggy-border: #FFD8B5;
-  --color-ink: #1B1E24;
-  --color-ink-mid: #3D4152;
+  --color-swiggy-hot: #FF5E1A;
+  --color-swiggy-soft: #FFF4E8;
+  --color-swiggy-border: #FFD3AA;
+  --color-ink: #17181E;
+  --color-ink-mid: #3A3D4D;
   --color-muted: #686B78;
-  --color-line: #E9E9EB;
-  --color-canvas: #F5F6F8;
+  --color-line: #EFE1D3;
+  --color-canvas: #FFF7F0;
   --color-surface: #FFFFFF;
   --color-success: #1BA672;
-  --color-success-soft: #E9F9F1;
-  --color-indigo: #4F46E5;
-  --color-indigo-soft: #EEF2FF;
+  --color-success-soft: #E6FAF1;
+  --color-indigo: #5046E5;
+  --color-indigo-soft: #EEF0FF;
+  --color-berry: #E11D48;
+  --color-berry-soft: #FFF0F3;
   --color-danger: #E23744;
   --color-danger-soft: #FEF2F2;
   --color-amber: #F59E0B;
-  --color-amber-soft: #FFFBEB;
+  --color-amber-soft: #FFF9E6;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -42,6 +45,153 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ===== Warm Swiggy x Gen Z Surfaces ===== */
+.bg-campus-canvas {
+  background-color: #FFF7F0;
+  background-image:
+    radial-gradient(at 8% 4%, rgba(252, 128, 25, 0.14) 0px, transparent 42%),
+    radial-gradient(at 94% 16%, rgba(80, 70, 229, 0.08) 0px, transparent 36%),
+    radial-gradient(at 82% 84%, rgba(27, 166, 114, 0.08) 0px, transparent 38%),
+    radial-gradient(at 14% 88%, rgba(255, 94, 26, 0.10) 0px, transparent 42%),
+    radial-gradient(rgba(252, 128, 25, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+}
+
+.bg-hero-swiggy {
+  background: linear-gradient(120deg, #FC8019 0%, #FF5E1A 45%, #FF8E2B 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 7s ease infinite;
+}
+
+.bg-hero-midnight {
+  background: linear-gradient(135deg, #12131A 0%, #1F2233 52%, #2B1F2E 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+.bg-hero-indigo {
+  background: linear-gradient(125deg, #4338CA 0%, #6D28D9 52%, #EC4899 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 9s ease infinite;
+}
+
+.bg-hero-mint {
+  background: linear-gradient(125deg, #0E8F60 0%, #1BA672 52%, #0EA5E9 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 9s ease infinite;
+}
+
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 68%
+  );
+  animation: shimmer-sweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sticker-shadow {
+  filter: drop-shadow(0 6px 10px rgba(23, 24, 30, 0.18));
+}
+
+/* ===== Dynamic Motion Keyframes ===== */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer-sweep {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-7px) rotate(5deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(6deg); }
+  50% { transform: translateY(-6px) rotate(-5deg); }
+}
+
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.8); opacity: 0.75; }
+  80%, 100% { transform: scale(2.15); opacity: 0; }
+}
+
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(252, 128, 25, 0.45), 0 0 0 0 rgba(252, 128, 25, 0.45); }
+  50% { box-shadow: 0 8px 24px rgba(252, 128, 25, 0.6), 0 0 0 8px rgba(252, 128, 25, 0); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+.animate-float-slow { animation: float-slow 3.6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 4.2s ease-in-out infinite 0.7s; }
+.animate-float-bob { animation: float-bob 2.9s ease-in-out infinite; }
+.animate-marquee { animation: marquee-scroll 20s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.animate-radar { animation: radar-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-glow-pulse { animation: glow-pulse 2.4s ease-in-out infinite; }
+.animate-pop-in { animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-wave-1 { animation: wave-bar 0.9s ease-in-out infinite; }
+.animate-wave-2 { animation: wave-bar 0.9s ease-in-out infinite 0.18s; }
+.animate-wave-3 { animation: wave-bar 0.9s ease-in-out infinite 0.34s; }
+.animate-wave-4 { animation: wave-bar 0.9s ease-in-out infinite 0.5s; }
+.animate-wave-5 { animation: wave-bar 0.9s ease-in-out infinite 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-hero-swiggy,
+  .bg-hero-midnight,
+  .bg-hero-indigo,
+  .bg-hero-mint,
+  .shimmer-card::after,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-bob,
+  .animate-marquee,
+  .animate-radar,
+  .animate-glow-pulse,
+  .animate-pop-in,
+  .animate-wave-1,
+  .animate-wave-2,
+  .animate-wave-3,
+  .animate-wave-4,
+  .animate-wave-5 {
+    animation: none !important;
+  }
 }
 
 @media print {

@@ -9,6 +9,7 @@ import { callMcpTool } from "@/lib/mcp/client";
 import { pickWinningEnvelope } from "@/lib/domain/envelopes";
 import { computeSplitLedger } from "@/lib/domain/split";
 import { Button, Card, Chip, WhyChip, VegBadge } from "@/components/ui/primitives";
+import { FoodArtwork, FloatingFoodStickers } from "@/components/ui/FoodArtwork";
 import { cn, formatINR, uid } from "@/lib/utils";
 import type { Envelope } from "@/lib/domain/types";
 
@@ -97,21 +98,48 @@ export default function EnvelopesPage() {
         </div>
       </div>
 
-      <Card className="p-3 space-y-2.5 bg-gradient-to-br from-[#FFF5EC] to-white border-[#FFD8B5]">
-        <label className="text-[10.5px] font-black uppercase tracking-wider text-[#E46F0E]">
+      <div className="relative rounded-3xl bg-hero-indigo shimmer-card p-3.5 text-white shadow-[0_10px_24px_rgba(80,70,229,0.28)] space-y-2.5">
+        <FloatingFoodStickers emojis={["🍕", "🍝", "🥤"]} />
+        <label className="relative z-10 text-[10px] font-black uppercase tracking-wider text-white/90 block">
           Describe Your Party (Hinglish works!)
         </label>
         <textarea
           rows={2}
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          className="w-full p-2.5 rounded-xl border border-[#FFD8B5] bg-white text-xs font-semibold text-[#1B1E24] outline-none focus:border-[#FC8019]"
+          className="relative z-10 w-full p-2.5 rounded-xl border border-white/25 bg-white/95 text-xs font-bold text-[#17181E] outline-none focus:ring-2 focus:ring-[#FDBA74]"
         />
-        <Button variant="primary" size="md" className="w-full" onClick={handleBuild} disabled={loading}>
+        <Button variant="primary" size="md" className="relative z-10 w-full" onClick={handleBuild} disabled={loading}>
           <Sparkles className="w-4 h-4" />
           {loading ? "Optimizing via Swiggy MCP…" : "Build 4 Meal Envelopes"}
         </Button>
-      </Card>
+      </div>
+
+      {envelopes.length === 0 && (
+        <div className="space-y-2.5 animate-pop-in">
+          <div className="text-xs font-black uppercase tracking-wider text-[#17181E]">
+            1-Tap Hostel Party Presets
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {[
+              { key: "pizza", title: "Italian Feast", budget: "₹2,500 · 4 ppl", text: "Biryani nahi, want Italian, budget 2500, 4 very hungry people, 2 veg" },
+              { key: "biryani", title: "Biryani Blowout", budget: "₹1,800 · 5 ppl", text: "Dum biryani feast under 1800 for 5 friends, 2 veg" },
+              { key: "momos", title: "Exam-Night Rolls", budget: "₹900 · 4 ppl", text: "Late night spicy momos and rolls budget 900 for 4" },
+              { key: "healthy", title: "Post-Gym Squad", budget: "₹1,400 · 3 ppl", text: "High protein healthy bowls budget 1400 for 3" },
+            ].map((p, i) => (
+              <button
+                key={p.title}
+                onClick={() => setPrompt(p.text)}
+                className="text-left p-2.5 rounded-2xl bg-white border border-[#EFE1D3] shadow-xs hover:border-[#5046E5] hover:-translate-y-0.5 transition cursor-pointer"
+              >
+                <FoodArtwork artworkKey={p.key} size="lg" animated={i === 0} className="h-20 mb-2" />
+                <div className="text-xs font-black text-[#17181E]">{p.title}</div>
+                <div className="text-[10px] font-bold text-[#5046E5]">{p.budget}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {envelopes.length > 0 && (
         <div className="space-y-2.5">

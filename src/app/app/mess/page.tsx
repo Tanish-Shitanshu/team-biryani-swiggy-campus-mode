@@ -9,6 +9,7 @@ import { extractTopDishes, parseMessMenuText, buildMessAlertsForDate } from "@/l
 import { callMcpTool } from "@/lib/mcp/client";
 import { formatDateISO } from "@/lib/sim/clock";
 import { Button, Card, Chip, WhyChip, Tabs } from "@/components/ui/primitives";
+import { FoodArtwork, FloatingFoodStickers, RadarBeacon } from "@/components/ui/FoodArtwork";
 import { cn, uid } from "@/lib/utils";
 import type { DeliveryPool, MessRating } from "@/lib/domain/types";
 import restaurantsData from "@/data/seed/restaurants.json";
@@ -158,11 +159,14 @@ export default function MessRadarPage() {
 
       {/* TAB 1: PERSONALIZED ADVANCE ALERTS */}
       {tab === "alerts" && (
-        <div className="space-y-3">
+        <div className="space-y-3 animate-pop-in">
           {myAlert ? (
-            <Card className="p-3.5 bg-[#FFF5EC] border-[#FFD8B5] space-y-2">
-              <div className="flex items-center justify-between">
-                <Chip tone="orange"><Flame className="w-2.5 h-2.5" /> Personalized Advance Alert</Chip>
+            <div className="relative rounded-3xl bg-hero-swiggy shimmer-card p-4 text-white shadow-[0_10px_24px_rgba(252,128,25,0.3)] space-y-2">
+              <FloatingFoodStickers emojis={["🥘", "🍛", "🔥"]} />
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-black uppercase">
+                  <RadarBeacon color="#FFFFFF" size="sm" /> Personalized Skip Alert
+                </span>
                 <WhyChip
                   title="Why did YOU get this alert?"
                   reasons={[
@@ -173,22 +177,25 @@ export default function MessRadarPage() {
                   formula="pSkip = 0.15 + 0.55×maxDislike + 0.10×weather + 0.10×exam + 0.10×(hist−0.5)"
                 />
               </div>
-              <div className="text-sm font-black text-[#1B1E24]">
+              <div className="relative z-10 text-base font-black">
                 Tonight&apos;s Dinner: {myAlert.dish}
               </div>
-              <p className="text-xs text-[#3D4152]">
+              <p className="relative z-10 text-xs text-white/90">
                 You marked <strong>{myAlert.dish.split(" ")[0]}</strong> as Skip.{" "}
-                <strong>{myAlert.tribeSkippingCount} people</strong> in your{" "}
-                <strong>{myAlert.tribeName}</strong> tribe are skipping too. Pre-join a 7:45 PM Mess-Escape pool?
+                <strong>{myAlert.tribeSkippingCount} people</strong> in{" "}
+                <strong>{myAlert.tribeName}</strong> are skipping too. Pre-join a Mess-Escape pool?
               </p>
-              <Button variant="primary" size="md" className="w-full" onClick={handlePreJoinTribePool}>
-                <Sparkles className="w-4 h-4" /> Pre-Join {myTribe?.name} Escape Pool
+              <Button variant="dark" size="md" className="relative z-10 w-full" onClick={handlePreJoinTribePool}>
+                <Sparkles className="w-4 h-4 text-[#FDBA74]" /> Pre-Join {myTribe?.name} Escape Pool
               </Button>
-            </Card>
+            </div>
           ) : (
-            <Card className="p-3.5 bg-[#E9F9F1] border-[#B7EBCE] space-y-1.5">
-              <div className="flex items-center justify-between">
-                <Chip tone="green"><Check className="w-2.5 h-2.5" /> No Alert Sent to {me.firstName}</Chip>
+            <div className="relative rounded-3xl bg-hero-mint shimmer-card p-4 text-white shadow-[0_10px_24px_rgba(27,166,114,0.26)] space-y-1.5">
+              <FloatingFoodStickers emojis={["🍛", "🥗", "✨"]} />
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-black uppercase">
+                  <RadarBeacon color="#FFFFFF" size="sm" /> No Alert Sent to {me.firstName}
+                </span>
                 <WhyChip
                   title="Zero-Spam Verification"
                   reasons={[
@@ -198,18 +205,39 @@ export default function MessRadarPage() {
                   ]}
                 />
               </div>
-              <div className="text-xs font-extrabold text-[#1B1E24]">
+              <div className="relative z-10 text-sm font-black mt-1">
                 Enjoy dinner at mess tonight ({alertReport.day?.meals.dinner.join(", ")})!
               </div>
-              <div className="text-[11px] text-[#3D4152]">
-                Tip: Switch to <strong>Day+1 9AM (Brinjal)</strong> in Judge Console or re-rate dishes in <strong>Taste Quiz</strong> to see alerts trigger dynamically.
+              <div className="relative z-10 text-[11px] text-white/90">
+                Switch to <strong>Day+1 9AM (Brinjal)</strong> in Judge Console or swipe <strong>Taste Quiz</strong> to see alerts fire dynamically!
               </div>
-            </Card>
+            </div>
           )}
+
+          {/* Tonight's Visual Mess Thali Preview */}
+          <Card className="p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-black text-[#17181E]">Tonight&apos;s Mess Menu ({todayDate})</span>
+              <Chip tone="orange">Hostel B</Chip>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5 text-center">
+              {[
+                { key: "north_indian", label: alertReport.day?.meals.dinner[0]?.split(" ")[0] ?? "Sabzi" },
+                { key: "paratha", label: "Roti" },
+                { key: "biryani", label: "Rice" },
+                { key: "chai", label: "Dal" },
+              ].map((d) => (
+                <div key={d.label} className="p-1.5 rounded-xl bg-[#FFF6EC] border border-[#FFDAB8] flex flex-col items-center gap-1">
+                  <FoodArtwork artworkKey={d.key} size="sm" className="w-10 h-10 rounded-xl text-xl border-0" />
+                  <span className="text-[9.5px] font-extrabold text-[#3A3D4D] truncate w-full">{d.label}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
 
           {/* Post-meal feedback loop */}
           <Card className="p-3 space-y-2">
-            <div className="text-xs font-extrabold text-[#1B1E24]">Post-Meal Feedback Loop</div>
+            <div className="text-xs font-black text-[#17181E]">Post-Meal Feedback Loop</div>
             <div className="text-[11px] text-[#686B78]">Did you skip tonight&apos;s mess dinner? Updates your pSkip weights.</div>
             <div className="flex gap-2">
               {["Yes, skipped!", "Ate at mess"].map((opt) => (
@@ -220,8 +248,8 @@ export default function MessRadarPage() {
                     showToast({ title: "Feedback saved!", subtitle: "Updated Mess Radar skip weight", tone: "green" });
                   }}
                   className={cn(
-                    "flex-1 py-2 rounded-xl text-xs font-bold border cursor-pointer",
-                    postMealAns === opt ? "bg-[#1B1E24] text-white border-[#1B1E24]" : "bg-[#F5F6F8] text-[#3D4152] border-[#E9E9EB]"
+                    "flex-1 py-2 rounded-xl text-xs font-extrabold border cursor-pointer transition",
+                    postMealAns === opt ? "bg-[#17181E] text-white border-[#17181E]" : "bg-[#FFF4E8] text-[#3A3D4D] border-[#FFDAB8] hover:border-[#FC8019]"
                   )}
                 >
                   {opt}
@@ -230,19 +258,46 @@ export default function MessRadarPage() {
             </div>
           </Card>
 
-          <Card className="p-3">
-            <div className="text-xs font-extrabold text-[#1B1E24] mb-1">Campus Skip Snapshot ({todayDate})</div>
+          {/* Campus Skip Snapshot + Escape Bar */}
+          <Card className="p-3 space-y-2.5 bg-gradient-to-br from-[#17181E] to-[#292B3A] text-white border-[#2F3346]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-black text-[#FDBA74]">Live Campus Skip Snapshot</span>
+              <span className="text-[10px] font-bold text-white/70">{todayDate}</span>
+            </div>
             <div className="grid grid-cols-2 gap-2 text-center">
-              <div className="p-2.5 rounded-xl bg-[#FFF5EC]">
-                <div className="text-lg font-black text-[#FC8019]">{alertReport.totalPredictedSkips}</div>
-                <div className="text-[10px] font-bold text-[#686B78]">Predicted Skips</div>
+              <div className="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <div className="text-2xl font-black text-[#FC8019]">{alertReport.totalPredictedSkips}</div>
+                <div className="text-[10px] font-bold text-white/75">Predicted Skips</div>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#EEF2FF]">
-                <div className="text-lg font-black text-[#4F46E5]">{tribes.length}</div>
-                <div className="text-[10px] font-bold text-[#686B78]">Active Taste Tribes</div>
+              <div className="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                <div className="text-2xl font-black text-[#86EFAC]">{tribes.length}</div>
+                <div className="text-[10px] font-bold text-white/75">Active Taste Tribes</div>
+              </div>
+            </div>
+            <div className="space-y-1">
+              <div className="flex justify-between text-[10px] font-bold text-white/80">
+                <span>Skip-Tribe Pool Demand</span>
+                <span className="text-[#FDBA74]">{Math.min(100, Math.round((alertReport.totalPredictedSkips / 65) * 100))}% of hostel</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-[#FC8019] to-[#FDBA74] rounded-full transition-all"
+                  style={{ width: `${Math.min(100, Math.round((alertReport.totalPredictedSkips / 65) * 100))}%` }}
+                />
               </div>
             </div>
           </Card>
+
+          <Link href="/app/pool/new?restaurant=melrose_biryani" className="block">
+            <Card className="p-2.5 flex items-center gap-3 bg-gradient-to-r from-[#FFF1E3] to-[#FFE4CC] border-[#FFC994]">
+              <FoodArtwork artworkKey="biryani" size="sm" animated />
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-black text-[#17181E]">Top Mess-Escape Tonight</div>
+                <div className="text-[10.5px] font-bold text-[#D95F00]">Melrose Biryani Pool · ₹18/fee at N=4</div>
+              </div>
+              <span className="px-2.5 py-1 rounded-xl bg-[#FC8019] text-white text-[10px] font-black shrink-0">Go →</span>
+            </Card>
+          </Link>
         </div>
       )}
 

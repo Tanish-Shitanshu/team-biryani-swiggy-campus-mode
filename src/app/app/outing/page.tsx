@@ -6,6 +6,7 @@ import { ArrowLeft, Bus, Lock, Film, Sparkles, ExternalLink, BellRing, Trophy, C
 import { useAppStore } from "@/store/useAppStore";
 import { callMcpTool } from "@/lib/mcp/client";
 import { Button, Card, Chip, WhyChip } from "@/components/ui/primitives";
+import { FloatingFoodStickers } from "@/components/ui/FoodArtwork";
 import { cn, formatINR } from "@/lib/utils";
 import shuttleData from "@/data/seed/shuttle.json";
 import type { OutingPlan, ShuttleSchedule } from "@/lib/domain/types";
@@ -102,9 +103,10 @@ export default function OutingPlannerPage() {
       </div>
 
       {/* Inputs */}
-      <Card className="p-3 space-y-2.5 bg-gradient-to-br from-[#EEF2FF] to-white border-[#C7D2FE]">
-        <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10.5px] font-bold text-[#3D4152]">
+      <div className="relative rounded-3xl p-3.5 space-y-2.5 bg-hero-indigo shimmer-card text-white shadow-[0_10px_24px_rgba(80,70,229,0.28)]">
+        <FloatingFoodStickers emojis={["🚌", "🎬", "🍕"]} />
+        <div className="relative z-10 grid grid-cols-2 gap-2">
+          <label className="text-[10.5px] font-bold text-white/90">
             Group Size
             <input
               type="number"
@@ -112,45 +114,45 @@ export default function OutingPlannerPage() {
               max={10}
               value={groupSize}
               onChange={(e) => setGroupSize(Number(e.target.value))}
-              className="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-[#E9E9EB] bg-white text-xs font-bold"
+              className="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-white/25 bg-white text-xs font-extrabold text-[#17181E]"
             />
           </label>
-          <label className="text-[10.5px] font-bold text-[#3D4152] flex flex-col">
-            <span className="flex items-center gap-1"><Lock className="w-2.5 h-2.5 text-[#4F46E5]" /> My Private Budget</span>
+          <label className="text-[10.5px] font-bold text-white/90 flex flex-col">
+            <span className="flex items-center gap-1"><Lock className="w-2.5 h-2.5 text-[#FDBA74]" /> My Private Budget</span>
             <input
               type="number"
               step={50}
               value={myBudget}
               onChange={(e) => setMyBudget(Number(e.target.value))}
-              className="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-[#E9E9EB] bg-white text-xs font-bold"
+              className="mt-0.5 w-full px-2.5 py-1.5 rounded-xl border border-white/25 bg-white text-xs font-extrabold text-[#17181E]"
             />
           </label>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <label className="text-[10.5px] font-bold text-[#3D4152]">
+        <div className="relative z-10 grid grid-cols-2 gap-2">
+          <label className="text-[10.5px] font-bold text-white/90">
             Outbound Shuttle
-            <select value={outTime} onChange={(e) => setOutTime(e.target.value)} className="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-[#E9E9EB] bg-white text-xs font-bold">
+            <select value={outTime} onChange={(e) => setOutTime(e.target.value)} className="mt-0.5 w-full px-2 py-1.5 rounded-xl border border-white/25 bg-white text-xs font-extrabold text-[#17181E]">
               {shuttle.outbound.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
-          <label className="text-[10.5px] font-bold text-[#3D4152]">
+          <label className="text-[10.5px] font-bold text-white/90">
             Return Shuttle
-            <select value={retTime} onChange={(e) => setRetTime(e.target.value)} className="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-[#E9E9EB] bg-white text-xs font-bold">
+            <select value={retTime} onChange={(e) => setRetTime(e.target.value)} className="mt-0.5 w-full px-2 py-1.5 rounded-xl border border-white/25 bg-white text-xs font-extrabold text-[#17181E]">
               {shuttle.return.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
         </div>
 
-        <div className="text-[10px] text-[#4338CA] font-semibold">
+        <div className="relative z-10 text-[10px] text-white/90 font-semibold">
           Individual budgets stay completely hidden — planner uses min(budgets) silently!
         </div>
 
-        <Button variant="primary" size="md" className="w-full" onClick={handlePlan} disabled={loading}>
+        <Button variant="primary" size="md" className="relative z-10 w-full" onClick={handlePlan} disabled={loading}>
           <Sparkles className="w-4 h-4" />
           {loading ? "Building Complete Timelines…" : "Generate 3 Shuttle-Fit Plans"}
         </Button>
-      </Card>
+      </div>
 
       {/* Booked Live Timeline + Trigger Alert Demo */}
       {bookedPlan && (

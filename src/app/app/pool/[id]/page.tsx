@@ -12,7 +12,7 @@ import { getDropZoneById } from "@/config/campus";
 import { FEATURE_FLAGS } from "@/config/flags";
 import { Button, Card, Chip, WhyChip, Avatar } from "@/components/ui/primitives";
 import { Countdown } from "@/components/ui/Countdown";
-import { FoodArtwork } from "@/components/ui/FoodArtwork";
+import { FoodArtwork, FloatingFoodStickers, RadarBeacon } from "@/components/ui/FoodArtwork";
 import { cn, formatINR, uid } from "@/lib/utils";
 import restaurantsData from "@/data/seed/restaurants.json";
 import menusData from "@/data/seed/menus.json";
@@ -324,12 +324,22 @@ export default function PoolPage() {
           </div>
         </div>
 
+        <div className="relative rounded-3xl bg-hero-swiggy shimmer-card p-3.5 text-white shadow-[0_10px_24px_rgba(252,128,25,0.3)]">
+          <FloatingFoodStickers emojis={["🍛", "🛵", "🪙"]} />
+          <div className="relative z-10 flex items-center gap-2.5">
+            <RadarBeacon color="#FFFFFF" size="md" />
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-wider text-white/90">Live Delivery Pool · Zero Delay</div>
+              <div className="text-sm font-black leading-tight">Pick Restaurant (Anchor Order)</div>
+            </div>
+          </div>
+        </div>
+
         <Card className="p-3 space-y-2.5">
-          <div className="text-xs font-extrabold text-[#1B1E24]">Pick Restaurant (Anchor Order)</div>
           <select
             value={selectedRestId}
             onChange={(e) => setSelectedRestId(e.target.value)}
-            className="w-full p-2.5 rounded-xl border border-[#E9E9EB] text-sm font-bold bg-[#F5F6F8]"
+            className="w-full p-2.5 rounded-xl border border-[#FFDAB8] text-sm font-extrabold bg-[#FFF6EC] text-[#17181E]"
           >
             {campusRests.map((r) => (
               <option key={r.id} value={r.id}>
@@ -338,15 +348,15 @@ export default function PoolPage() {
             ))}
           </select>
 
-          <div className="flex items-center gap-3 p-2.5 bg-[#FFF5EC] rounded-xl border border-[#FFD8B5]">
-            <FoodArtwork artworkKey={selectedRest.artworkKey} size="sm" />
+          <div className="flex items-center gap-3 p-2.5 bg-gradient-to-r from-[#FFF1E3] to-[#FFE5C9] rounded-2xl border border-[#FFC994]">
+            <FoodArtwork artworkKey={selectedRest.artworkKey} size="sm" animated />
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-extrabold text-[#1B1E24] truncate">{selectedRest.name}</div>
-              <div className="text-[10.5px] text-[#E46F0E] font-bold">
+              <div className="text-xs font-black text-[#17181E] truncate">{selectedRest.name}</div>
+              <div className="text-[10.5px] text-[#D95F00] font-extrabold">
                 Pool window: {computePoolWindowMinutes(selectedRest.prepMin)} mins · {dropZone.shortName}
               </div>
               {selectedRest.coupons[0] && (
-                <div className="text-[10px] text-[#158A5E] font-bold">
+                <div className="text-[10px] text-[#0E8F60] font-extrabold">
                   Unlocks {selectedRest.coupons[0].description} in Shared Bag!
                 </div>
               )}
@@ -357,7 +367,7 @@ export default function PoolPage() {
         {/* Live Relevance Targeting Preview */}
         <Card className="p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <div className="text-xs font-extrabold text-[#1B1E24] flex items-center gap-1.5">
+            <div className="text-xs font-black text-[#17181E] flex items-center gap-1.5">
               <BellRing className="w-3.5 h-3.5 text-[#FC8019]" />
               Relevance-Targeted Peers ({candidateTargets.length})
             </div>
@@ -371,11 +381,11 @@ export default function PoolPage() {
               formula="s = 0.35×affinity + 0.30×liveIntent + 0.15×tribe + 0.10×timeHabit + 0.10×social"
             />
           </div>
-          <div className="space-y-1.5 max-h-48 overflow-y-auto">
+          <div className="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar">
             {candidateTargets.slice(0, 5).map((t) => (
-              <div key={t.student.id} className="flex items-center justify-between p-2 rounded-xl bg-[#F5F6F8]">
+              <div key={t.student.id} className="flex items-center justify-between p-2 rounded-xl bg-gradient-to-r from-[#FFF7F0] to-[#F4F5FF] border border-[#EFE1D3]">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-[#1B1E24] truncate">
+                  <div className="text-xs font-extrabold text-[#17181E] truncate">
                     {t.isFriend ? t.student.firstName : "Campus Student"}{" "}
                     <span className="text-[10px] font-semibold text-[#686B78]">· {t.channel}</span>
                   </div>
@@ -387,10 +397,30 @@ export default function PoolPage() {
           </div>
         </Card>
 
-        <Button variant="primary" size="lg" className="w-full" onClick={handleStartPool} disabled={creating}>
+        <Button variant="primary" size="lg" className="w-full shimmer-card" onClick={handleStartPool} disabled={creating}>
           <Sparkles className="w-4 h-4" />
           {creating ? "Opening Pool…" : `Place Anchor Order & Open Pool`}
         </Button>
+
+        {/* Mode A vs Mode B Instant Visual Comparison (fills viewport cleanly!) */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-2xl bg-gradient-to-br from-[#E6FAF1] to-[#D1FAE5] border border-[#86EFAC] space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black uppercase text-[#0E8F60]">Mode A · Shared Bag</span>
+              <span className="text-base">🛍️</span>
+            </div>
+            <div className="text-lg font-black text-[#064E3B]">₹{computeModeA(4).perPersonFee}<span className="text-[10px] font-bold text-[#047857]"> / fee</span></div>
+            <div className="text-[10px] font-bold text-[#065F46]">Save ₹{computeModeA(4).cashSavedPerStudent} cash + coupon share at N=4</div>
+          </div>
+          <div className="p-3 rounded-2xl bg-gradient-to-br from-[#EEF0FF] to-[#E0E4FF] border border-[#C7CBFF] space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black uppercase text-[#4338CA]">Mode B · Ride Along</span>
+              <span className="text-base">🪙</span>
+            </div>
+            <div className="text-lg font-black text-[#1E1B4B]">{computeModeB(4).anchorCoins}/{computeModeB(4).joinerCoins}<span className="text-[10px] font-bold text-[#4338CA]"> Coins</span></div>
+            <div className="text-[10px] font-bold text-[#3730A3]">Private bills · 65% real rider surplus back</div>
+          </div>
+        </div>
       </div>
     );
   }

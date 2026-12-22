@@ -2,12 +2,12 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Mic, MicOff, Send, CheckCircle2, Sparkles, Clock, Coins, ArrowLeft, Zap, Bike } from "lucide-react";
+import { Mic, MicOff, Send, CheckCircle2, Sparkles, Clock, Coins, ArrowLeft, Zap, Bike, Flame } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { callMcpTool } from "@/lib/mcp/client";
 import { getStudentCoinBalance, computeMaxRedeemable } from "@/lib/domain/coins";
 import { Button, Card, Chip, WhyChip, VegBadge } from "@/components/ui/primitives";
-import { FoodArtwork } from "@/components/ui/FoodArtwork";
+import { FoodArtwork, VoiceWaveBars, FloatingFoodStickers } from "@/components/ui/FoodArtwork";
 import { cn, formatINR, uid } from "@/lib/utils";
 import type { SpeakPayOption } from "@/lib/domain/speakpay";
 import type { ActiveOrder } from "@/lib/domain/types";
@@ -28,6 +28,13 @@ const SAMPLE_PROMPTS = [
   "order my usual biryani from Melrose",
   "2 anda paratha aur chai",
   "kuch spicy under 150",
+];
+
+const TRENDING_CRAVINGS = [
+  { key: "egg", title: "Bread Omelette", price: "₹89", prompt: "bread omelette", meta: "12m · Morning hit" },
+  { key: "biryani", title: "Chicken Biryani", price: "₹229", prompt: "order my usual biryani from Melrose", meta: "18m · #1 Campus" },
+  { key: "paratha", title: "Anda Paratha", price: "₹119", prompt: "2 anda paratha aur chai", meta: "15m · Hostel fav" },
+  { key: "momos", title: "Spicy Momos", price: "₹129", prompt: "kuch spicy under 150", meta: "14m · Late night" },
 ];
 
 export default function SpeakPayPage() {
@@ -166,15 +173,15 @@ export default function SpeakPayPage() {
   const liveTrackedOrder = paidOrder ? orders.find((o) => o.id === paidOrder.id) ?? paidOrder : null;
 
   return (
-    <div className="px-3.5 py-3 space-y-3">
+    <div className="px-3.5 py-3 space-y-3.5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Link href="/app/home" className="p-1.5 rounded-full bg-white border border-[#E9E9EB]">
-            <ArrowLeft className="w-4 h-4 text-[#1B1E24]" />
+          <Link href="/app/home" className="p-1.5 rounded-full bg-white border border-[#FFDAB8] shadow-xs">
+            <ArrowLeft className="w-4 h-4 text-[#17181E]" />
           </Link>
           <div>
-            <h1 className="text-base font-black text-[#1B1E24] leading-tight">SpeakPay</h1>
-            <div className="text-[10.5px] text-[#686B78]">
+            <h1 className="text-base font-black text-[#17181E] leading-tight">SpeakPay</h1>
+            <div className="text-[10.5px] font-semibold text-[#686B78]">
               {me.firstName} · {me.orderHistory.length === 0 ? "First-time user" : `${me.orderHistory.length} past orders`} · {balance} Coins
             </div>
           </div>
@@ -182,57 +189,66 @@ export default function SpeakPayPage() {
         <Chip tone="orange"><Zap className="w-2.5 h-2.5" /> Swiggy MCP</Chip>
       </div>
 
-      {/* Voice + Text Input Card */}
-      <Card className="p-3 bg-gradient-to-br from-[#1B1E24] to-[#2B303B] text-white border-[#1B1E24]">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleVoice}
-            disabled={!speechSupported}
-            className={cn(
-              "w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition cursor-pointer",
-              listening
-                ? "bg-[#E23744] animate-pulse"
-                : "bg-[#FC8019] hover:bg-[#E46F0E]"
-            )}
-            title={speechSupported ? "Tap to speak (Hinglish supported)" : "Voice unavailable in this browser — type below"}
-          >
-            {listening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-          </button>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && runSpeakPay(query)}
-            placeholder='Try "bread omelette" or "my usual roll"'
-            className="flex-1 bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 outline-none focus:border-[#FC8019]"
-          />
-          <button
-            type="button"
-            onClick={() => runSpeakPay(query)}
-            className="w-10 h-10 rounded-xl bg-white text-[#1B1E24] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#FFF5EC]"
-          >
-            <Send className="w-4 h-4" />
-          </button>
-        </div>
-        <div className="flex gap-1.5 flex-wrap mt-2.5">
-          {SAMPLE_PROMPTS.map((sp) => (
+      {/* Animated Midnight Voice Console Hero */}
+      <div className="relative rounded-3xl p-3.5 bg-hero-midnight shimmer-card text-white shadow-[0_12px_28px_rgba(23,24,30,0.22)] border border-[#2F3346]">
+        <FloatingFoodStickers emojis={["🍳", "🌯", "☕"]} />
+        <div className="relative z-10 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
+              <Sparkles className="w-3 h-3" /> Say it in Hinglish → Straight to UPI
+            </span>
+            <VoiceWaveBars colorClass={listening ? "bg-[#E23744]" : "bg-[#FC8019]"} className="h-3.5" />
+          </div>
+          <div className="flex items-center gap-2">
             <button
-              key={sp}
-              onClick={() => runSpeakPay(sp)}
-              className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#FC8019] text-[10px] font-bold text-white/90 transition cursor-pointer"
+              type="button"
+              onClick={toggleVoice}
+              disabled={!speechSupported}
+              className={cn(
+                "w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition cursor-pointer",
+                listening
+                  ? "bg-[#E23744] animate-pulse"
+                  : "bg-gradient-to-br from-[#FC8019] to-[#FF5E1A] animate-glow-pulse"
+              )}
+              title={speechSupported ? "Tap to speak (Hinglish supported)" : "Voice unavailable in this browser — type below"}
             >
-              {sp}
+              {listening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
             </button>
-          ))}
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && runSpeakPay(query)}
+              placeholder='Try "bread omelette" or "my usual roll"'
+              className="flex-1 bg-white/12 backdrop-blur border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#FC8019]"
+            />
+            <button
+              type="button"
+              onClick={() => runSpeakPay(query)}
+              className="w-10 h-10 rounded-xl bg-white text-[#17181E] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#FFF1E3] transition shadow-sm"
+            >
+              <Send className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="flex gap-1.5 flex-wrap">
+            {SAMPLE_PROMPTS.map((sp) => (
+              <button
+                key={sp}
+                onClick={() => runSpeakPay(sp)}
+                className="px-2.5 py-1 rounded-full bg-white/12 hover:bg-[#FC8019] border border-white/10 text-[10px] font-bold text-white/95 transition cursor-pointer"
+              >
+                {sp}
+              </button>
+            ))}
+          </div>
         </div>
-      </Card>
+      </div>
 
       {/* Loading Skeleton */}
       {loading && (
-        <Card className="p-4 text-center">
-          <Sparkles className="w-5 h-5 text-[#FC8019] mx-auto animate-spin mb-1" />
-          <div className="text-xs font-bold text-[#3D4152]">
+        <Card className="p-5 text-center bg-gradient-to-br from-[#FFF4E8] to-white border-[#FFD1A6]">
+          <VoiceWaveBars colorClass="bg-[#FC8019]" className="h-5 justify-center mb-2" />
+          <div className="text-xs font-extrabold text-[#17181E]">
             Parsing craving via Swiggy MCP &amp; ranking best 2 options…
           </div>
         </Card>
@@ -240,12 +256,12 @@ export default function SpeakPayPage() {
 
       {/* Order Confirmation & Tracking */}
       {liveTrackedOrder && (
-        <Card className="p-4 bg-[#E9F9F1] border-[#B7EBCE] space-y-3">
+        <Card className="p-4 bg-gradient-to-br from-[#E6FAF1] to-white border-[#86EFAC] space-y-3 animate-pop-in">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-8 h-8 text-[#1BA672] shrink-0" />
             <div>
-              <div className="text-sm font-black text-[#1B1E24]">Order Placed! {formatINR(liveTrackedOrder.total)}</div>
-              <div className="text-[11px] text-[#3D4152]">
+              <div className="text-sm font-black text-[#17181E]">Order Placed! {formatINR(liveTrackedOrder.total)}</div>
+              <div className="text-[11px] text-[#3A3D4D]">
                 {liveTrackedOrder.restaurantName} · Arriving in ~{liveTrackedOrder.etaMin} mins
               </div>
             </div>
@@ -256,14 +272,14 @@ export default function SpeakPayPage() {
               const reached = orderSteps.indexOf(liveTrackedOrder.status) >= idx;
               return (
                 <div key={st} className="space-y-1">
-                  <div className={cn("h-1.5 rounded-full", reached ? "bg-[#1BA672]" : "bg-white")} />
-                  <div className="text-[9px] font-bold uppercase text-[#3D4152]">{st.replace("_", " ")}</div>
+                  <div className={cn("h-1.5 rounded-full transition-all", reached ? "bg-[#1BA672]" : "bg-[#E2E8F0]")} />
+                  <div className="text-[9px] font-bold uppercase text-[#3A3D4D]">{st.replace("_", " ")}</div>
                 </div>
               );
             })}
           </div>
           <div className="bg-white rounded-xl p-2.5 border border-[#B7EBCE]">
-            <div className="text-[11px] font-extrabold text-[#1B1E24] mb-1 flex items-center gap-1">
+            <div className="text-[11px] font-extrabold text-[#17181E] mb-1 flex items-center gap-1">
               <Bike className="w-3.5 h-3.5 text-[#1BA672]" /> Rate to auto-post a 5★ Peer Reorder Card (+5 Coins/peer!)
             </div>
             <div className="flex gap-1.5">
@@ -281,7 +297,7 @@ export default function SpeakPayPage() {
                   }}
                   className={cn(
                     "px-2.5 py-1 rounded-lg text-xs font-black border cursor-pointer",
-                    ratedValue >= star ? "bg-[#FC8019] text-white border-[#FC8019]" : "bg-[#F5F6F8] text-[#686B78] border-[#E9E9EB]"
+                    ratedValue >= star ? "bg-[#FC8019] text-white border-[#FC8019]" : "bg-[#FFF4E8] text-[#686B78] border-[#FFDAB8]"
                   )}
                 >
                   {star}★
@@ -297,9 +313,9 @@ export default function SpeakPayPage() {
 
       {/* Direct Payment Sheet — Best 2 Options */}
       {!loading && !liveTrackedOrder && options.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-3 animate-pop-in">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-black uppercase tracking-wider text-[#686B78]">
+            <h2 className="text-xs font-black uppercase tracking-wider text-[#D95F00]">
               Best 2 Options · Straight to Pay
             </h2>
             {balance === 0 && <Chip tone="green">0 Coins OK</Chip>}
@@ -314,11 +330,11 @@ export default function SpeakPayPage() {
                   onClick={() => setSelectedIdx(idx)}
                   className={cn(
                     "p-3 cursor-pointer transition",
-                    active ? "border-2 border-[#FC8019] bg-[#FFF5EC]/40" : "border-[#E9E9EB] hover:border-[#FFD8B5]"
+                    active ? "border-2 border-[#FC8019] bg-gradient-to-r from-[#FFF1E3] to-white" : "border-[#EFE1D3] hover:border-[#FFD1A6]"
                   )}
                 >
                   <div className="flex items-start gap-3">
-                    <FoodArtwork artworkKey={opt.item.artworkKey} size="md" />
+                    <FoodArtwork artworkKey={opt.item.artworkKey} size="md" animated={active} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
@@ -329,13 +345,13 @@ export default function SpeakPayPage() {
                             formula="score = 0.30×taste + 0.25×rating + 0.20×eta + 0.15×value + 0.10×reliability (+0.50 usual)"
                           />
                         </div>
-                        <span className="text-sm font-black text-[#1B1E24] shrink-0">
+                        <span className="text-sm font-black text-[#17181E] shrink-0">
                           {formatINR(opt.totalBeforeCoins)}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 mt-1">
                         <VegBadge veg={opt.item.veg} egg={opt.item.egg} />
-                        <div className="text-xs font-extrabold text-[#1B1E24] truncate">
+                        <div className="text-xs font-extrabold text-[#17181E] truncate">
                           {opt.qty}× {opt.item.name}
                         </div>
                       </div>
@@ -346,7 +362,7 @@ export default function SpeakPayPage() {
                         <Link
                           href={`/app/pool/${opt.livePool.poolId}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E9F9F1] border border-[#B7EBCE] text-[10px] font-extrabold text-[#158A5E]"
+                          className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6FAF1] border border-[#B7EBCE] text-[10px] font-extrabold text-[#0E8F60]"
                         >
                           Join live pool → save ₹{opt.livePool.savedFee} delivery!
                         </Link>
@@ -358,11 +374,10 @@ export default function SpeakPayPage() {
             })}
           </div>
 
-          {/* Bill Breakdown & UPI Payment */}
           {selected && (
-            <Card className="p-3.5 space-y-2.5">
-              <div className="text-xs font-extrabold text-[#1B1E24]">Bill Summary</div>
-              <div className="space-y-1 text-xs text-[#3D4152]">
+            <Card className="p-3.5 space-y-2.5 bg-gradient-to-br from-white to-[#FFF4E8]">
+              <div className="text-xs font-black text-[#17181E]">Bill Summary</div>
+              <div className="space-y-1 text-xs text-[#3A3D4D]">
                 <div className="flex justify-between">
                   <span>Item total ({selected.qty}×)</span>
                   <span className="font-bold">{formatINR(selected.subtotal)}</span>
@@ -378,8 +393,8 @@ export default function SpeakPayPage() {
               </div>
 
               {balance > 0 && maxRedeem > 0 && (
-                <label className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF5EC] border border-[#FFD8B5] cursor-pointer">
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#E46F0E]">
+                <label className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF1E3] border border-[#FFD1A6] cursor-pointer">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#D95F00]">
                     <Coins className="w-4 h-4" />
                     Use {maxRedeem} Swiggy Coins (bal {balance})
                   </span>
@@ -392,9 +407,9 @@ export default function SpeakPayPage() {
                 </label>
               )}
 
-              <div className="flex justify-between items-center pt-2 border-t border-[#E9E9EB]">
-                <span className="text-sm font-black text-[#1B1E24]">To Pay</span>
-                <span className="text-lg font-black text-[#1B1E24]">{formatINR(finalPay)}</span>
+              <div className="flex justify-between items-center pt-2 border-t border-[#FFDAB8]">
+                <span className="text-sm font-black text-[#17181E]">To Pay</span>
+                <span className="text-lg font-black text-[#17181E]">{formatINR(finalPay)}</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -413,14 +428,43 @@ export default function SpeakPayPage() {
         </div>
       )}
 
+      {/* Rich Food-Filled Empty State (ZERO white void!) */}
       {!loading && options.length === 0 && !liveTrackedOrder && (
-        <Card className="p-5 text-center space-y-2">
-          <div className="text-3xl">🎙️</div>
-          <div className="text-sm font-extrabold text-[#1B1E24]">Tap a chip or speak your craving</div>
-          <p className="text-xs text-[#686B78]">
-            Skip 12 browsing screens — SpeakPay works even if you have <strong>0 past orders and 0 Swiggy Coins</strong>.
-          </p>
-        </Card>
+        <div className="space-y-3 animate-pop-in">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-black uppercase tracking-wider text-[#17181E] flex items-center gap-1">
+              <Flame className="w-3.5 h-3.5 text-[#FC8019]" /> 1-Tap Trending Campus Orders
+            </h2>
+            <Chip tone="green">0 Coins OK</Chip>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {TRENDING_CRAVINGS.map((item, idx) => (
+              <button
+                key={item.title}
+                onClick={() => runSpeakPay(item.prompt)}
+                className="text-left p-2.5 rounded-2xl bg-white border border-[#EFE1D3] shadow-[0_4px_14px_rgba(252,128,25,0.08)] hover:border-[#FC8019] hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                <FoodArtwork artworkKey={item.key} size="lg" animated={idx < 2} className="h-24 mb-2" />
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-black text-[#17181E] truncate">{item.title}</span>
+                  <span className="text-[10px] font-black text-[#D95F00] bg-[#FFF1E3] px-1.5 py-0.5 rounded-md shrink-0">
+                    {item.price}
+                  </span>
+                </div>
+                <div className="text-[10px] font-semibold text-[#686B78] mt-0.5">{item.meta}</div>
+              </button>
+            ))}
+          </div>
+
+          <Card className="p-3 bg-gradient-to-r from-[#EEF0FF] via-[#FFF4E8] to-[#E6FAF1] border-[#FFDAB8] flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-white shadow-xs flex items-center justify-center text-xl shrink-0 animate-float-bob">
+              ⚡
+            </div>
+            <div className="text-[11px] text-[#17181E] leading-snug">
+              <strong className="font-black">No history? No problem.</strong> SpeakPay skips 12 browsing screens and opens UPI checkout with the best 2 diverse picks even at <strong>0 orders &amp; 0 Coins</strong>.
+            </div>
+          </Card>
+        </div>
       )}
     </div>
   );

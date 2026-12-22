@@ -15,12 +15,12 @@ export function Button({
   size?: "sm" | "md" | "lg";
 }) {
   const styles = {
-    primary: "bg-[#FC8019] hover:bg-[#E46F0E] text-white shadow-sm",
-    secondary: "bg-[#FFF5EC] hover:bg-[#FFE8D2] text-[#E46F0E] border border-[#FFD8B5]",
-    outline: "bg-white hover:bg-[#F5F6F8] text-[#1B1E24] border border-[#E9E9EB]",
-    ghost: "bg-transparent hover:bg-[#F5F6F8] text-[#3D4152]",
-    success: "bg-[#1BA672] hover:bg-[#158A5E] text-white shadow-sm",
-    dark: "bg-[#1B1E24] hover:bg-[#2E323D] text-white",
+    primary: "bg-gradient-to-r from-[#FC8019] via-[#FF6F1A] to-[#FF5E1A] hover:from-[#E46F0E] hover:to-[#E45512] text-white shadow-[0_6px_16px_rgba(252,128,25,0.32)]",
+    secondary: "bg-[#FFF1E3] hover:bg-[#FFE3C7] text-[#D95F00] border border-[#FFD1A6]",
+    outline: "bg-white hover:bg-[#FFF8F2] text-[#17181E] border border-[#EEDFCC]",
+    ghost: "bg-transparent hover:bg-[#FFF1E3] text-[#3A3D4D]",
+    success: "bg-gradient-to-r from-[#1BA672] to-[#0E9261] hover:from-[#158A5E] hover:to-[#0C7A52] text-white shadow-[0_6px_16px_rgba(27,166,114,0.28)]",
+    dark: "bg-gradient-to-r from-[#17181E] to-[#2B2D3A] hover:from-[#232530] hover:to-[#343748] text-white shadow-[0_6px_16px_rgba(23,24,30,0.24)]",
   };
   const sizes = {
     sm: "px-3 py-1.5 text-xs rounded-xl",
@@ -49,7 +49,10 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("bg-white rounded-2xl border border-[#E9E9EB] shadow-[0_1px_4px_rgba(27,30,36,0.04)]", className)}
+      className={cn(
+        "bg-white/95 rounded-2xl border border-[#EFE1D3] shadow-[0_4px_16px_rgba(252,128,25,0.06),0_1px_3px_rgba(23,24,30,0.04)]",
+        className
+      )}
       {...props}
     >
       {children}
@@ -208,10 +211,11 @@ export function VegBadge({ veg, egg }: { veg: boolean; egg?: boolean }) {
 export function SwiggyWordmark({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5 select-none">
-      <span className={cn("font-black tracking-[-0.06em] text-[#FC8019]", compact ? "text-lg" : "text-xl")}>
+      <span className={cn("font-black tracking-[-0.06em] text-[#FC8019] drop-shadow-[0_1px_0_rgba(252,128,25,0.12)]", compact ? "text-lg" : "text-xl")}>
         swiggy
       </span>
-      <span className="px-1.5 py-0.5 rounded-md bg-[#1B1E24] text-white text-[9px] font-extrabold tracking-wide uppercase leading-none">
+      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#17181E] to-[#2C2F40] text-white text-[9px] font-black tracking-wide uppercase leading-none shadow-xs">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#FC8019]" />
         Campus
       </span>
     </span>
@@ -269,7 +273,7 @@ export function Tabs({
   className?: string;
 }) {
   return (
-    <div className={cn("flex gap-1.5 p-1 bg-[#F5F6F8] rounded-2xl border border-[#E9E9EB]", className)}>
+    <div className={cn("flex gap-1.5 p-1 bg-[#FFF1E3] rounded-2xl border border-[#FFDAB8]", className)}>
       {items.map((item) => {
         const isActive = item.id === active;
         return (
@@ -279,8 +283,8 @@ export function Tabs({
             className={cn(
               "flex-1 py-2 px-2 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer",
               isActive
-                ? "bg-white text-[#1B1E24] shadow-xs"
-                : "text-[#686B78] hover:text-[#1B1E24]"
+                ? "bg-[#17181E] text-white shadow-sm"
+                : "text-[#6E4D32] hover:text-[#17181E]"
             )}
           >
             <span className="truncate">{item.label}</span>
@@ -288,7 +292,7 @@ export function Tabs({
               <span
                 className={cn(
                   "px-1.5 py-0.2 rounded-full text-[9px] font-black",
-                  isActive ? "bg-[#FC8019] text-white" : "bg-[#E9E9EB] text-[#3D4152]"
+                  isActive ? "bg-[#FC8019] text-white" : "bg-white text-[#D95F00]"
                 )}
               >
                 {item.badge}
