@@ -29,6 +29,7 @@ export default function MobileLoginPage() {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [demoOtp, setDemoOtp] = useState<string | null>(null);
+  const [otpToken, setOtpToken] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
 
   // Signup state
@@ -60,6 +61,7 @@ export default function MobileLoginPage() {
       }
       setDemoOtp(data.demoOtp);
       setOtp(data.demoOtp);
+      setOtpToken(data.otpToken);
       setStep("otp");
       showToast({
         title: `Sandbox OTP sent: ${data.demoOtp}`,
@@ -78,7 +80,7 @@ export default function MobileLoginPage() {
       const r = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, code: otp }),
+        body: JSON.stringify({ phone, code: otp, otpToken }),
       });
       const data = await r.json();
       if (!r.ok) {

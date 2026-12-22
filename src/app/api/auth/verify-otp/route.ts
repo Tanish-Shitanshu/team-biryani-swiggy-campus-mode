@@ -7,6 +7,7 @@ export const runtime = "nodejs";
 const Schema = z.object({
   phone: z.string().min(10).max(16),
   code: z.string().min(4).max(8),
+  otpToken: z.string().optional(),
 });
 
 export async function POST(req: Request) {
@@ -16,7 +17,7 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "Phone and OTP code required" }, { status: 400 });
     }
-    const result = verifyOtpInDb(parsed.data.phone, parsed.data.code);
+    const result = verifyOtpInDb(parsed.data.phone, parsed.data.code, parsed.data.otpToken);
     return NextResponse.json(result);
   } catch (err) {
     return NextResponse.json(

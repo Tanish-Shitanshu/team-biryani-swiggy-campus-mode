@@ -116,6 +116,7 @@ export function PaymentCheckoutModal({
         body: JSON.stringify({
           outcome: simulateFail ? "failed" : "captured",
           failureReason: simulateFail ? "Bank declined (simulated failure)" : undefined,
+          fallbackIntent: intent,
         }),
       });
       if (!confRes.ok) throw new Error("Payment verification failed");
