@@ -15,11 +15,16 @@ import { broadcastSync } from "@/lib/sim/broadcast";
 import {
   syncCityRunCommit,
   syncClosePool,
+  syncClubCheckIn,
   syncCreatePool,
   syncMessRating,
   syncOutingBooking,
   syncPlaceOrder,
   syncResetBackend,
+  syncSplitLedger,
+  syncSplitSettle,
+  syncStudentTaste,
+  syncWallInteract,
   syncWallPost,
 } from "@/lib/api/sync";
 import { formatDateISO } from "@/lib/sim/clock";
@@ -215,11 +220,17 @@ interface AppState {
 
   addTrace: (ev: TraceEvent) => void;
   clearTrace: () => void;
+  addStudent: (student: Student) => void;
   hydrateFromBackend: (snapshot: {
+    students?: Student[];
+    messMenu?: MessMenu;
     pools?: DeliveryPool[];
     orders?: ActiveOrder[];
     coinTxs?: CoinTx[];
     wallPosts?: WallPost[];
+    vibeGroups?: VibeGroup[];
+    splits?: SplitLedger[];
+    clubs?: Club[];
     cityRuns?: CityRun[];
     tribes?: TasteTribe[];
   }) => void;
@@ -582,17 +593,23 @@ export const useAppStore = create<AppState>()(
       },
 
       addSplitLedger: (ledger) => {
+        syncSplitLedger(ledger);
         set((s) => ({ splits: [ledger, ...s.splits.filter((x) => x.id !== ledger.id)] }));
       },
 
       toggleTransferSettled: (splitId, fromId, toId) => {
+        const current = get()
+          .splits.find((sp) => sp.id === splitId)
+          ?.transfers.find((t) => t.fromId === fromId && t.toId === toId);
+        const nextSettled = !current?.settled;
+        syncSplitSettle(splitId, fromId, toId);
         set((s) => ({
           splits: s.splits.map((sp) =>
             sp.id === splitId
               ? {
                   ...sp,
                   transfers: sp.transfers.map((t) =>
-                    t.fromId === fromId && t.toId === toId ? { ...t, settled: !t.settled } : t
+                    t.fromId === fromId && t.toId === toId ? { ...t, settled: nextSettled } : t
                   ),
                 }
               : sp
@@ -609,6 +626,7 @@ export const useAppStore = create<AppState>()(
       },
 
       toggleWallLike: (postId, studentId) => {
+        syncWallInteract(postId, { action: "like", studentId });
         set((s) => ({
           wallPosts: s.wallPosts.map((p) => {
             if (p.id !== postId) return p;
@@ -619,6 +637,7 @@ export const useAppStore = create<AppState>()(
       },
 
       voteWallPoll: (postId, optionId, studentId) => {
+        syncWallInteract(postId, { action: "vote", optionId, studentId });
         set((s) => ({
           wallPosts: s.wallPosts.map((p) => {
             if (p.id !== postId || !p.pollOptions) return p;
@@ -634,6 +653,7 @@ export const useAppStore = create<AppState>()(
       },
 
       addWallComment: (postId, authorName, text) => {
+        syncWallInteract(postId, { action: "comment", authorName, text });
         set((s) => ({
           wallPosts: s.wallPosts.map((p) =>
             p.id === postId
@@ -647,6 +667,7 @@ export const useAppStore = create<AppState>()(
       },
 
       recordNudgeConversion: (postId, buyerId, coinsAwarded, raterId) => {
+        syncWallInteract(postId, { action: "reorder", buyerId, coinsAwarded, raterId });
         set((s) => ({
           wallPosts: s.wallPosts.map((p) =>
             p.id === postId && p.reorderMeta
@@ -679,6 +700,7 @@ export const useAppStore = create<AppState>()(
       },
 
       updateTasteDNA: (studentId, dna) => {
+        syncStudentTaste(studentId, dna);
         set((s) => ({
           students: s.students.map((st) => (st.id === studentId ? { ...st, tasteDNA: dna } : st)),
         }));
@@ -709,6 +731,7 @@ export const useAppStore = create<AppState>()(
       },
 
       checkInClubEvent: (clubId, studentId) => {
+        syncClubCheckIn(clubId, studentId);
         set((s) => ({
           clubs: s.clubs.map((c) => {
             if (c.id !== clubId || !c.upcomingEvent) return c;
@@ -730,12 +753,24 @@ export const useAppStore = create<AppState>()(
 
       clearTrace: () => set({ traceEvents: [] }),
 
+      addStudent: (student) => {
+        set((s) => ({
+          students: [student, ...s.students.filter((st) => st.id !== student.id)],
+          currentPersonaId: student.id,
+        }));
+      },
+
       hydrateFromBackend: (snapshot) => {
         set((s) => ({
+          students: snapshot.students && snapshot.students.length > 0 ? snapshot.students : s.students,
+          messMenu: snapshot.messMenu ? snapshot.messMenu : s.messMenu,
           pools: snapshot.pools && snapshot.pools.length > 0 ? snapshot.pools : s.pools,
           orders: snapshot.orders && snapshot.orders.length > 0 ? snapshot.orders : s.orders,
           coinTxs: snapshot.coinTxs && snapshot.coinTxs.length > 0 ? snapshot.coinTxs : s.coinTxs,
           wallPosts: snapshot.wallPosts && snapshot.wallPosts.length > 0 ? snapshot.wallPosts : s.wallPosts,
+          vibeGroups: snapshot.vibeGroups && snapshot.vibeGroups.length > 0 ? snapshot.vibeGroups : s.vibeGroups,
+          splits: snapshot.splits && snapshot.splits.length > 0 ? snapshot.splits : s.splits,
+          clubs: snapshot.clubs && snapshot.clubs.length > 0 ? snapshot.clubs : s.clubs,
           cityRuns: snapshot.cityRuns && snapshot.cityRuns.length > 0 ? snapshot.cityRuns : s.cityRuns,
           tribes: snapshot.tribes && snapshot.tribes.length > 0 ? snapshot.tribes : s.tribes,
         }));

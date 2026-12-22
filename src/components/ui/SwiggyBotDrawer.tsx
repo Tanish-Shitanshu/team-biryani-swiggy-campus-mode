@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Bot, X, Send, Sparkles, ArrowRight, Loader2, Cpu } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
+import { VoiceInputButton } from "./VoiceInputButton";
 import { cn, uid } from "@/lib/utils";
 import type { BotCard } from "@/app/api/bot/chat/route";
 import type { ActiveOrder } from "@/lib/domain/types";
@@ -213,6 +214,14 @@ export function SwiggyBotDrawer() {
             }}
             className="p-3 bg-[var(--v-surface)] flex items-center gap-2"
           >
+            <VoiceInputButton
+              size="sm"
+              sampleFallback="Order bread omelette"
+              onTranscript={(text) => {
+                setInput(text);
+                sendMessage(text);
+              }}
+            />
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}

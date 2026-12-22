@@ -32,7 +32,12 @@ import {
   LiveCampusPulseBar,
   LivePhotoConveyor,
 } from "@/components/ui/DynamicCampusStage";
-import { VIBE_THEMES, applyVibeTheme, type VibeThemeId } from "@/components/ui/VibeThemeButton";
+import {
+  VIBE_THEMES,
+  applyVibeTheme,
+  useCurrentVibeTheme,
+  type VibeThemeId,
+} from "@/components/ui/VibeThemeButton";
 import { Countdown } from "@/components/ui/Countdown";
 import restaurantsData from "@/data/seed/restaurants.json";
 import type { Restaurant } from "@/lib/domain/types";
@@ -64,7 +69,7 @@ export default function HomePage() {
   const coinTxs = useAppStore((s) => s.coinTxs);
   const orders = useAppStore((s) => s.orders);
 
-  const [activeTheme, setActiveTheme] = useState<VibeThemeId>("swiggy");
+  const activeTheme = useCurrentVibeTheme();
 
   const me = students.find((s) => s.id === personaId) ?? students[0];
   const hostel = getHostelById(me.hostelId);
@@ -101,8 +106,7 @@ export default function HomePage() {
   ];
 
   const handleThemePick = (id: VibeThemeId) => {
-    setActiveTheme(id);
-    applyVibeTheme(id);
+    applyVibeTheme(id, true);
   };
 
   return (
@@ -155,12 +159,12 @@ export default function HomePage() {
                 Gen Z Vibe Switch — Change the Entire App Palette
               </div>
               <div className="text-[10px] text-[var(--v-muted)]">
-                Tap a drop mood to re-skin every screen instantaneously
+                Swipe-up curtain switches between Swiggy Ember &amp; Hostel Neon
               </div>
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           {VIBE_THEMES.map((t) => {
             const isActive = activeTheme === t.id;
             return (

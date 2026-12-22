@@ -99,3 +99,45 @@ export function syncOutingBooking(plan: OutingPlan, studentId: string, groupSize
 export function syncResetBackend(): void {
   safeFetch("/api/state/reset", { method: "POST" });
 }
+
+export function syncClubCheckIn(clubId: string, studentId: string): void {
+  safeFetch(`/api/clubs/${encodeURIComponent(clubId)}/checkin`, {
+    method: "POST",
+    body: JSON.stringify({ studentId }),
+  });
+}
+
+export function syncSplitLedger(ledger: unknown, actorId?: string): void {
+  safeFetch("/api/splits", {
+    method: "POST",
+    body: JSON.stringify({ ledger, actorId }),
+  });
+}
+
+export function syncSplitSettle(splitId: string, fromId: string, toId: string): void {
+  safeFetch(`/api/splits/${encodeURIComponent(splitId)}/settle`, {
+    method: "POST",
+    body: JSON.stringify({ fromId, toId }),
+  });
+}
+
+export function syncWallInteract(
+  postId: string,
+  payload:
+    | { action: "like"; studentId: string }
+    | { action: "comment"; authorName: string; text: string }
+    | { action: "vote"; optionId: string; studentId: string }
+    | { action: "reorder"; buyerId: string; coinsAwarded: number; raterId: string }
+): void {
+  safeFetch(`/api/wall/${encodeURIComponent(postId)}/interact`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function syncStudentTaste(studentId: string, tasteDNA: unknown): void {
+  safeFetch(`/api/students/${encodeURIComponent(studentId)}/taste`, {
+    method: "POST",
+    body: JSON.stringify({ tasteDNA }),
+  });
+}

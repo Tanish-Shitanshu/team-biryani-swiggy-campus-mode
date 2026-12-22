@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, Sparkles, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Sparkles, UtensilsCrossed, LogIn } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { getHostelById } from "@/config/campus";
 import { Button, Card, Chip, Avatar } from "@/components/ui/primitives";
@@ -30,13 +30,21 @@ export default function OnboardingPage() {
         </div>
       </div>
 
-      <Card className="p-3.5 flex items-center gap-3">
-        <Avatar initials={me.initials} color={me.avatarColor} size="lg" />
-        <div>
-          <div className="text-sm font-black text-[#1B1E24]">{me.name}</div>
-          <div className="text-xs text-[#686B78]">{me.dept} · Year {me.year} · {hostel.shortName}</div>
-          <Chip tone="green" className="mt-1"><ShieldCheck className="w-2.5 h-2.5" /> Student Rewards Verified</Chip>
+      <Card className="p-3.5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <Avatar initials={me.initials} color={me.avatarColor} size="lg" />
+          <div className="min-w-0">
+            <div className="text-sm font-black text-[#1B1E24] truncate">{me.name}</div>
+            <div className="text-xs text-[#686B78] truncate">{me.dept} · Year {me.year} · {hostel.shortName}</div>
+            <Chip tone="green" className="mt-1"><ShieldCheck className="w-2.5 h-2.5" /> Student Rewards Verified</Chip>
+          </div>
         </div>
+        <Link
+          href="/app/login"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--v-accent-soft)] border border-[var(--v-accent-border)] text-[var(--v-accent)] text-[10.5px] font-black shrink-0"
+        >
+          <LogIn className="w-3.5 h-3.5" /> New User
+        </Link>
       </Card>
 
       <Card className="p-3.5 space-y-3">

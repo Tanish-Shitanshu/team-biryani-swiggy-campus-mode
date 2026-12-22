@@ -10,8 +10,10 @@ import { pickWinningEnvelope } from "@/lib/domain/envelopes";
 import { computeSplitLedger } from "@/lib/domain/split";
 import { Button, Card, Chip, WhyChip, VegBadge } from "@/components/ui/primitives";
 import { FoodArtwork, FloatingFoodStickers } from "@/components/ui/FoodArtwork";
+import { VoiceInputButton } from "@/components/ui/VoiceInputButton";
+import { PaymentCheckoutModal } from "@/components/ui/PaymentCheckoutModal";
 import { cn, formatINR, uid } from "@/lib/utils";
-import type { Envelope } from "@/lib/domain/types";
+import type { ActiveOrder, Envelope } from "@/lib/domain/types";
 
 const DEFAULT_PROMPT = "Biryani nahi, want Italian, budget 2500, 4 very hungry people, 2 veg";
 
@@ -25,12 +27,15 @@ export default function EnvelopesPage() {
   const setEnvelopes = useAppStore((s) => s.setEnvelopes);
   const voteEnvelope = useAppStore((s) => s.voteEnvelope);
   const addSplitLedger = useAppStore((s) => s.addSplitLedger);
+  const placeOrder = useAppStore((s) => s.placeOrder);
+  const clockIso = useAppStore((s) => s.clockIso);
   const showToast = useAppStore((s) => s.showToast);
 
   const me = students.find((s) => s.id === personaId) ?? students[0];
   const [prompt, setPrompt] = useState(envelopePrompt || DEFAULT_PROMPT);
   const [loading, setLoading] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   const handleBuild = async () => {
     setLoading(true);
@@ -66,6 +71,34 @@ export default function EnvelopesPage() {
 
   const handleCheckoutAndSplit = () => {
     if (!winner) return;
+    setCheckoutOpen(true);
+  };
+
+  const finalizeWinnerOrderAndSplit = () => {
+    if (!winner) return;
+    const order: ActiveOrder = {
+      id: uid("ord_env"),
+      studentId: me.id,
+      restaurantId: winner.restaurantId,
+      restaurantName: winner.restaurantName,
+      items: winner.items.map((x) => ({
+        itemId: x.item.id,
+        name: x.item.name,
+        qty: x.qty,
+        price: x.item.price,
+      })),
+      subtotal: winner.subtotal,
+      deliveryFee: winner.deliveryFee,
+      platformFee: winner.platformFee,
+      tax: winner.tax,
+      discount: winner.discount,
+      coinsUsed: 0,
+      total: winner.total,
+      status: "placed",
+      etaMin: 28,
+      placedAt: clockIso,
+    };
+    placeOrder(order, 0);
     const splitId = uid("split");
     const squadIds = ["tanish", "mohit", "riya", "sukhraj"];
     const members = squadIds.map((id) => {
@@ -82,7 +115,7 @@ export default function EnvelopesPage() {
       members,
     });
     addSplitLedger(ledger);
-    showToast({ title: "Winner locked! Opening Splitwise UPI Ledger", tone: "green" });
+    showToast({ title: "Paid & winner locked!", subtitle: "Opening persisted Splitwise UPI Ledger", tone: "green" });
     router.push(`/app/split/${splitId}`);
   };
 
@@ -103,12 +136,20 @@ export default function EnvelopesPage() {
         <label className="relative z-10 text-[10px] font-black uppercase tracking-wider text-white/90 block">
           Describe Your Party (Hinglish works!)
         </label>
-        <textarea
-          rows={2}
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          className="relative z-10 w-full p-2.5 rounded-xl border border-white/25 bg-white/95 text-xs font-bold text-[#17181E] outline-none focus:ring-2 focus:ring-[#FDBA74]"
-        />
+        <div className="relative z-10 flex items-start gap-2">
+          <textarea
+            rows={2}
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            className="flex-1 p-2.5 rounded-xl border border-white/25 bg-white/95 text-xs font-bold text-[#17181E] outline-none focus:ring-2 focus:ring-[#FDBA74]"
+          />
+          <VoiceInputButton
+            size="md"
+            sampleFallback={DEFAULT_PROMPT}
+            className="bg-white/20 text-white border-white/30"
+            onTranscript={(t) => setPrompt(t)}
+          />
+        </div>
         <Button variant="primary" size="md" className="relative z-10 w-full" onClick={handleBuild} disabled={loading}>
           <Sparkles className="w-4 h-4" />
           {loading ? "Optimizing via Swiggy MCP…" : "Build 4 Meal Envelopes"}
@@ -234,9 +275,20 @@ export default function EnvelopesPage() {
           })}
 
           <Button variant="dark" size="lg" className="w-full" onClick={handleCheckoutAndSplit}>
-            Lock Winner ({winner?.theme}) &amp; Split Bill →
+            Pay &amp; Lock Winner ({winner?.theme}) → Split Bill
           </Button>
         </div>
+      )}
+
+      {winner && (
+        <PaymentCheckoutModal
+          open={checkoutOpen}
+          onClose={() => setCheckoutOpen(false)}
+          studentId={me.id}
+          amountInr={winner.total}
+          description={`${winner.theme} · ${winner.restaurantName}`}
+          onSuccess={() => finalizeWinnerOrderAndSplit()}
+        />
       )}
     </div>
   );

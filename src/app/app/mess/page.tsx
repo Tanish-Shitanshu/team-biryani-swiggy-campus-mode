@@ -10,6 +10,7 @@ import { callMcpTool } from "@/lib/mcp/client";
 import { formatDateISO } from "@/lib/sim/clock";
 import { Button, Card, Chip, WhyChip, Tabs } from "@/components/ui/primitives";
 import { FoodArtwork, FloatingFoodStickers, RadarBeacon } from "@/components/ui/FoodArtwork";
+import { VoiceInputButton } from "@/components/ui/VoiceInputButton";
 import { cn, uid } from "@/lib/utils";
 import type { DeliveryPool, MessRating } from "@/lib/domain/types";
 import restaurantsData from "@/data/seed/restaurants.json";
@@ -143,7 +144,15 @@ export default function MessRadarPage() {
             <div className="text-[10.5px] text-[#686B78]">{messMenu.hostel} · {todayDate}</div>
           </div>
         </div>
-        <Chip tone="indigo">{myTribe?.name ?? "Clustering"}</Chip>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href="/app/mess/onboard"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--v-accent)] text-white text-[10.5px] font-black shadow-xs hover:opacity-90 transition"
+          >
+            <Upload className="w-3 h-3" /> Upload Chart
+          </Link>
+          <Chip tone="indigo">{myTribe?.name ?? "Clustering"}</Chip>
+        </div>
       </div>
 
       <Tabs
@@ -213,6 +222,26 @@ export default function MessRadarPage() {
               </div>
             </div>
           )}
+
+          {/* Prominent Upload Mess Chart Banner */}
+          <Link href="/app/mess/onboard" className="block">
+            <Card className="p-3 bg-[var(--v-accent-soft)] border-[var(--v-accent-border)] flex items-center justify-between gap-2.5 hover:border-[var(--v-accent)] transition">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[var(--v-accent)] text-white flex items-center justify-center shrink-0">
+                  <Upload className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-black text-[var(--v-ink)] truncate">
+                    Upload Mess Chart (Photo / OCR / CSV)
+                  </div>
+                  <div className="text-[10px] text-[var(--v-muted)] truncate">
+                    Snap hostel noticeboard or paste CSV — rebuilds Taste Tribes live
+                  </div>
+                </div>
+              </div>
+              <span className="text-[10.5px] font-black text-[var(--v-accent)] shrink-0">Open →</span>
+            </Card>
+          </Link>
 
           {/* Tonight's Visual Mess Thali Preview */}
           <Card className="p-3 space-y-2">
@@ -311,7 +340,9 @@ export default function MessRadarPage() {
             <div className="text-[10px] font-black uppercase tracking-wider text-[#FC8019]">
               Dish {quizIdx + 1} of {topDishes.length} · Appears {curQuizDish.count}× / month
             </div>
-            <div className="text-4xl">🍽️</div>
+            <div className="flex justify-center">
+              <FoodArtwork artworkKey="north_indian" size="lg" className="w-24 h-24 rounded-2xl" />
+            </div>
             <div className="text-xl font-black text-[#1B1E24]">{curQuizDish.displayLabel}</div>
             <div className="text-xs text-[#686B78]">
               Current rating:{" "}
@@ -383,16 +414,27 @@ export default function MessRadarPage() {
       {tab === "menu" && (
         <div className="space-y-3">
           <Card className="p-3 space-y-2">
-            <div className="text-xs font-extrabold text-[#1B1E24] flex items-center gap-1.5">
-              <Upload className="w-3.5 h-3.5 text-[#FC8019]" /> Upload Mess Chart (CSV / Paste)
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-xs font-extrabold text-[#1B1E24] flex items-center gap-1.5">
+                <Upload className="w-3.5 h-3.5 text-[#FC8019]" /> Upload Mess Chart (CSV / Voice / Paste)
+              </div>
+              <Link href="/app/mess/onboard" className="text-[10px] font-black text-[var(--v-accent)] underline shrink-0">
+                Photo OCR Studio →
+              </Link>
             </div>
-            <textarea
-              rows={3}
-              value={pasteText}
-              onChange={(e) => setPasteText(e.target.value)}
-              placeholder={"date,breakfast,lunch,snacks,dinner\n2026-12-22,Poha+Tea,Rajma+Rice,Samosa,Ghiya Chana+Dal"}
-              className="w-full p-2 rounded-xl border border-[#E9E9EB] text-[11px] font-mono bg-[#F5F6F8] outline-none focus:border-[#FC8019]"
-            />
+            <div className="flex items-start gap-2">
+              <textarea
+                rows={3}
+                value={pasteText}
+                onChange={(e) => setPasteText(e.target.value)}
+                placeholder={"date,breakfast,lunch,snacks,dinner\n2026-12-22,Poha+Tea,Rajma+Rice,Samosa,Ghiya Chana+Dal"}
+                className="flex-1 p-2 rounded-xl border border-[#E9E9EB] text-[11px] font-mono bg-[#F5F6F8] outline-none focus:border-[#FC8019]"
+              />
+              <VoiceInputButton
+                sampleFallback="2026-12-22, Poha Tea, Rajma Rice, Samosa, Lauki Chana Dal"
+                onTranscript={(t) => setPasteText((prev) => (prev ? `${prev}\n${t}` : t))}
+              />
+            </div>
             <Button variant="primary" size="sm" onClick={handleUploadParse} className="w-full">
               Parse &amp; Rebuild Taste Quiz
             </Button>

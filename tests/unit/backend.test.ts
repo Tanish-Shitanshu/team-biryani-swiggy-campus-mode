@@ -12,8 +12,20 @@ import {
   createOrderInDb,
   createWallPostInDb,
   rateMessDishInDb,
+  sendOtpInDb,
+  verifyOtpInDb,
+  registerStudentInDb,
+  createPaymentIntentInDb,
+  confirmPaymentIntentInDb,
+  saveSplitLedgerInDb,
+  settleSplitTransferInDb,
+  interactWallPostInDb,
+  checkInClubEventInDb,
+  saveMessMenuInDb,
 } from "@/lib/db/repository";
 import { getStudentCoinBalance } from "@/lib/domain/coins";
+import { computeSplitLedger } from "@/lib/domain/split";
+import { parseMessMenuText } from "@/lib/domain/mess";
 
 const testDbPath = path.join(os.tmpdir(), `tb-backend-test-${process.pid}.json`);
 process.env.CAMPUS_DB_PATH = testDbPath;
@@ -104,5 +116,148 @@ describe("Persistent Backend DB Repository", () => {
     const reloaded = loadDatabase(true);
     const tanish = reloaded.students.find((s) => s.id === "tanish");
     expect(tanish?.messRatings["Lauki Chana"]).toBe("skip");
+  });
+
+  it("supports Mobile OTP send → verify → collaborative new student registration", () => {
+    const sent = sendOtpInDb("+91 98111 22334");
+    expect(sent.ok).toBe(true);
+    expect(sent.demoOtp).toMatch(/^\d{6}$/);
+
+    const verified = verifyOtpInDb("9811122334", sent.demoOtp);
+    expect(verified.verified).toBe(true);
+    expect(verified.student).toBeNull();
+
+    const created = registerStudentInDb({
+      phone: "9811122334",
+      name: "Aarav Verma",
+      dept: "CSE",
+      year: 2,
+      hostelId: "hostel_b",
+      dropZone: "block_b_gate",
+      gender: "M",
+      diet: "veg",
+      interests: ["coding", "music", "cinema"],
+      foodVibe: "cafe_hopper",
+    });
+    expect(created.firstName).toBe("Aarav");
+    const reloaded = loadDatabase(true);
+    expect(reloaded.students.some((s) => s.id === created.id)).toBe(true);
+  });
+
+  it("rejects invalid OTP codes when no matching session code is entered", () => {
+    sendOtpInDb("9899900011");
+    expect(() => verifyOtpInDb("9899900011", "000000")).toThrow(/Invalid or expired OTP/);
+  });
+
+  it("creates, captures, and fails payment intents with SHA-256 receipts", () => {
+    const intent = createPaymentIntentInDb({
+      studentId: "tanish",
+      gateway: "razorpay_upi",
+      amountInr: 138,
+      description: "Bread Omelette Express",
+      methodLabel: "UPI · tanish@okaxis",
+    });
+    expect(intent.status).toBe("created");
+    expect(intent.amountUsd).toBeGreaterThan(0);
+
+    const captured = confirmPaymentIntentInDb(intent.id, "captured");
+    expect(captured.status).toBe("captured");
+    expect(captured.receiptSignature).toMatch(/^[a-f0-9]{16,}$/i);
+
+    const failIntent = createPaymentIntentInDb({
+      studentId: "tanish",
+      gateway: "paypal_sandbox",
+      amountInr: 250,
+      description: "Retry Test",
+      methodLabel: "PayPal Sandbox",
+    });
+    const failed = confirmPaymentIntentInDb(failIntent.id, "failed", "Issuer declined");
+    expect(failed.status).toBe("failed");
+    expect(failed.failureReason).toBe("Issuer declined");
+  });
+
+  it("persists Split Ledger creation and settlement toggle", () => {
+    const ledger = computeSplitLedger({
+      id: "split_test_1",
+      title: "Italian Party",
+      total: 1000,
+      mode: "equal",
+      payerId: "tanish",
+      members: [
+        { studentId: "tanish", name: "Tanish", upiVpa: "tanish@okaxis", itemTotal: 500 },
+        { studentId: "mohit", name: "Mohit", upiVpa: "mohit@okaxis", itemTotal: 500 },
+      ],
+    });
+    saveSplitLedgerInDb(ledger, "tanish");
+    const first = ledger.transfers[0];
+    const settled = settleSplitTransferInDb(ledger.id, first.fromId, first.toId);
+    expect(settled.transfers[0].settled).toBe(true);
+    const reloaded = loadDatabase(true);
+    expect(reloaded.splitLedgers.find((s) => s.id === ledger.id)?.transfers[0].settled).toBe(true);
+  });
+
+  it("persists Campus Wall likes, moderated comments, and poll votes", () => {
+    const created = createWallPostInDb({
+      authorId: "mohit",
+      type: "poll",
+      content: "Late night spot tonight?",
+      pollOptions: ["Melrose", "Pizza Pronto"],
+    });
+    expect(created.allowed).toBe(true);
+    if (!created.allowed) return;
+    const postId = created.post.id;
+
+    const liked = interactWallPostInDb(postId, { action: "like", studentId: "riya" });
+    expect(liked.likes).toContain("riya");
+
+    const commented = interactWallPostInDb(postId, {
+      action: "comment",
+      authorName: "Riya",
+      text: "Melrose biryani wins!",
+    });
+    expect(commented.comments.length).toBe(1);
+
+    const optId = created.post.pollOptions![0].id;
+    const voted = interactWallPostInDb(postId, {
+      action: "vote",
+      optionId: optId,
+      studentId: "sukhraj",
+    });
+    expect(voted.pollOptions![0].votes).toContain("sukhraj");
+  });
+
+  it("persists ClubSync QR check-ins without duplicates", () => {
+    const db = loadDatabase();
+    const club = db.clubs.find((c) => Boolean(c.upcomingEvent))!;
+    const after1 = checkInClubEventInDb(club.id, "tanish");
+    const count1 = after1.upcomingEvent!.checkedInIds.length;
+    const after2 = checkInClubEventInDb(club.id, "tanish");
+    expect(after2.upcomingEvent!.checkedInIds.length).toBe(count1);
+  });
+
+  it("saves uploaded Mess Menu and recomputes Taste Tribes", () => {
+    const parsed = parseMessMenuText(
+      [
+        "date,breakfast,lunch,snacks,dinner",
+        "2026-12-23,Poha+Tea,Rajma+Rice,Samosa,Kadhi Pakora+Roti",
+        "2026-12-24,Aloo Paratha+Curd,Chole+Bhature,Maggi,Lauki Chana+Dal",
+        "2026-12-25,Idli+Sambar,Dal Makhani+Rice,Bread Pakora,Baingan Bharta+Roti",
+      ].join("\n"),
+      "Hostel B Mess"
+    );
+    const saved = saveMessMenuInDb(parsed, "tanish");
+    expect(saved.messMenu.days.length).toBe(3);
+    expect(saved.tribes.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("keeps database writeCount incrementing across mutations", () => {
+    const before = getDbStats().writeCount;
+    createWallPostInDb({
+      authorId: "sukhraj",
+      type: "post",
+      content: "Shuttle left on time today!",
+    });
+    const after = getDbStats().writeCount;
+    expect(after).toBeGreaterThan(before);
   });
 });

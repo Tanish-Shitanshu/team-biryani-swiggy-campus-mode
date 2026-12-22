@@ -4,22 +4,25 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import QRCode from "qrcode";
-import { ArrowLeft, CheckCircle2, ExternalLink, QrCode } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink, QrCode, CreditCard } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { computeSplitLedger } from "@/lib/domain/split";
 import { Card, Chip, Tabs } from "@/components/ui/primitives";
+import { PaymentCheckoutModal } from "@/components/ui/PaymentCheckoutModal";
 import { formatINR } from "@/lib/utils";
-import type { SplitMode } from "@/lib/domain/types";
+import type { SplitMode, SplitTransfer } from "@/lib/domain/types";
 
 export default function SplitLedgerPage() {
   const params = useParams<{ id: string }>();
   const splits = useAppStore((s) => s.splits);
   const addSplitLedger = useAppStore((s) => s.addSplitLedger);
   const toggleTransferSettled = useAppStore((s) => s.toggleTransferSettled);
+  const showToast = useAppStore((s) => s.showToast);
 
   const ledger = splits.find((sp) => sp.id === params?.id) ?? splits[0];
   const [qrMap, setQrMap] = useState<Record<string, string>>({});
   const [showQrFor, setShowQrFor] = useState<string | null>(null);
+  const [payTransfer, setPayTransfer] = useState<SplitTransfer | null>(null);
 
   useEffect(() => {
     if (!ledger) return;
@@ -114,12 +117,19 @@ export default function SplitLedgerPage() {
                 </div>
                 <div className="text-sm font-black text-[#1B1E24]">{formatINR(t.amount)}</div>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex gap-1.5 flex-wrap">
+                <button
+                  onClick={() => setPayTransfer(t)}
+                  disabled={t.settled}
+                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#FC8019] text-white text-[10.5px] font-bold cursor-pointer disabled:opacity-50"
+                >
+                  <CreditCard className="w-3 h-3" /> {t.settled ? "Settled" : "Pay Sandbox"}
+                </button>
                 <a
                   href={t.upiUrl}
-                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#FC8019] text-white text-[10.5px] font-bold"
+                  className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E9E9EB] text-[10.5px] font-bold inline-flex items-center gap-1"
                 >
-                  Pay UPI <ExternalLink className="w-3 h-3" />
+                  UPI <ExternalLink className="w-3 h-3" />
                 </a>
                 <button
                   onClick={() => setShowQrFor(showQrFor === key ? null : key)}
@@ -145,6 +155,26 @@ export default function SplitLedgerPage() {
           );
         })}
       </Card>
+
+      {payTransfer && (
+        <PaymentCheckoutModal
+          open={Boolean(payTransfer)}
+          onClose={() => setPayTransfer(null)}
+          studentId={payTransfer.fromId}
+          amountInr={payTransfer.amount}
+          description={`Split Settlement: ${payTransfer.fromName} → ${payTransfer.toName}`}
+          onSuccess={() => {
+            if (!payTransfer.settled) {
+              toggleTransferSettled(ledger.id, payTransfer.fromId, payTransfer.toId);
+            }
+            showToast({
+              title: `${payTransfer.fromName} paid ${formatINR(payTransfer.amount)}!`,
+              subtitle: "Persisted in server Split Ledger",
+              tone: "green",
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

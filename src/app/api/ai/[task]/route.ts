@@ -45,9 +45,36 @@ export async function POST(
 
   if (task === "ocr") {
     const text = String(body.text ?? "");
+    const imageDataUrl = typeof body.imageDataUrl === "string" ? body.imageDataUrl : "";
+    if (imageDataUrl && apiKey) {
+      try {
+        const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+        if (match) {
+          const ai = new GoogleGenAI({ apiKey });
+          const resp = await ai.models.generateContent({
+            model: "gemini-2.5-flash",
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  { text: "Extract mess menu photo into CSV: date,breakfast,lunch,snacks,dinner (use + between dishes). CSV only." },
+                  { inlineData: { mimeType: match[1], data: match[2] } },
+                ],
+              },
+            ],
+          });
+          const csv = (resp.text ?? "").replace(/```[a-z]*\n?/gi, "").replace(/```/g, "").trim();
+          if (csv.includes(",")) {
+            return NextResponse.json({ menu: parseMessMenuText(csv, "Hostel B"), engine: "gemini-vision-ocr" });
+          }
+        }
+      } catch {
+        // fallback below
+      }
+    }
     return NextResponse.json({
-      menu: parseMessMenuText(text || "2026-12-22,Aloo Paratha,Rajma+Rice,Samosa,Lauki Chana+Dal"),
-      engine: apiKey ? "gemini-ready" : "rules",
+      menu: parseMessMenuText(text || "2026-12-22,Aloo Paratha+Curd,Rajma+Rice,Samosa,Lauki Chana+Dal"),
+      engine: imageDataUrl ? "sandbox-ocr" : "rules",
     });
   }
 

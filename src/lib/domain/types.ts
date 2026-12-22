@@ -71,6 +71,8 @@ export interface Student {
   appOpenNow: boolean;
   histSkipRate: number;
   upiVpa: string;
+  phone?: string;
+  collegeEmail?: string;
   tagline?: string;
 }
 

@@ -13,10 +13,11 @@ import { FEATURE_FLAGS } from "@/config/flags";
 import { Button, Card, Chip, WhyChip, Avatar } from "@/components/ui/primitives";
 import { Countdown } from "@/components/ui/Countdown";
 import { FoodArtwork, FloatingFoodStickers, RadarBeacon } from "@/components/ui/FoodArtwork";
+import { PaymentCheckoutModal } from "@/components/ui/PaymentCheckoutModal";
 import { cn, formatINR, uid } from "@/lib/utils";
 import restaurantsData from "@/data/seed/restaurants.json";
 import menusData from "@/data/seed/menus.json";
-import type { DeliveryPool, MenuItem, PoolMode, Restaurant } from "@/lib/domain/types";
+import type { ActiveOrder, DeliveryPool, MenuItem, PoolMode, Restaurant } from "@/lib/domain/types";
 
 const restaurants = restaurantsData as Restaurant[];
 const menus = menusData as MenuItem[];
@@ -37,6 +38,7 @@ export default function PoolPage() {
   const addPool = useAppStore((s) => s.addPool);
   const updatePool = useAppStore((s) => s.updatePool);
   const closePoolAndAwardCoins = useAppStore((s) => s.closePoolAndAwardCoins);
+  const placeOrder = useAppStore((s) => s.placeOrder);
   const pushNotification = useAppStore((s) => s.pushNotification);
   const showToast = useAppStore((s) => s.showToast);
 
@@ -45,6 +47,7 @@ export default function PoolPage() {
   const [selectedRestId, setSelectedRestId] = useState(initialRest);
   const [selectedMode, setSelectedMode] = useState<PoolMode>("shared_bag");
   const [creating, setCreating] = useState(false);
+  const [joinCheckoutOpen, setJoinCheckoutOpen] = useState(false);
 
   const existingPool = pools.find((p) => p.id === poolId);
   const selectedRest = restaurants.find((r) => r.id === (existingPool?.restaurantId ?? selectedRestId)) ?? restaurants[0];
@@ -118,6 +121,31 @@ export default function PoolPage() {
       };
 
       addPool(newPool, true);
+      const anchorOrder: ActiveOrder = {
+        id: uid("ord_anchor"),
+        studentId: me.id,
+        restaurantId: selectedRest.id,
+        restaurantName: selectedRest.name,
+        items: [
+          {
+            itemId: leadItem?.id ?? "item_1",
+            name: leadItem?.name ?? "Chef Special",
+            qty: 1,
+            price: leadItem?.price ?? 229,
+          },
+        ],
+        subtotal: leadItem?.price ?? 229,
+        deliveryFee: selectedRest.deliveryFee,
+        platformFee: 6,
+        tax: Math.round((leadItem?.price ?? 229) * 0.05),
+        discount: 0,
+        coinsUsed: 0,
+        total: (leadItem?.price ?? 229) + selectedRest.deliveryFee + 6,
+        status: "placed",
+        etaMin: selectedRest.prepMin + 12,
+        placedAt: clockIso,
+      };
+      placeOrder(anchorOrder, 0);
 
       // Dispatch relevance-targeted notifications (ZERO random spam!)
       for (const t of scored.data.targets.slice(0, 8)) {
@@ -150,17 +178,23 @@ export default function PoolPage() {
     }
   };
 
-  // Join existing Pool with Mode A or B
-  const handleJoin = async (mode: PoolMode) => {
+  // Join existing Pool via Payment Checkout Modal + Backend Sync
+  const handleJoin = (mode: PoolMode) => {
     if (!existingPool || existingPool.status !== "open") return;
     if (existingPool.participants.some((p) => p.studentId === me.id)) return;
+    setSelectedMode(mode);
+    setJoinCheckoutOpen(true);
+  };
+
+  const finalizeJoin = async (mode: PoolMode) => {
+    if (!existingPool || existingPool.status !== "open") return;
     const item = restMenu[Math.min(2, restMenu.length - 1)] ?? restMenu[0];
     const nextN = existingPool.participants.length + 1;
     const combinedSubtotal = existingPool.participants.reduce((s, p) => s + p.subtotal, 0) + (item?.price ?? 189);
     const anchor = students.find((s) => s.id === existingPool.anchorId);
     const isFriend = Boolean(anchor?.friends.includes(me.id) || me.friends.includes(existingPool.anchorId));
 
-    const rec = await callMcpTool({
+    await callMcpTool({
       server: "campus-mcp",
       tool: "join_delivery_pool",
       args: {
@@ -174,32 +208,34 @@ export default function PoolPage() {
       },
       transport: mcpTransport,
     });
-    void rec;
 
     const modeA = computeModeA(nextN);
     const modeB = computeModeB(nextN);
-    const updatedParticipants = [
-      ...existingPool.participants,
-      {
-        studentId: me.id,
-        displayName: me.firstName,
-        isFriend,
-        isAnchor: false,
-        isBot: false,
-        mode,
-        restaurantId: existingPool.restaurantId,
-        itemIds: [item?.id ?? "item_j"],
-        itemNames: [item?.name ?? "Biryani Bowl"],
-        subtotal: item?.price ?? 189,
-        deliveryFeePaid: mode === "shared_bag" ? modeA.perPersonFee : selectedRest.deliveryFee,
-        couponShare: 0,
-        coinsEarned: mode === "ride_along" ? modeB.joinerCoins : 0,
-        joinedAt: new Date().toISOString(),
-      },
-    ];
+    const newParticipant = {
+      studentId: me.id,
+      displayName: me.firstName,
+      isFriend,
+      isAnchor: false,
+      isBot: false,
+      mode,
+      restaurantId: existingPool.restaurantId,
+      itemIds: [item?.id ?? "item_j"],
+      itemNames: [item?.name ?? "Biryani Bowl"],
+      subtotal: item?.price ?? 189,
+      deliveryFeePaid: mode === "shared_bag" ? modeA.perPersonFee : selectedRest.deliveryFee,
+      couponShare: 0,
+      coinsEarned: mode === "ride_along" ? modeB.joinerCoins : 0,
+      joinedAt: new Date().toISOString(),
+    };
+    const updatedParticipants = [...existingPool.participants, newParticipant];
     updatePool({ ...existingPool, participants: updatedParticipants }, true);
+    fetch(`/api/pools/${encodeURIComponent(existingPool.id)}/join`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ participant: newParticipant }),
+    }).catch(() => {});
     showToast({
-      title: `Joined via ${mode === "shared_bag" ? "Shared Bag" : "Ride Along"}!`,
+      title: `Paid & joined via ${mode === "shared_bag" ? "Shared Bag" : "Ride Along"}!`,
       subtitle: mode === "shared_bag" ? `Fee dropped to ₹${modeA.perPersonFee}` : `Earn ~${modeB.joinerCoins} Swiggy Coins`,
       tone: "green",
     });
@@ -626,6 +662,18 @@ export default function PoolPage() {
           </Link>
         </Card>
       )}
+
+      <PaymentCheckoutModal
+        open={joinCheckoutOpen}
+        onClose={() => setJoinCheckoutOpen(false)}
+        studentId={me.id}
+        amountInr={
+          (restMenu[Math.min(2, restMenu.length - 1)]?.price ?? 189) +
+          (selectedMode === "shared_bag" ? computeModeA(nPreview).perPersonFee : selectedRest.deliveryFee)
+        }
+        description={`Join ${existingPool.restaurantName} (${selectedMode === "shared_bag" ? "Shared Bag" : "Ride Along"})`}
+        onSuccess={() => finalizeJoin(selectedMode)}
+      />
     </div>
   );
 }

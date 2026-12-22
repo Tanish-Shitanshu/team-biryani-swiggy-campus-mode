@@ -9,9 +9,11 @@ import { moderateText } from "@/lib/ai/moderation";
 import { canAwardNudgeConversion } from "@/lib/domain/nudges";
 import { formatDateISO } from "@/lib/sim/clock";
 import { Button, Card, Chip, Avatar, Tabs } from "@/components/ui/primitives";
+import { VoiceInputButton } from "@/components/ui/VoiceInputButton";
+import { PaymentCheckoutModal } from "@/components/ui/PaymentCheckoutModal";
 import { cn, formatINR, uid } from "@/lib/utils";
 import restaurantsData from "@/data/seed/restaurants.json";
-import type { Restaurant } from "@/lib/domain/types";
+import type { ActiveOrder, Restaurant, WallPost } from "@/lib/domain/types";
 
 const restaurants = restaurantsData as Restaurant[];
 
@@ -28,12 +30,17 @@ export default function CommunityPage() {
   const voteWallPoll = useAppStore((s) => s.voteWallPoll);
   const addWallComment = useAppStore((s) => s.addWallComment);
   const recordNudgeConversion = useAppStore((s) => s.recordNudgeConversion);
+  const placeOrder = useAppStore((s) => s.placeOrder);
   const showToast = useAppStore((s) => s.showToast);
 
   const me = students.find((s) => s.id === personaId) ?? students[0];
   const [newText, setNewText] = useState("");
+  const [isPoll, setIsPoll] = useState(false);
+  const [pollOptA, setPollOptA] = useState("Melrose Biryani Pool");
+  const [pollOptB, setPollOptB] = useState("Pizza Pronto Squad");
   const [commentText, setCommentText] = useState<Record<string, string>>({});
   const [activeCommentPost, setActiveCommentPost] = useState<string | null>(null);
+  const [reorderPost, setReorderPost] = useState<WallPost | null>(null);
 
   const handlePost = () => {
     const trimmed = newText.trim();
@@ -48,19 +55,31 @@ export default function CommunityPage() {
       authorId: me.id,
       authorName: me.name,
       authorDept: me.dept,
-      type: "post",
+      type: isPoll ? "poll" : "post",
       content: trimmed,
+      pollOptions: isPoll
+        ? [
+            { id: uid("po"), label: pollOptA.trim() || "Option A", votes: [me.id] },
+            { id: uid("po"), label: pollOptB.trim() || "Option B", votes: [] },
+          ]
+        : undefined,
       likes: [],
       comments: [],
       ts: clockIso,
     });
     setNewText("");
-    showToast({ title: "Posted to Campus Wall!", tone: "orange" });
+    setIsPoll(false);
+    showToast({ title: isPoll ? "Poll live on Campus Wall!" : "Posted to Campus Wall!", tone: "orange" });
   };
 
   const handleReorderFromCard = (postId: string) => {
     const post = wallPosts.find((p) => p.id === postId);
     if (!post?.reorderMeta) return;
+    setReorderPost(post);
+  };
+
+  const finalizeReorder = (post: WallPost) => {
+    if (!post.reorderMeta) return;
     const rest = restaurants.find((r) => r.id === post.reorderMeta!.restaurantId);
     const check = canAwardNudgeConversion({
       txs: coinTxs,
@@ -70,9 +89,34 @@ export default function CommunityPage() {
       post,
       restaurantBadFlag: rest?.badDeliveryFlag,
     });
+    const order: ActiveOrder = {
+      id: uid("ord_nudge"),
+      studentId: me.id,
+      restaurantId: post.reorderMeta.restaurantId,
+      restaurantName: post.reorderMeta.restaurantName,
+      items: [
+        {
+          itemId: post.reorderMeta.itemId,
+          name: post.reorderMeta.itemName,
+          qty: 1,
+          price: post.reorderMeta.price,
+        },
+      ],
+      subtotal: post.reorderMeta.price,
+      deliveryFee: 0,
+      platformFee: 0,
+      tax: 0,
+      discount: 0,
+      coinsUsed: 0,
+      total: post.reorderMeta.price,
+      status: "placed",
+      etaMin: 22,
+      placedAt: clockIso,
+    };
+    placeOrder(order, 0);
     recordNudgeConversion(post.id, me.id, check.allowed ? check.coins : 0, post.reorderMeta.raterId);
     showToast({
-      title: `Reordered ${post.reorderMeta.itemName}!`,
+      title: `Paid & reordered ${post.reorderMeta.itemName}!`,
       subtitle: check.allowed
         ? `Credited +${check.coins} Coins to ${post.authorName.split(" ")[0]} for the 5★ tip!`
         : check.reason,
@@ -107,17 +151,64 @@ export default function CommunityPage() {
 
       {/* Composer */}
       <Card className="p-3 space-y-2">
-        <textarea
-          rows={2}
-          value={newText}
-          onChange={(e) => setNewText(e.target.value)}
-          placeholder={`Share a food spot, mess rant or late-night gem, ${me.firstName}…`}
-          className="w-full text-xs p-2 rounded-xl bg-[#F5F6F8] border border-[#E9E9EB] outline-none focus:border-[#FC8019]"
-        />
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] text-[#686B78]">No phone numbers · Food-first community</span>
+        <div className="flex items-start gap-2">
+          <textarea
+            rows={2}
+            value={newText}
+            onChange={(e) => setNewText(e.target.value)}
+            placeholder={
+              isPoll
+                ? "Ask your hostel a question…"
+                : `Share a food spot, mess rant or late-night gem, ${me.firstName}…`
+            }
+            className="flex-1 text-xs p-2 rounded-xl bg-[#F5F6F8] border border-[#E9E9EB] outline-none focus:border-[#FC8019]"
+          />
+          <VoiceInputButton
+            sampleFallback="Late night momos near Gate 2 are unbeatable tonight!"
+            onTranscript={(t) => setNewText((prev) => (prev ? `${prev} ${t}` : t))}
+          />
+        </div>
+        {isPoll && (
+          <div className="grid grid-cols-2 gap-1.5">
+            <input
+              value={pollOptA}
+              onChange={(e) => setPollOptA(e.target.value)}
+              placeholder="Option 1"
+              className="px-2.5 py-1.5 rounded-lg border border-[#E9E9EB] bg-[#F5F6F8] text-[11px] font-bold"
+            />
+            <input
+              value={pollOptB}
+              onChange={(e) => setPollOptB(e.target.value)}
+              placeholder="Option 2"
+              className="px-2.5 py-1.5 rounded-lg border border-[#E9E9EB] bg-[#F5F6F8] text-[11px] font-bold"
+            />
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIsPoll(false)}
+              className={cn(
+                "px-2.5 py-1 rounded-full text-[10px] font-black border cursor-pointer",
+                !isPoll ? "bg-[#1B1E24] text-white border-[#1B1E24]" : "bg-[#F5F6F8] text-[#686B78] border-[#E9E9EB]"
+              )}
+            >
+              Post
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPoll(true)}
+              className={cn(
+                "px-2.5 py-1 rounded-full text-[10px] font-black border cursor-pointer",
+                isPoll ? "bg-[#4F46E5] text-white border-[#4F46E5]" : "bg-[#F5F6F8] text-[#686B78] border-[#E9E9EB]"
+              )}
+            >
+              Poll
+            </button>
+          </div>
           <Button variant="primary" size="sm" onClick={handlePost}>
-            <Send className="w-3 h-3" /> Post
+            <Send className="w-3 h-3" /> {isPoll ? "Launch Poll" : "Post"}
           </Button>
         </div>
       </Card>
@@ -283,6 +374,17 @@ export default function CommunityPage() {
           </Card>
         </Link>
       </div>
+
+      {reorderPost?.reorderMeta && (
+        <PaymentCheckoutModal
+          open={Boolean(reorderPost)}
+          onClose={() => setReorderPost(null)}
+          studentId={me.id}
+          amountInr={reorderPost.reorderMeta.price}
+          description={`5★ Reorder: ${reorderPost.reorderMeta.itemName} · ${reorderPost.reorderMeta.restaurantName}`}
+          onSuccess={() => finalizeReorder(reorderPost)}
+        />
+      )}
     </div>
   );
 }

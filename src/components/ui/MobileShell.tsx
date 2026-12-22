@@ -20,6 +20,7 @@ import {
   Laptop,
   Database,
   Layers,
+  LogIn,
 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { subscribeMcpTrace } from "@/lib/mcp/client";
@@ -190,6 +191,14 @@ export function MobileShell({
             </span>
           )}
         </Link>
+        <Link
+          href="/app/login"
+          className="p-1.5 rounded-full bg-[#FFF3E6] hover:bg-[#FFE3C7] border border-[#FFDAB8] transition"
+          aria-label="Sign in or add student"
+          title="Mobile Login / Add Student"
+        >
+          <LogIn className="w-4 h-4 text-[#D95F00]" />
+        </Link>
         <Link href="/app/onboarding" aria-label="Taste & Vibe Profile" className="ring-2 ring-[#FFD1A6] rounded-full">
           <Avatar initials={me.initials} color={me.avatarColor} size="sm" />
         </Link>
@@ -329,9 +338,16 @@ export function MobileShell({
           </div>
 
           <div className="space-y-2 pt-3 border-t border-[var(--v-line)]">
+            <Link
+              href="/app/login"
+              className="flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl bg-[var(--v-accent-soft)] hover:opacity-90 text-[var(--v-accent)] border border-[var(--v-accent-border)] text-xs font-extrabold transition"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Sign In / New Student
+            </Link>
             <div className="px-3 py-2 rounded-xl bg-[#1BA672]/10 border border-[#1BA672]/25 flex items-center gap-2 text-[10.5px] font-extrabold text-[#1BA672]">
               <Database className="w-3.5 h-3.5 shrink-0" />
-              <span>Live DB · 27 APIs Ready</span>
+              <span>Live DB · 36 APIs Ready</span>
             </div>
             <Link
               href="/judge"
@@ -380,6 +396,12 @@ export function MobileShell({
                   </option>
                 ))}
               </select>
+              <Link
+                href="/app/login"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--v-accent-soft)] hover:opacity-90 text-[var(--v-accent)] border border-[var(--v-accent-border)] text-xs font-extrabold transition"
+              >
+                <LogIn className="w-3.5 h-3.5" /> Login / Join
+              </Link>
               <Link
                 href="/app/notifications"
                 className="relative p-2 rounded-full bg-[#FFF3E6] hover:bg-[#FFE3C7] border border-[#FFDAB8] transition"

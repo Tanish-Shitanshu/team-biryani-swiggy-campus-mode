@@ -165,6 +165,14 @@ export default function ClubSyncPage() {
                 <span>Net Payable (incl. 5% GST)</span>
                 <span>{formatINR((club.upcomingEvent.budget - topSponsor.maxCapInr) * 1.05)}</span>
               </div>
+              <Button
+                variant="dark"
+                size="sm"
+                className="w-full mt-2 print:hidden"
+                onClick={() => window.print()}
+              >
+                <Printer className="w-3.5 h-3.5" /> Print / Save GST Invoice PDF
+              </Button>
             </Card>
           )}
         </>

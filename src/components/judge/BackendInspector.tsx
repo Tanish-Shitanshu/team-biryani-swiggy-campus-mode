@@ -41,6 +41,9 @@ const API_PROBES = [
   { label: "GET /api/mess?studentId=riya", url: "/api/mess?studentId=riya" },
   { label: "GET /api/wallet/mohit", url: "/api/wallet/mohit" },
   { label: "GET /api/wall", url: "/api/wall" },
+  { label: "GET /api/payments", url: "/api/payments" },
+  { label: "GET /api/vibe?studentId=tanish", url: "/api/vibe?studentId=tanish" },
+  { label: "GET /api/splits", url: "/api/splits" },
 ];
 
 export function BackendInspector() {
@@ -136,7 +139,7 @@ export function BackendInspector() {
       {/* Interactive REST API Explorer */}
       <Card className="p-4 bg-[#1E293B] border-white/10 text-white space-y-2.5">
         <div className="text-xs font-black uppercase tracking-wider text-[#93C5FD] flex items-center gap-1.5">
-          <Server className="w-3.5 h-3.5" /> Interactive REST API Explorer (16 Server Routes Total)
+          <Server className="w-3.5 h-3.5" /> Interactive REST API Explorer (36 Server Routes Total)
         </div>
         <div className="flex flex-wrap gap-1.5">
           {API_PROBES.map((p) => (

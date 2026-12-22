@@ -935,3 +935,296 @@ export function bookVibeGroupInDb(groupId: string, studentId: string) {
   saveDatabase(db);
   return { group, splitLedger: ledger };
 }
+
+// ===== Mess Menu Upload & OCR Persistence =====
+
+export function saveMessMenuInDb(menu: MessMenu, actorId?: string) {
+  const db = loadDatabase();
+  db.messMenu = menu;
+  const topDishes = extractTopDishes(db.messMenu, 15);
+  db.tribes = computeTasteTribes(
+    db.students,
+    topDishes.map((d) => d.dish),
+    42
+  );
+  appendAudit(db, {
+    source: "rest",
+    action: "mess.upload",
+    actorId,
+    summary: `Uploaded ${menu.source} mess chart for ${menu.hostel} (${menu.days.length} days, recomputed ${db.tribes.length} tribes)`,
+  });
+  saveDatabase(db);
+  return { messMenu: db.messMenu, topDishes, tribes: db.tribes };
+}
+
+// ===== Mobile OTP Auth & Collaborative New Student Registration =====
+
+const otpSessions = new Map<string, { phone: string; code: string; expiresAt: number }>();
+
+export function sendOtpInDb(rawPhone: string) {
+  const phone = rawPhone.replace(/\D/g, "").slice(-10);
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    throw new Error("Enter a valid 10-digit Indian mobile number");
+  }
+  const code = String(100000 + crypto.randomInt(0, 899999));
+  otpSessions.set(phone, { phone, code, expiresAt: Date.now() + 5 * 60_000 });
+  const db = loadDatabase();
+  const existing = db.students.find((s) => s.phone === phone);
+  appendAudit(db, {
+    source: "rest",
+    action: "auth.send_otp",
+    actorId: existing?.id,
+    summary: `Issued sandbox OTP for +91-${phone.slice(0, 2)}******${phone.slice(-2)}`,
+  });
+  saveDatabase(db);
+  return {
+    ok: true,
+    phone,
+    demoOtp: code,
+    existingStudentId: existing?.id ?? null,
+    expiresInSec: 300,
+  };
+}
+
+export function verifyOtpInDb(rawPhone: string, code: string) {
+  const phone = rawPhone.replace(/\D/g, "").slice(-10);
+  const sess = otpSessions.get(phone);
+  if (!sess || sess.expiresAt < Date.now() || sess.code !== code.trim()) {
+    // Also allow universal demo bypass 123456 in sandbox if a session was requested
+    if (!sess || code.trim() !== "123456") {
+      throw new Error("Invalid or expired OTP code");
+    }
+  }
+  otpSessions.delete(phone);
+  const db = loadDatabase();
+  const existing = db.students.find((s) => s.phone === phone) ?? null;
+  return { verified: true, phone, student: existing };
+}
+
+export function registerStudentInDb(input: {
+  phone: string;
+  name: string;
+  collegeEmail?: string;
+  dept: string;
+  year: number;
+  hostelId: string;
+  dropZone: DropZoneId;
+  gender: "M" | "F";
+  diet: Student["tasteDNA"]["diet"];
+  upiVpa?: string;
+  interests: string[];
+  foodVibe: Student["vibeDNA"]["foodVibe"];
+}) {
+  const db = loadDatabase();
+  const phone = input.phone.replace(/\D/g, "").slice(-10);
+  const existing = db.students.find((s) => s.phone === phone);
+  if (existing) {
+    existing.name = input.name.trim();
+    existing.firstName = input.name.trim().split(/\s+/)[0] ?? input.name.trim();
+    existing.isNamedPersona = true;
+    saveDatabase(db);
+    return existing;
+  }
+
+  const parts = input.name.trim().split(/\s+/);
+  const firstName = parts[0] || "Student";
+  const initials = ((parts[0]?.[0] ?? "S") + (parts[1]?.[0] ?? "")).toUpperCase();
+  const palette = ["#A855F7", "#FC8019", "#1BA672", "#3B82F6", "#EC4899"];
+  const id = `usr_${phone.slice(-4)}_${crypto.randomBytes(2).toString("hex")}`;
+
+  const student: Student = {
+    id,
+    name: input.name.trim(),
+    firstName,
+    dept: input.dept || "CSE",
+    year: input.year || 2,
+    hostelId: input.hostelId || "hostel_b",
+    dropZone: input.dropZone || "block_b_gate",
+    gender: input.gender || "M",
+    avatarColor: palette[db.students.length % palette.length],
+    initials,
+    isNamedPersona: true,
+    friends: ["tanish", "mohit"],
+    tasteDNA: {
+      diet: input.diet || "veg",
+      spice: "medium",
+      cuisines: ["Biryani", "Italian", "Rolls"],
+      budgetPerMeal: [120, 350],
+      proteinFocus: input.foodVibe === "high_protein",
+      allergens: [],
+    },
+    vibeDNA: {
+      interests: input.interests.length ? input.interests : ["coding", "music", "cinema"],
+      foodVibe: input.foodVibe || "cafe_hopper",
+      socialEnergy: 4,
+      budgetBand: [250, 700],
+      availability: ["weekday_evenings", "weekend_evening"],
+      groupSizePref: 4,
+      womenOnly: false,
+      personaLabel: deriveVibePersonaLabel({
+        interests: input.interests,
+        foodVibe: input.foodVibe,
+        socialEnergy: 4,
+        budgetBand: [250, 700],
+        availability: ["weekday_evenings"],
+        groupSizePref: 4,
+        womenOnly: false,
+      }),
+    },
+    messRatings: { "lauki chana": "skip", "baingan bharta": "ok" },
+    orderHistory: [],
+    poolOptIn: true,
+    openToSharedBag: true,
+    pingsToday: 0,
+    lastOrderMinutesAgo: 999,
+    appOpenNow: true,
+    histSkipRate: 0.45,
+    upiVpa: input.upiVpa?.trim() || `${firstName.toLowerCase()}@okaxis`,
+    phone,
+    collegeEmail: input.collegeEmail?.trim(),
+    tagline: "New Verified Student",
+  };
+
+  db.students.unshift(student);
+  const topDishes = extractTopDishes(db.messMenu, 15).map((d) => d.dish);
+  db.tribes = computeTasteTribes(db.students, topDishes, 42);
+  db.vibeGroups = formVibeGroups(db.students, db.restaurants, student);
+
+  appendAudit(db, {
+    source: "rest",
+    action: "auth.register",
+    actorId: student.id,
+    summary: `Registered new student ${student.name} (${student.dept}, ${student.hostelId})`,
+  });
+  saveDatabase(db);
+  return student;
+}
+
+// ===== Splits, Wall Interactions, Club Check-Ins & Taste DNA Persistence =====
+
+export function saveSplitLedgerInDb(ledger: SplitLedger, actorId?: string) {
+  const db = loadDatabase();
+  db.splitLedgers = [ledger, ...db.splitLedgers.filter((s) => s.id !== ledger.id)];
+  appendAudit(db, {
+    source: "rest",
+    action: "split.save",
+    actorId,
+    summary: `Saved Split Ledger "${ledger.title}" (₹${ledger.total}, ${ledger.transfers.length} transfers)`,
+  });
+  saveDatabase(db);
+  return ledger;
+}
+
+export function settleSplitTransferInDb(splitId: string, fromId: string, toId: string) {
+  const db = loadDatabase();
+  const ledger = db.splitLedgers.find((s) => s.id === splitId);
+  if (!ledger) throw new Error(`Split ledger not found: ${splitId}`);
+  const transfer = ledger.transfers.find((t) => t.fromId === fromId && t.toId === toId);
+  if (!transfer) throw new Error("Transfer not found");
+  transfer.settled = !transfer.settled;
+  appendAudit(db, {
+    source: "rest",
+    action: "split.settle",
+    actorId: fromId,
+    summary: `${transfer.fromName} → ${transfer.toName} (₹${transfer.amount}) marked ${transfer.settled ? "PAID" : "UNPAID"}`,
+  });
+  saveDatabase(db);
+  return ledger;
+}
+
+export function interactWallPostInDb(
+  postId: string,
+  input:
+    | { action: "like"; studentId: string }
+    | { action: "comment"; authorName: string; text: string }
+    | { action: "vote"; optionId: string; studentId: string }
+    | { action: "reorder"; buyerId: string; coinsAwarded: number; raterId: string }
+) {
+  const db = loadDatabase();
+  const post = db.wallPosts.find((p) => p.id === postId);
+  if (!post) throw new Error(`Wall post not found: ${postId}`);
+
+  if (input.action === "like") {
+    const has = post.likes.includes(input.studentId);
+    post.likes = has
+      ? post.likes.filter((x) => x !== input.studentId)
+      : [...post.likes, input.studentId];
+  } else if (input.action === "comment") {
+    const mod = moderateText(input.text);
+    if (!mod.allowed) {
+      throw new Error(mod.reason ?? "Comment blocked by moderation");
+    }
+    post.comments.push({
+      id: uid("cmt"),
+      authorName: input.authorName,
+      text: input.text.trim(),
+      ts: "just now",
+    });
+  } else if (input.action === "vote" && post.pollOptions) {
+    post.pollOptions = post.pollOptions.map((o) => ({
+      ...o,
+      votes:
+        o.id === input.optionId
+          ? o.votes.includes(input.studentId)
+            ? o.votes
+            : [...o.votes, input.studentId]
+          : o.votes.filter((x) => x !== input.studentId),
+    }));
+  } else if (input.action === "reorder" && post.reorderMeta) {
+    if (!post.reorderMeta.conversions.includes(input.buyerId)) {
+      post.reorderMeta.conversions.push(input.buyerId);
+      post.reorderMeta.orderCountCampus += 1;
+      if (input.coinsAwarded > 0) {
+        db.coinTxs.unshift({
+          id: uid("ctx"),
+          studentId: input.raterId,
+          amount: input.coinsAwarded,
+          reason: `5★ Nudge conversion (${post.reorderMeta.itemName})`,
+          formula: "Verified peer reorder from Campus Wall (+5 Coins)",
+          refType: "nudge_conversion",
+          ts: new Date().toISOString(),
+        });
+      }
+    }
+  }
+
+  appendAudit(db, {
+    source: "rest",
+    action: `wall.${input.action}`,
+    summary: `Wall ${input.action} on ${postId}`,
+  });
+  saveDatabase(db);
+  return post;
+}
+
+export function checkInClubEventInDb(clubId: string, studentId: string) {
+  const db = loadDatabase();
+  const club = db.clubs.find((c) => c.id === clubId);
+  if (!club?.upcomingEvent) throw new Error(`No active event for club: ${clubId}`);
+  if (!club.upcomingEvent.checkedInIds.includes(studentId)) {
+    club.upcomingEvent.checkedInIds.push(studentId);
+  }
+  appendAudit(db, {
+    source: "rest",
+    action: "club.checkin",
+    actorId: studentId,
+    summary: `QR check-in at ${club.name} · ${club.upcomingEvent.title} (${club.upcomingEvent.checkedInIds.length} verified)`,
+  });
+  saveDatabase(db);
+  return club;
+}
+
+export function updateStudentTasteInDb(studentId: string, tasteDNA: Student["tasteDNA"]) {
+  const db = loadDatabase();
+  const student = db.students.find((s) => s.id === studentId);
+  if (!student) throw new Error(`Student not found: ${studentId}`);
+  student.tasteDNA = tasteDNA;
+  appendAudit(db, {
+    source: "rest",
+    action: "student.taste_update",
+    actorId: studentId,
+    summary: `Updated Taste DNA (${tasteDNA.diet}, ${tasteDNA.spice}, protein=${tasteDNA.proteinFocus})`,
+  });
+  saveDatabase(db);
+  return student;
+}

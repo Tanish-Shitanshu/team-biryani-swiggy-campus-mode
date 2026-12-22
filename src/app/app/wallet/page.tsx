@@ -70,10 +70,12 @@ export default function WalletPage() {
           </span>
         </div>
         {myTxs.length === 0 ? (
-          <Card className="p-4 text-center space-y-1.5 bg-gradient-to-br from-white to-[#FFF4E8]">
-            <div className="text-3xl animate-float-bob">🪙</div>
-            <div className="text-xs font-black text-[#17181E]">0 Coins yet (First-Time User!)</div>
-            <div className="text-[11px] text-[#686B78]">
+          <Card className="p-4 text-center space-y-1.5 bg-[var(--v-surface-2)]">
+            <div className="w-11 h-11 mx-auto rounded-2xl bg-[var(--v-accent-soft)] border border-[var(--v-accent-border)] flex items-center justify-center">
+              <Coins className="w-6 h-6 text-[var(--v-accent)]" />
+            </div>
+            <div className="text-xs font-black text-[var(--v-ink)]">0 Coins yet (First-Time User!)</div>
+            <div className="text-[11px] text-[var(--v-muted)]">
               SpeakPay works right now with 0 Coins — or pool an order to earn surplus-backed Coins!
             </div>
           </Card>
