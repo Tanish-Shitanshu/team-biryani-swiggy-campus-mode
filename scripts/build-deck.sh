@@ -20,4 +20,5 @@ fi
   "file://$HTML_PATH" 2>/dev/null || true
 
 rm -rf /tmp/tb-deck-profile
-ls -lh "$OUT_PDF"
+python3 "$ROOT_DIR/scripts/build-pptx.py"
+ls -lh "$OUT_PDF" "$ROOT_DIR/docs/deck/TEAM_BIRYANI_YourCollege.pptx"
